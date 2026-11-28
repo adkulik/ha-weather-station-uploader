@@ -85,7 +85,7 @@
         },
         "idokep": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nThe user name and password of your station registered on idokep.hu. New stations are created with the [advanced registration](https://www.idokep.hu/regisztracio?szint=halado).",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nThe user name and password of your station registered on idokep.hu. New stations are created with the [advanced registration]({help_url}).",
           "data": {
             "account_type": "Account type",
             "upload_format": "Upload format",
@@ -100,7 +100,7 @@
         },
         "reconfigure_idokep": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nThe user name and password of your station registered on idokep.hu. New stations are created with the [advanced registration](https://www.idokep.hu/regisztracio?szint=halado).",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nThe user name and password of your station registered on idokep.hu. New stations are created with the [advanced registration]({help_url}).",
           "data": {
             "account_type": "Account type",
             "upload_format": "Upload format",
@@ -133,7 +133,7 @@
         },
         "metesz": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nHungaroMet's volunteer observer network. You find the PWS ID and the fixed password in MET-ÉSZ on the *Settings* tab of your station's site ([guide](https://docs.google.com/document/d/1tJW0m9SudvlGxoeCq2PnnRyquk1i1p9iz93StwaQMNY)).",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nHungaroMet's volunteer observer network. You find the PWS ID and the fixed password in MET-ÉSZ on the *Settings* tab of your station's site ([guide]({help_url})).",
           "data": {
             "station_id": "PWS ID",
             "key": "Fixed password",
@@ -142,7 +142,7 @@
         },
         "reconfigure_metesz": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nHungaroMet's volunteer observer network. You find the PWS ID and the fixed password in MET-ÉSZ on the *Settings* tab of your station's site ([guide](https://docs.google.com/document/d/1tJW0m9SudvlGxoeCq2PnnRyquk1i1p9iz93StwaQMNY)).",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nHungaroMet's volunteer observer network. You find the PWS ID and the fixed password in MET-ÉSZ on the *Settings* tab of your station's site ([guide]({help_url})).",
           "data": {
             "station_id": "PWS ID",
             "key": "Fixed password",
@@ -151,7 +151,7 @@
         },
         "wunderground": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nYou find the Station ID and Station Key in your Weather Underground account on the [My Devices](https://www.wunderground.com/member/devices) page.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nYou find the Station ID and Station Key in your Weather Underground account on the [My Devices]({help_url}) page.",
           "data": {
             "station_id": "Station ID",
             "key": "Station Key",
@@ -160,7 +160,7 @@
         },
         "reconfigure_wunderground": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nYou find the Station ID and Station Key in your Weather Underground account on the [My Devices](https://www.wunderground.com/member/devices) page.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nYou find the Station ID and Station Key in your Weather Underground account on the [My Devices]({help_url}) page.",
           "data": {
             "station_id": "Station ID",
             "key": "Station Key",
@@ -169,7 +169,7 @@
         },
         "windy": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nRegister your station on [stations.windy.com](https://stations.windy.com), where you find the Station ID and Station password. Windy accepts data at most every 5 minutes and wants station pressure: the *Station pressure* sensor is sent if set, otherwise sea-level pressure.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nRegister your station on [stations.windy.com]({help_url}), where you find the Station ID and Station password. Windy accepts data at most every 5 minutes and wants station pressure: the *Station pressure* sensor is sent if set, otherwise sea-level pressure.",
           "data": {
             "interval": "Upload every",
             "station_id": "Station ID",
@@ -178,7 +178,7 @@
         },
         "reconfigure_windy": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nRegister your station on [stations.windy.com](https://stations.windy.com), where you find the Station ID and Station password. Windy accepts data at most every 5 minutes and wants station pressure: the *Station pressure* sensor is sent if set, otherwise sea-level pressure.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nRegister your station on [stations.windy.com]({help_url}), where you find the Station ID and Station password. Windy accepts data at most every 5 minutes and wants station pressure: the *Station pressure* sensor is sent if set, otherwise sea-level pressure.",
           "data": {
             "interval": "Upload every",
             "station_id": "Station ID",
@@ -187,7 +187,7 @@
         },
         "wowbe": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nThe observation network of the Belgian RMI/KMI (successor of Met Office WOW). You find the Site ID and Authentication Key (PIN or password) in your site settings on [wow.meteo.be](https://wow.meteo.be). The *Rain rate* sensor is sent as *rainin*.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nThe observation network of the Belgian RMI/KMI (successor of Met Office WOW). You find the Site ID and Authentication Key (PIN or password) in your site settings on [wow.meteo.be]({help_url}). The *Rain rate* sensor is sent as *rainin*.",
           "data": {
             "interval": "Upload every",
             "station_id": "Site ID",
@@ -196,7 +196,7 @@
         },
         "reconfigure_wowbe": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nThe observation network of the Belgian RMI/KMI (successor of Met Office WOW). You find the Site ID and Authentication Key (PIN or password) in your site settings on [wow.meteo.be](https://wow.meteo.be). The *Rain rate* sensor is sent as *rainin*.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nThe observation network of the Belgian RMI/KMI (successor of Met Office WOW). You find the Site ID and Authentication Key (PIN or password) in your site settings on [wow.meteo.be]({help_url}). The *Rain rate* sensor is sent as *rainin*.",
           "data": {
             "interval": "Upload every",
             "station_id": "Site ID",
@@ -205,7 +205,7 @@
         },
         "pwsweather": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAerisWeather's PWSWeather network. You find the Station ID and API key with your station on [dashboard.pwsweather.com](https://dashboard.pwsweather.com). Sending at most every 5 minutes is recommended.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAerisWeather's PWSWeather network. You find the Station ID and API key with your station on [dashboard.pwsweather.com]({help_url}). Sending at most every 5 minutes is recommended.",
           "data": {
             "interval": "Upload every",
             "station_id": "Station ID",
@@ -214,7 +214,7 @@
         },
         "reconfigure_pwsweather": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAerisWeather's PWSWeather network. You find the Station ID and API key with your station on [dashboard.pwsweather.com](https://dashboard.pwsweather.com). Sending at most every 5 minutes is recommended.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAerisWeather's PWSWeather network. You find the Station ID and API key with your station on [dashboard.pwsweather.com]({help_url}). Sending at most every 5 minutes is recommended.",
           "data": {
             "interval": "Upload every",
             "station_id": "Station ID",
@@ -223,7 +223,7 @@
         },
         "weathercloud": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nYou find the WID and Key in your device settings on [weathercloud.net](https://weathercloud.net). Free accounts accept data at most every 10 minutes.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nYou find the WID and Key in your device settings on [weathercloud.net]({help_url}). Free accounts accept data at most every 10 minutes.",
           "data": {
             "interval": "Upload every",
             "station_id": "Weathercloud ID (WID)",
@@ -232,7 +232,7 @@
         },
         "reconfigure_weathercloud": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nYou find the WID and Key in your device settings on [weathercloud.net](https://weathercloud.net). Free accounts accept data at most every 10 minutes.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nYou find the WID and Key in your device settings on [weathercloud.net]({help_url}). Free accounts accept data at most every 10 minutes.",
           "data": {
             "interval": "Upload every",
             "station_id": "Weathercloud ID (WID)",
@@ -241,7 +241,7 @@
         },
         "openweathermap": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nNeeds an OpenWeatherMap API key ([API keys](https://home.openweathermap.org/api_keys)). The integration creates the station at your Home Assistant location; if a station with this name already exists, it is reused.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nNeeds an OpenWeatherMap API key ([API keys]({help_url})). The integration creates the station at your Home Assistant location; if a station with this name already exists, it is reused.",
           "data": {
             "interval": "Upload every",
             "station_name": "Station name (external ID)",
@@ -250,7 +250,7 @@
         },
         "reconfigure_openweathermap": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nNeeds an OpenWeatherMap API key ([API keys](https://home.openweathermap.org/api_keys)). The integration creates the station at your Home Assistant location; if a station with this name already exists, it is reused.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nNeeds an OpenWeatherMap API key ([API keys]({help_url})). The integration creates the station at your Home Assistant location; if a station with this name already exists, it is reused.",
           "data": {
             "interval": "Upload every",
             "key": "API key",

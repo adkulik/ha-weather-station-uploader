@@ -140,3 +140,15 @@ DEFAULT_INTERVAL: Final = "5"
 # Consecutive failures before a repair issue is raised
 FAILURES_BEFORE_ISSUE: Final = 10
 REQUEST_TIMEOUT: Final = 15
+
+# Help links shown in the service forms (hassfest wants URLs as placeholders)
+SERVICE_HELP_URLS: Final = {
+    "idokep": "https://www.idokep.hu/regisztracio?szint=halado",
+    "metesz": "https://docs.google.com/document/d/1tJW0m9SudvlGxoeCq2PnnRyquk1i1p9iz93StwaQMNY",
+    "wunderground": "https://www.wunderground.com/member/devices",
+    "windy": "https://stations.windy.com",
+    "wowbe": "https://wow.meteo.be",
+    "pwsweather": "https://dashboard.pwsweather.com",
+    "weathercloud": "https://weathercloud.net",
+    "openweathermap": "https://home.openweathermap.org/api_keys",
+}

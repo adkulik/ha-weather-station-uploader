@@ -61,6 +61,7 @@ from .const import (
     SERVICE_IDOKEP,
     SERVICE_LOGOS,
     SERVICE_NAMES,
+    SERVICE_HELP_URLS,
     SERVICE_SITES,
     SERVICES,
     SUBENTRY_TYPE_SERVICE,
@@ -370,4 +371,5 @@ def _placeholders(service: str) -> dict[str, str]:
         "logo": f'<img src="{SERVICE_LOGOS[service]}" alt="{SERVICE_NAMES[service]}" width="64" height="64">',
         "site": site,
         "domain": site.removeprefix("https://").removeprefix("http://").removeprefix("www."),
+        "help_url": SERVICE_HELP_URLS.get(service, site),
     }

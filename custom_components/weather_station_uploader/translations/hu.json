@@ -85,7 +85,7 @@
         },
         "idokep": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz idokep.hu-n regisztrált állomásod felhasználóneve és jelszava. Új állomást a [haladó szintű regisztrációval](https://www.idokep.hu/regisztracio?szint=halado) hozhatsz létre.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz idokep.hu-n regisztrált állomásod felhasználóneve és jelszava. Új állomást a [haladó szintű regisztrációval]({help_url}) hozhatsz létre.",
           "data": {
             "account_type": "Fióktípus",
             "upload_format": "Feltöltési formátum",
@@ -100,7 +100,7 @@
         },
         "reconfigure_idokep": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz idokep.hu-n regisztrált állomásod felhasználóneve és jelszava. Új állomást a [haladó szintű regisztrációval](https://www.idokep.hu/regisztracio?szint=halado) hozhatsz létre.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz idokep.hu-n regisztrált állomásod felhasználóneve és jelszava. Új állomást a [haladó szintű regisztrációval]({help_url}) hozhatsz létre.",
           "data": {
             "account_type": "Fióktípus",
             "upload_format": "Feltöltési formátum",
@@ -133,7 +133,7 @@
         },
         "metesz": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA HungaroMet önkéntes megfigyelőhálózata. A PWS azonosítót és a fix jelszót a MET-ÉSZ-ben az állomásod helyszínére belépve, a *Beállítás* lapon találod ([útmutató](https://docs.google.com/document/d/1tJW0m9SudvlGxoeCq2PnnRyquk1i1p9iz93StwaQMNY)).",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA HungaroMet önkéntes megfigyelőhálózata. A PWS azonosítót és a fix jelszót a MET-ÉSZ-ben az állomásod helyszínére belépve, a *Beállítás* lapon találod ([útmutató]({help_url})).",
           "data": {
             "station_id": "PWS azonosító",
             "key": "Fix jelszó",
@@ -142,7 +142,7 @@
         },
         "reconfigure_metesz": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA HungaroMet önkéntes megfigyelőhálózata. A PWS azonosítót és a fix jelszót a MET-ÉSZ-ben az állomásod helyszínére belépve, a *Beállítás* lapon találod ([útmutató](https://docs.google.com/document/d/1tJW0m9SudvlGxoeCq2PnnRyquk1i1p9iz93StwaQMNY)).",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA HungaroMet önkéntes megfigyelőhálózata. A PWS azonosítót és a fix jelszót a MET-ÉSZ-ben az állomásod helyszínére belépve, a *Beállítás* lapon találod ([útmutató]({help_url})).",
           "data": {
             "station_id": "PWS azonosító",
             "key": "Fix jelszó",
@@ -151,7 +151,7 @@
         },
         "wunderground": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA Station ID-t és a Station Key-t a Weather Underground fiókodban, a [My Devices](https://www.wunderground.com/member/devices) oldalon találod.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA Station ID-t és a Station Key-t a Weather Underground fiókodban, a [My Devices]({help_url}) oldalon találod.",
           "data": {
             "station_id": "Station ID",
             "key": "Station Key",
@@ -160,7 +160,7 @@
         },
         "reconfigure_wunderground": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA Station ID-t és a Station Key-t a Weather Underground fiókodban, a [My Devices](https://www.wunderground.com/member/devices) oldalon találod.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA Station ID-t és a Station Key-t a Weather Underground fiókodban, a [My Devices]({help_url}) oldalon találod.",
           "data": {
             "station_id": "Station ID",
             "key": "Station Key",
@@ -169,7 +169,7 @@
         },
         "windy": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz állomást a [stations.windy.com](https://stations.windy.com) oldalon regisztrálhatod; ott látod a Station ID-t és a Station password-öt. A Windy legfeljebb 5 percenként fogad adatot, és az állomásnyomást kéri: ha megadtad az *Állomásnyomás* szenzort, azt küldi, különben a tengerszintit.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz állomást a [stations.windy.com]({help_url}) oldalon regisztrálhatod; ott látod a Station ID-t és a Station password-öt. A Windy legfeljebb 5 percenként fogad adatot, és az állomásnyomást kéri: ha megadtad az *Állomásnyomás* szenzort, azt küldi, különben a tengerszintit.",
           "data": {
             "interval": "Feltöltés gyakorisága",
             "station_id": "Station ID",
@@ -178,7 +178,7 @@
         },
         "reconfigure_windy": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz állomást a [stations.windy.com](https://stations.windy.com) oldalon regisztrálhatod; ott látod a Station ID-t és a Station password-öt. A Windy legfeljebb 5 percenként fogad adatot, és az állomásnyomást kéri: ha megadtad az *Állomásnyomás* szenzort, azt küldi, különben a tengerszintit.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz állomást a [stations.windy.com]({help_url}) oldalon regisztrálhatod; ott látod a Station ID-t és a Station password-öt. A Windy legfeljebb 5 percenként fogad adatot, és az állomásnyomást kéri: ha megadtad az *Állomásnyomás* szenzort, azt küldi, különben a tengerszintit.",
           "data": {
             "interval": "Feltöltés gyakorisága",
             "station_id": "Station ID",
@@ -187,7 +187,7 @@
         },
         "wowbe": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA belga KMI/IRM megfigyelőhálózata (a Met Office WOW utódja). A Site ID-t és az Authentication Key-t (PIN vagy jelszó) a [wow.meteo.be](https://wow.meteo.be) oldalon, az állomásod beállításainál találod. Csapadékintenzitásként (*rainin*) a *Csapadékintenzitás* szenzort küldi.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA belga KMI/IRM megfigyelőhálózata (a Met Office WOW utódja). A Site ID-t és az Authentication Key-t (PIN vagy jelszó) a [wow.meteo.be]({help_url}) oldalon, az állomásod beállításainál találod. Csapadékintenzitásként (*rainin*) a *Csapadékintenzitás* szenzort küldi.",
           "data": {
             "interval": "Feltöltés gyakorisága",
             "station_id": "Site ID",
@@ -196,7 +196,7 @@
         },
         "reconfigure_wowbe": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA belga KMI/IRM megfigyelőhálózata (a Met Office WOW utódja). A Site ID-t és az Authentication Key-t (PIN vagy jelszó) a [wow.meteo.be](https://wow.meteo.be) oldalon, az állomásod beállításainál találod. Csapadékintenzitásként (*rainin*) a *Csapadékintenzitás* szenzort küldi.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA belga KMI/IRM megfigyelőhálózata (a Met Office WOW utódja). A Site ID-t és az Authentication Key-t (PIN vagy jelszó) a [wow.meteo.be]({help_url}) oldalon, az állomásod beállításainál találod. Csapadékintenzitásként (*rainin*) a *Csapadékintenzitás* szenzort küldi.",
           "data": {
             "interval": "Feltöltés gyakorisága",
             "station_id": "Site ID",
@@ -205,7 +205,7 @@
         },
         "pwsweather": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz AerisWeather PWSWeather hálózata. A Station ID-t és az API kulcsot a [dashboard.pwsweather.com](https://dashboard.pwsweather.com) oldalon, az állomásod adatainál találod. Legfeljebb 5 percenként érdemes küldeni.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz AerisWeather PWSWeather hálózata. A Station ID-t és az API kulcsot a [dashboard.pwsweather.com]({help_url}) oldalon, az állomásod adatainál találod. Legfeljebb 5 percenként érdemes küldeni.",
           "data": {
             "interval": "Feltöltés gyakorisága",
             "station_id": "Station ID",
@@ -214,7 +214,7 @@
         },
         "reconfigure_pwsweather": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz AerisWeather PWSWeather hálózata. A Station ID-t és az API kulcsot a [dashboard.pwsweather.com](https://dashboard.pwsweather.com) oldalon, az állomásod adatainál találod. Legfeljebb 5 percenként érdemes küldeni.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz AerisWeather PWSWeather hálózata. A Station ID-t és az API kulcsot a [dashboard.pwsweather.com]({help_url}) oldalon, az állomásod adatainál találod. Legfeljebb 5 percenként érdemes küldeni.",
           "data": {
             "interval": "Feltöltés gyakorisága",
             "station_id": "Station ID",
@@ -223,7 +223,7 @@
         },
         "weathercloud": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA WID-et és a Key-t a [weathercloud.net](https://weathercloud.net) oldalon, az eszközöd (Devices) beállításainál találod. Az ingyenes fiók legfeljebb 10 percenként fogad adatot.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA WID-et és a Key-t a [weathercloud.net]({help_url}) oldalon, az eszközöd (Devices) beállításainál találod. Az ingyenes fiók legfeljebb 10 percenként fogad adatot.",
           "data": {
             "interval": "Feltöltés gyakorisága",
             "station_id": "Weathercloud ID (WID)",
@@ -232,7 +232,7 @@
         },
         "reconfigure_weathercloud": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA WID-et és a Key-t a [weathercloud.net](https://weathercloud.net) oldalon, az eszközöd (Devices) beállításainál találod. Az ingyenes fiók legfeljebb 10 percenként fogad adatot.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA WID-et és a Key-t a [weathercloud.net]({help_url}) oldalon, az eszközöd (Devices) beállításainál találod. Az ingyenes fiók legfeljebb 10 percenként fogad adatot.",
           "data": {
             "interval": "Feltöltés gyakorisága",
             "station_id": "Weathercloud ID (WID)",
@@ -241,7 +241,7 @@
         },
         "openweathermap": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nKell hozzá egy OpenWeatherMap API kulcs ([API keys](https://home.openweathermap.org/api_keys)). Az állomást az integráció hozza létre a Home Assistant helyével; ha ilyen nevű állomásod már van, azt használja.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nKell hozzá egy OpenWeatherMap API kulcs ([API keys]({help_url})). Az állomást az integráció hozza létre a Home Assistant helyével; ha ilyen nevű állomásod már van, azt használja.",
           "data": {
             "interval": "Feltöltés gyakorisága",
             "station_name": "Állomás neve (external ID)",
@@ -250,7 +250,7 @@
         },
         "reconfigure_openweathermap": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nKell hozzá egy OpenWeatherMap API kulcs ([API keys](https://home.openweathermap.org/api_keys)). Az állomást az integráció hozza létre a Home Assistant helyével; ha ilyen nevű állomásod már van, azt használja.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nKell hozzá egy OpenWeatherMap API kulcs ([API keys]({help_url})). Az állomást az integráció hozza létre a Home Assistant helyével; ha ilyen nevű állomásod már van, azt használja.",
           "data": {
             "interval": "Feltöltés gyakorisága",
             "key": "API kulcs",
