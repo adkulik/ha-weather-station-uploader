@@ -76,19 +76,24 @@ from .protocols import URL_OWM_STATIONS
 DEFAULT_NAME = "Weather station"
 
 
-def _sensor(device_class: SensorDeviceClass | None = None) -> selector.EntitySelector:
+def _sensor(*device_classes: SensorDeviceClass) -> selector.EntitySelector:
     return selector.EntitySelector(
         selector.EntitySelectorConfig(
-            domain="sensor", device_class=device_class.value if device_class else None
+            domain="sensor",
+            device_class=[dc.value for dc in device_classes] if device_classes else None,
         )
     )
+
+
+# Many integrations (e.g. Ecowitt) use the generic "pressure" class for the barometer
+_PRESSURE = (SensorDeviceClass.ATMOSPHERIC_PRESSURE, SensorDeviceClass.PRESSURE)
 
 
 SENSOR_SELECTORS: dict[str, selector.EntitySelector] = {
     CONF_TEMPERATURE: _sensor(SensorDeviceClass.TEMPERATURE),
     CONF_HUMIDITY: _sensor(SensorDeviceClass.HUMIDITY),
-    CONF_PRESSURE: _sensor(SensorDeviceClass.ATMOSPHERIC_PRESSURE),
-    CONF_PRESSURE_ABSOLUTE: _sensor(SensorDeviceClass.ATMOSPHERIC_PRESSURE),
+    CONF_PRESSURE: _sensor(*_PRESSURE),
+    CONF_PRESSURE_ABSOLUTE: _sensor(*_PRESSURE),
     CONF_INDOOR_TEMPERATURE: _sensor(SensorDeviceClass.TEMPERATURE),
     CONF_WIND_DIRECTION: _sensor(),
     CONF_WIND_SPEED: _sensor(),
