@@ -74,11 +74,7 @@ No `configuration.yaml` change is needed.
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=adkulik&repository=ha-weather-station-uploader&category=integration)
 
-Or add it manually:
-
-1. In HACS, open the **⋮** menu → **Custom repositories**.
-2. Add `https://github.com/adkulik/ha-weather-station-uploader` with type **Integration**.
-3. Search for **Weather Station Uploader**, download it and **restart Home Assistant**.
+Or open **HACS**, search for **Weather Station Uploader**, download it and **restart Home Assistant**. It is in the HACS default list, so no custom repository is needed.
 
 ### Manual
 
