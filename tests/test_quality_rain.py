@@ -73,13 +73,14 @@ async def _station(hass: HomeAssistant, **extra):
 async def test_station_fills_missing_rain(hass: HomeAssistant) -> None:
     with patch(
         "custom_components.weather_station_uploader.station.async_rain_from_counter",
-        return_value=(0.2, 2.24, 1.0),
+        return_value=(0.2, 2.24, 1.0, 1.2),
     ):
         entry = await _station(hass)
         m = await entry.runtime_data.station.async_read()
-    assert (m.rain_1h, m.rain_24h, m.rain_daily) == (0.2, 2.24, 1.0)
+    assert (m.rain_1h, m.rain_24h, m.rain_daily, m.rain_rate) == (0.2, 2.24, 1.0, 1.2)
     await hass.async_block_till_done()
     assert hass.states.get("sensor.x_rain_last_24_hours_calculated").state == "2.24"
+    assert hass.states.get("sensor.x_rain_rate_calculated").state == "1.2"
     assert hass.states.get("sensor.x_data_quality").state == "ok"
 
 
@@ -87,7 +88,7 @@ async def test_own_sensor_wins_and_history_error(hass: HomeAssistant) -> None:
     hass.states.async_set("sensor.d", "5.0", {"unit_of_measurement": "mm"})
     with patch(
         "custom_components.weather_station_uploader.station.async_rain_from_counter",
-        return_value=(0.2, 2.24, 1.0),
+        return_value=(0.2, 2.24, 1.0, 1.2),
     ):
         entry = await _station(hass, rain_daily="sensor.d")
         m = await entry.runtime_data.station.async_read()

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
-from homeassistant.const import EntityCategory, UnitOfPrecipitationDepth
+from homeassistant.const import EntityCategory, UnitOfPrecipitationDepth, UnitOfVolumetricFlux
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
@@ -25,6 +25,7 @@ async def async_setup_entry(
         station_entities += [
             CalculatedRainSensor(station, key) for key in ("rain_1h", "rain_24h", "rain_daily")
         ]
+        station_entities.append(CalculatedRainRateSensor(station))
     async_add_entities(station_entities)
     for subentry_id, service in entry.runtime_data.services.items():
         async_add_entities(
@@ -129,3 +130,19 @@ class CalculatedRainSensor(StationEntity, SensorEntity):
     @property
     def native_value(self) -> float | None:
         return self.station.calculated_rain.get(self._key)
+
+
+class CalculatedRainRateSensor(StationEntity, SensorEntity):
+    """Rain rate from the counter: the last 10 minutes, scaled to an hour."""
+
+    _attr_device_class = SensorDeviceClass.PRECIPITATION_INTENSITY
+    _attr_native_unit_of_measurement = UnitOfVolumetricFlux.MILLIMETERS_PER_HOUR
+    _attr_suggested_display_precision = 1
+    _attr_state_class = SensorStateClass.MEASUREMENT
+
+    def __init__(self, station: Station) -> None:
+        super().__init__(station, "calculated_rain_rate")
+
+    @property
+    def native_value(self) -> float | None:
+        return self.station.calculated_rain.get("rain_rate")

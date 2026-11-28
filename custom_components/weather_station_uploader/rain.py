@@ -55,10 +55,14 @@ def _to_mm(state: State) -> float | None:
         return value
 
 
+# Rain rate = rain in the last RATE_WINDOW, scaled to one hour
+RATE_WINDOW = timedelta(minutes=10)
+
+
 async def async_rain_from_counter(
     hass: HomeAssistant, entity_id: str, now: datetime | None = None
-) -> tuple[float, float, float]:
-    """Return (last hour, last 24 hours, since local midnight) in mm."""
+) -> tuple[float, float, float, float]:
+    """Return (last hour, last 24 hours, since local midnight) in mm, and the rate in mm/h."""
     try:
         from homeassistant.components.recorder import get_instance, history
     except ImportError as err:  # pragma: no cover - recorder is always there in HA
@@ -92,6 +96,8 @@ async def async_rain_from_counter(
         raise RainHistoryError("the rain counter has no history in the recorder")
 
     midnight = dt_util.start_of_local_day(dt_util.as_local(now))
-    return tuple(
-        window_sums(samples, [now - timedelta(hours=1), start, dt_util.as_utc(midnight)])
-    )  # type: ignore[return-value]
+    h1, h24, today, recent = window_sums(
+        samples, [now - timedelta(hours=1), start, dt_util.as_utc(midnight), now - RATE_WINDOW]
+    )
+    rate = round(recent * (timedelta(hours=1) / RATE_WINDOW), 1)
+    return h1, h24, today, rate

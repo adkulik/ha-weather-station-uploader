@@ -18,6 +18,7 @@ from .const import (
     CONF_RAIN_1H,
     CONF_RAIN_24H,
     CONF_RAIN_DAILY,
+    CONF_RAIN_RATE,
     CONF_RAIN_TOTAL,
     DEFAULT_MAX_AGE,
 )
@@ -111,19 +112,28 @@ class Station:
         """Fill in the rain sums the user has no sensor for."""
         assert self.rain_counter
         try:
-            h1, h24, today = await async_rain_from_counter(self.hass, self.rain_counter, now)
+            h1, h24, today, rate = await async_rain_from_counter(
+                self.hass, self.rain_counter, now
+            )
         except RainHistoryError as err:
             self.rain_error = str(err)
             self.calculated_rain = {}
             return
         self.rain_error = None
-        self.calculated_rain = {"rain_1h": h1, "rain_24h": h24, "rain_daily": today}
+        self.calculated_rain = {
+            "rain_1h": h1,
+            "rain_24h": h24,
+            "rain_daily": today,
+            "rain_rate": rate,
+        }
         if not self.config.get(CONF_RAIN_1H):
             m.rain_1h = h1
         if not self.config.get(CONF_RAIN_24H):
             m.rain_24h = h24
         if not self.config.get(CONF_RAIN_DAILY):
             m.rain_daily = today
+        if not self.config.get(CONF_RAIN_RATE):
+            m.rain_rate = rate
 
     def diagnostics(self) -> dict[str, Any]:
         return {

@@ -30,7 +30,7 @@
           "rain_total": "Folyamatosan növekvő csapadékszámláló. Az Időkép csapadékszámlálójához, és az üresen hagyott csapadékösszegek kiszámításához használja.",
           "solar_radiation": "W/m² vagy lux (a luxot közelítőleg váltja át).",
           "pressure_absolute": "Nem tengerszintre átszámított nyomás. Csak a Windy és a WOW-BE használja.",
-          "rain_rate": "Pillanatnyi csapadékintenzitás mm/h-ban. A WOW-BE és a Weathercloud használja."
+          "rain_rate": "Pillanatnyi csapadékintenzitás mm/h-ban. A WOW-BE és a Weathercloud használja. Ha üresen hagyod, a csapadékszámlálóból számolja (az elmúlt 10 perc csapadéka × 6)."
         }
       }
     }
@@ -66,11 +66,11 @@
           "rain_total": "Folyamatosan növekvő csapadékszámláló. Az Időkép csapadékszámlálójához, és az üresen hagyott csapadékösszegek kiszámításához használja.",
           "solar_radiation": "W/m² vagy lux (a luxot közelítőleg váltja át).",
           "pressure_absolute": "Nem tengerszintre átszámított nyomás. Csak a Windy és a WOW-BE használja.",
-          "rain_rate": "Pillanatnyi csapadékintenzitás mm/h-ban. A WOW-BE és a Weathercloud használja.",
+          "rain_rate": "Pillanatnyi csapadékintenzitás mm/h-ban. A WOW-BE és a Weathercloud használja. Ha üresen hagyod, a csapadékszámlálóból számolja (az elmúlt 10 perc csapadéka × 6).",
           "max_sensor_age": "Ha a hőmérséklet- vagy légnyomásszenzor ennyi ideje nem jelentkezett, az értékét nem tölti fel (hőmérséklet nélkül egyáltalán nincs feltöltés). 0 = kikapcsolva.",
           "quality_checks": "A fizikai határokon kívüli értékek (pl. -60…60 °C, 870…1090 hPa), a szélsebességnél kisebb széllökés, és a 15 percen belüli 8 °C-nál vagy 6 hPa-nál nagyobb ugrás kimarad a feltöltésből."
         },
-        "description": "Az állomás szenzorai és az adatellenőrzés. Csak a kültéri hőmérséklet kötelező, amit üresen hagysz, az egyszerűen nem megy fel.\n\nHa megadod a **csapadékszámlálót**, az 1 órás, a 24 órás és a napi csapadékot a rögzített előzményeiből számolja ki, ha azokat üresen hagyod."
+        "description": "Az állomás szenzorai és az adatellenőrzés. Csak a kültéri hőmérséklet kötelező, amit üresen hagysz, az egyszerűen nem megy fel.\n\nHa megadod a **csapadékszámlálót**, az 1 órás, a 24 órás és a napi csapadékot, valamint az intenzitást a rögzített előzményeiből számolja ki, ha azokat üresen hagyod."
       }
     }
   },
@@ -405,6 +405,9 @@
       },
       "calculated_rain_daily": {
         "name": "Mai csapadék (számolt)"
+      },
+      "calculated_rain_rate": {
+        "name": "Csapadékintenzitás (számolt)"
       }
     },
     "switch": {

@@ -21,5 +21,7 @@ async def test_rain_from_recorder(recorder_mock, hass: HomeAssistant, freezer) -
         await async_wait_recording_done(hass)
     freezer.tick(timedelta(minutes=5))
     # 08:00 10.0 | 09:00 11.0 (+1.0) | 10:00 0.2 (reset, +0.2) | 10:20 0.7 (+0.5) | now 10:25
-    one_h, day, today = await async_rain_from_counter(hass, "sensor.cnt")
+    one_h, day, today, rate = await async_rain_from_counter(hass, "sensor.cnt")
     assert (one_h, day, today) == (0.7, 1.7, 1.7)
+    # 10:15-10:25 window: +0.5 mm -> 3.0 mm/h
+    assert rate == 3.0
