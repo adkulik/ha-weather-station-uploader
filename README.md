@@ -32,8 +32,6 @@ You pick your station's sensors once, then add each site as an upload service. T
 
 > This integration replaces the [Weather Station Uploader blueprint](https://github.com/adkulik/ha-weather-uploader). See [Migrating from the blueprint](#-migrating-from-the-blueprint).
 
-> **Status:** in testing, not released yet.
-
 ---
 
 ## ❗ Please upload only reliable data
@@ -176,7 +174,7 @@ The Windy, WOW-BE, PWSWeather, Weathercloud, OpenWeatherMap and CWOP upload prot
 
 ## 📋 Changelog
 
-### 0.4.0 (unreleased)
+### 0.4.0 (2026-11-28)
 
 First version of the integration, the successor of the [3.1 blueprint](https://github.com/adkulik/ha-weather-uploader).
 
