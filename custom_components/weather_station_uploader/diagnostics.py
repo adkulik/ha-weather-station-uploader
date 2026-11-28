@@ -18,11 +18,12 @@ async def async_get_config_entry_diagnostics(
 ) -> dict[str, Any]:
     return {
         "sensors": {**entry.data, **entry.options},
+        "station": entry.runtime_data.station.diagnostics(),
         "services": {
             subentry.title: {
                 "config": async_redact_data(dict(subentry.data), TO_REDACT),
-                "runtime": entry.runtime_data[sid].diagnostics()
-                if sid in entry.runtime_data
+                "runtime": entry.runtime_data.services[sid].diagnostics()
+                if sid in entry.runtime_data.services
                 else None,
             }
             for sid, subentry in entry.subentries.items()

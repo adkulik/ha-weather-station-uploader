@@ -15,7 +15,7 @@ async def async_setup_entry(
     entry: WeatherUploaderConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    for subentry_id, service in entry.runtime_data.items():
+    for subentry_id, service in entry.runtime_data.services.items():
         async_add_entities([UploadNowButton(service)], config_subentry_id=subentry_id)
 
 

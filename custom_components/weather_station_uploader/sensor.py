@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
-from homeassistant.const import EntityCategory
+from homeassistant.const import EntityCategory, UnitOfPrecipitationDepth
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import WeatherUploaderConfigEntry
 from .const import SERVICE_LOGOS
-from .entity import UploadServiceEntity
+from .entity import StationEntity, UploadServiceEntity
+from .station import QUALITY_OK, QUALITY_PROBLEM, Station
 from .uploader import STATUSES
 
 
@@ -18,7 +19,14 @@ async def async_setup_entry(
     entry: WeatherUploaderConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    for subentry_id, service in entry.runtime_data.items():
+    station = entry.runtime_data.station
+    station_entities: list[SensorEntity] = [DataQualitySensor(station)]
+    if station.rain_counter:
+        station_entities += [
+            CalculatedRainSensor(station, key) for key in ("rain_1h", "rain_24h", "rain_daily")
+        ]
+    async_add_entities(station_entities)
+    for subentry_id, service in entry.runtime_data.services.items():
         async_add_entities(
             [
                 StatusSensor(service),
@@ -86,3 +94,38 @@ class UploadsTodaySensor(UploadServiceEntity, SensorEntity):
     @property
     def native_value(self) -> int:
         return self.service.uploads_today
+
+
+class DataQualitySensor(StationEntity, SensorEntity):
+    """OK, or which sensors were dropped and why."""
+
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = [QUALITY_OK, QUALITY_PROBLEM]
+
+    def __init__(self, station: Station) -> None:
+        super().__init__(station, "data_quality")
+
+    @property
+    def native_value(self) -> str | None:
+        return self.station.quality if self.station.last_read else None
+
+    @property
+    def extra_state_attributes(self) -> dict:
+        return {"issues": self.station.issues, "last_check": self.station.last_read}
+
+
+class CalculatedRainSensor(StationEntity, SensorEntity):
+    """Rain sums calculated from the rain counter."""
+
+    _attr_device_class = SensorDeviceClass.PRECIPITATION
+    _attr_native_unit_of_measurement = UnitOfPrecipitationDepth.MILLIMETERS
+    _attr_suggested_display_precision = 1
+    _attr_state_class = SensorStateClass.MEASUREMENT
+
+    def __init__(self, station: Station, key: str) -> None:
+        super().__init__(station, f"calculated_{key}")
+        self._key = key
+
+    @property
+    def native_value(self) -> float | None:
+        return self.station.calculated_rain.get(self._key)

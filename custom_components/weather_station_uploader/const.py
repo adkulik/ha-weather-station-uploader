@@ -9,6 +9,12 @@ VERSION: Final = "0.4.0"
 
 SUBENTRY_TYPE_SERVICE: Final = "service"
 
+# Station options: data quality
+CONF_MAX_AGE: Final = "max_sensor_age"  # minutes, 0 = off
+CONF_QUALITY_CHECKS: Final = "quality_checks"
+DEFAULT_MAX_AGE: Final = 120
+OPTION_KEYS: Final = (CONF_MAX_AGE, CONF_QUALITY_CHECKS)
+
 # Station sensors (config entry data / options)
 CONF_TEMPERATURE: Final = "temperature"
 CONF_HUMIDITY: Final = "humidity"

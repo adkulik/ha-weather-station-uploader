@@ -28,8 +28,9 @@ from .const import (
     REQUEST_TIMEOUT,
     SERVICE_NAMES,
 )
-from .measurement import Measurement, read_measurement
+from .measurement import Measurement
 from .protocols import CwopPacket, UploadRequest, build_request
+from .station import Station
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -45,9 +46,14 @@ class UploadService:
     """Uploads the station data to one service on a fixed schedule."""
 
     def __init__(
-        self, hass: HomeAssistant, entry: ConfigEntry, subentry: ConfigSubentry
+        self,
+        hass: HomeAssistant,
+        entry: ConfigEntry,
+        subentry: ConfigSubentry,
+        station: Station,
     ) -> None:
         self.hass = hass
+        self.station = station
         self.entry = entry
         self.subentry = subentry
         self.service: str = subentry.data[CONF_SERVICE]
@@ -130,8 +136,7 @@ class UploadService:
             self._today = now_local.date()
             self.uploads_today = 0
 
-        sensors = {**self.entry.data, **self.entry.options}
-        measurement = read_measurement(self.hass, sensors)
+        measurement = await self.station.async_read()
         self.last_measurement = measurement
         if measurement.temperature is None:
             self.status = STATUS_NO_DATA

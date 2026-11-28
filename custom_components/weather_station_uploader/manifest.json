@@ -1,6 +1,9 @@
 {
   "domain": "weather_station_uploader",
   "name": "Weather Station Uploader",
+  "after_dependencies": [
+    "recorder"
+  ],
   "codeowners": [
     "@adkulik"
   ],

@@ -24,10 +24,10 @@
         },
         "data_description": {
           "wind_direction": "Degrees (0–360) or a compass point (N, NNE … or É, ÉK …).",
-          "rain_1h": "Rolling 1-hour sum.",
-          "rain_24h": "Rolling 24-hour sum (not the daily total). Időkép format only.",
-          "rain_daily": "Total since midnight. Used as daily rain by every service.",
-          "rain_total": "Ever-increasing counter. Időkép format only.",
+          "rain_1h": "Rolling 1-hour sum. Leave empty to calculate it from the rain counter.",
+          "rain_24h": "Rolling 24-hour sum (not the daily total). Leave empty to calculate it from the rain counter.",
+          "rain_daily": "Total since midnight. Used as daily rain by every service. Leave empty to calculate it from the rain counter.",
+          "rain_total": "Ever-increasing rain counter. Used for Időkép's rain counter, and to calculate the rain sums you leave empty.",
           "solar_radiation": "W/m² or lux (lux is converted approximately).",
           "pressure_absolute": "Pressure not reduced to sea level. Only Windy and WOW-BE use it.",
           "rain_rate": "Current rain rate in mm/h. Used by WOW-BE and Weathercloud."
@@ -38,7 +38,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Station sensors",
+        "title": "Station settings",
         "data": {
           "temperature": "Outdoor temperature",
           "humidity": "Humidity",
@@ -54,18 +54,23 @@
           "rain_daily": "Rain since midnight",
           "rain_total": "Rain counter (total)",
           "solar_radiation": "Solar radiation",
-          "uv_index": "UV index"
+          "uv_index": "UV index",
+          "max_sensor_age": "Stale data limit",
+          "quality_checks": "Drop impossible values and sudden jumps"
         },
         "data_description": {
           "wind_direction": "Degrees (0–360) or a compass point (N, NNE … or É, ÉK …).",
-          "rain_1h": "Rolling 1-hour sum.",
-          "rain_24h": "Rolling 24-hour sum (not the daily total). Időkép format only.",
-          "rain_daily": "Total since midnight. Used as daily rain by every service.",
-          "rain_total": "Ever-increasing counter. Időkép format only.",
+          "rain_1h": "Rolling 1-hour sum. Leave empty to calculate it from the rain counter.",
+          "rain_24h": "Rolling 24-hour sum (not the daily total). Leave empty to calculate it from the rain counter.",
+          "rain_daily": "Total since midnight. Used as daily rain by every service. Leave empty to calculate it from the rain counter.",
+          "rain_total": "Ever-increasing rain counter. Used for Időkép's rain counter, and to calculate the rain sums you leave empty.",
           "solar_radiation": "W/m² or lux (lux is converted approximately).",
           "pressure_absolute": "Pressure not reduced to sea level. Only Windy and WOW-BE use it.",
-          "rain_rate": "Current rain rate in mm/h. Used by WOW-BE and Weathercloud."
-        }
+          "rain_rate": "Current rain rate in mm/h. Used by WOW-BE and Weathercloud.",
+          "max_sensor_age": "If the temperature or pressure sensor hasn't reported for this long, its value is not uploaded (no temperature: no upload at all). 0 turns it off.",
+          "quality_checks": "Values outside physical limits (e.g. -60…60 °C, 870…1090 hPa), gusts below the wind speed, and jumps of more than 8 °C or 6 hPa within 15 minutes are left out of the upload."
+        },
+        "description": "The station's sensors and data checks. Only the outdoor temperature is required; anything left empty is simply not uploaded.\n\nIf you set the **rain counter**, the 1-hour, 24-hour and daily rain are calculated from its recorded history for the ones you leave empty."
       }
     }
   },
@@ -384,6 +389,22 @@
       },
       "uploads_today": {
         "name": "Uploads today"
+      },
+      "data_quality": {
+        "name": "Data quality",
+        "state": {
+          "ok": "OK",
+          "problem": "Dropped values"
+        }
+      },
+      "calculated_rain_1h": {
+        "name": "Rain last hour (calculated)"
+      },
+      "calculated_rain_24h": {
+        "name": "Rain last 24 hours (calculated)"
+      },
+      "calculated_rain_daily": {
+        "name": "Rain today (calculated)"
       }
     },
     "switch": {

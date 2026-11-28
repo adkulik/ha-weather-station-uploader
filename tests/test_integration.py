@@ -81,7 +81,7 @@ async def test_full_flow_and_upload(hass: HomeAssistant, aioclient_mock) -> None
     assert len(entry.subentries) == 2
     ent_reg = er.async_get(hass)
     ids = sorted(e.entity_id for e in er.async_entries_for_config_entry(ent_reg, entry.entry_id))
-    assert len(ids) == 2 * 6, ids
+    assert len(ids) == 2 * 6 + 1, ids  # + station data quality
 
     buttons = [i for i in ids if i.startswith("button.")]
     for b in buttons:
@@ -116,7 +116,7 @@ async def test_failure_creates_issue_and_pause(hass: HomeAssistant, aioclient_mo
         text="INVALIDPASSWORDID|Password or key and/or id are incorrect",
     )
     entry = await _setup(hass, aioclient_mock, [("wunderground", {})])
-    service = next(iter(entry.runtime_data.values()))
+    service = next(iter(entry.runtime_data.services.values()))
     for _ in range(FAILURES_BEFORE_ISSUE):
         await service.async_upload()
     assert service.status == "error"
@@ -155,7 +155,7 @@ async def test_options_flow(hass: HomeAssistant, aioclient_mock) -> None:
     r = await hass.config_entries.options.async_init(entry.entry_id)
     r = await hass.config_entries.options.async_configure(r["flow_id"], {"temperature": "sensor.p2"})
     assert r["type"] is FlowResultType.CREATE_ENTRY
-    assert entry.options == {"temperature": "sensor.p2"}
+    assert entry.options == {"temperature": "sensor.p2", "max_sensor_age": 120, "quality_checks": True}
 
 
 def test_metesz_and_idokep_wu_urls() -> None:

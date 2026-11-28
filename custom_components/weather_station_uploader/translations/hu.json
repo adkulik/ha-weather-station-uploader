@@ -24,10 +24,10 @@
         },
         "data_description": {
           "wind_direction": "Fokban (0–360) vagy égtáj-rövidítésként (N, NNE … vagy É, ÉK …).",
-          "rain_1h": "Gördülő 1 órás összeg.",
-          "rain_24h": "Gördülő 24 órás összeg (nem a napi összeg). Csak Időkép formátumban megy fel.",
-          "rain_daily": "Éjfél óta hullott csapadék. Minden szolgáltatás ezt használja napi csapadékként.",
-          "rain_total": "Folyamatosan növekvő számláló. Csak Időkép formátumban megy fel.",
+          "rain_1h": "Csúszó 1 órás összeg. Ha üresen hagyod, a csapadékszámlálóból számolja.",
+          "rain_24h": "Csúszó 24 órás összeg (nem a napi). Ha üresen hagyod, a csapadékszámlálóból számolja.",
+          "rain_daily": "Éjfél óta. Minden szolgáltatás ezt küldi napi csapadékként. Ha üresen hagyod, a csapadékszámlálóból számolja.",
+          "rain_total": "Folyamatosan növekvő csapadékszámláló. Az Időkép csapadékszámlálójához, és az üresen hagyott csapadékösszegek kiszámításához használja.",
           "solar_radiation": "W/m² vagy lux (a luxot közelítőleg váltja át).",
           "pressure_absolute": "Nem tengerszintre átszámított nyomás. Csak a Windy és a WOW-BE használja.",
           "rain_rate": "Pillanatnyi csapadékintenzitás mm/h-ban. A WOW-BE és a Weathercloud használja."
@@ -38,7 +38,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Az állomás szenzorai",
+        "title": "Állomás beállításai",
         "data": {
           "temperature": "Kültéri hőmérséklet",
           "humidity": "Páratartalom",
@@ -54,18 +54,23 @@
           "rain_daily": "Csapadék éjfél óta",
           "rain_total": "Csapadékszámláló (összes)",
           "solar_radiation": "Napsugárzás",
-          "uv_index": "UV-index"
+          "uv_index": "UV-index",
+          "max_sensor_age": "Elavult adat határa",
+          "quality_checks": "Lehetetlen értékek és hirtelen ugrások kiszűrése"
         },
         "data_description": {
           "wind_direction": "Fokban (0–360) vagy égtáj-rövidítésként (N, NNE … vagy É, ÉK …).",
-          "rain_1h": "Gördülő 1 órás összeg.",
-          "rain_24h": "Gördülő 24 órás összeg (nem a napi összeg). Csak Időkép formátumban megy fel.",
-          "rain_daily": "Éjfél óta hullott csapadék. Minden szolgáltatás ezt használja napi csapadékként.",
-          "rain_total": "Folyamatosan növekvő számláló. Csak Időkép formátumban megy fel.",
+          "rain_1h": "Csúszó 1 órás összeg. Ha üresen hagyod, a csapadékszámlálóból számolja.",
+          "rain_24h": "Csúszó 24 órás összeg (nem a napi). Ha üresen hagyod, a csapadékszámlálóból számolja.",
+          "rain_daily": "Éjfél óta. Minden szolgáltatás ezt küldi napi csapadékként. Ha üresen hagyod, a csapadékszámlálóból számolja.",
+          "rain_total": "Folyamatosan növekvő csapadékszámláló. Az Időkép csapadékszámlálójához, és az üresen hagyott csapadékösszegek kiszámításához használja.",
           "solar_radiation": "W/m² vagy lux (a luxot közelítőleg váltja át).",
           "pressure_absolute": "Nem tengerszintre átszámított nyomás. Csak a Windy és a WOW-BE használja.",
-          "rain_rate": "Pillanatnyi csapadékintenzitás mm/h-ban. A WOW-BE és a Weathercloud használja."
-        }
+          "rain_rate": "Pillanatnyi csapadékintenzitás mm/h-ban. A WOW-BE és a Weathercloud használja.",
+          "max_sensor_age": "Ha a hőmérséklet- vagy légnyomásszenzor ennyi ideje nem jelentkezett, az értékét nem tölti fel (hőmérséklet nélkül egyáltalán nincs feltöltés). 0 = kikapcsolva.",
+          "quality_checks": "A fizikai határokon kívüli értékek (pl. -60…60 °C, 870…1090 hPa), a szélsebességnél kisebb széllökés, és a 15 percen belüli 8 °C-nál vagy 6 hPa-nál nagyobb ugrás kimarad a feltöltésből."
+        },
+        "description": "Az állomás szenzorai és az adatellenőrzés. Csak a kültéri hőmérséklet kötelező, amit üresen hagysz, az egyszerűen nem megy fel.\n\nHa megadod a **csapadékszámlálót**, az 1 órás, a 24 órás és a napi csapadékot a rögzített előzményeiből számolja ki, ha azokat üresen hagyod."
       }
     }
   },
@@ -384,6 +389,22 @@
       },
       "uploads_today": {
         "name": "Mai feltöltések"
+      },
+      "data_quality": {
+        "name": "Adatminőség",
+        "state": {
+          "ok": "Rendben",
+          "problem": "Kiszűrt értékek"
+        }
+      },
+      "calculated_rain_1h": {
+        "name": "Csapadék az elmúlt órában (számolt)"
+      },
+      "calculated_rain_24h": {
+        "name": "Csapadék az elmúlt 24 órában (számolt)"
+      },
+      "calculated_rain_daily": {
+        "name": "Mai csapadék (számolt)"
       }
     },
     "switch": {

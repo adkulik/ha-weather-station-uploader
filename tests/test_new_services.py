@@ -123,7 +123,7 @@ async def test_cwop_flow_and_send(hass: HomeAssistant) -> None:
     )
     assert r["type"] is FlowResultType.CREATE_ENTRY
     await hass.async_block_till_done()
-    service = next(iter(entry.runtime_data.values()))
+    service = next(iter(entry.runtime_data.services.values()))
     reader = MagicMock(readline=AsyncMock(side_effect=[b"# banner\r\n", b"# logresp FW1234 unverified\r\n"]))
     writer = MagicMock(drain=AsyncMock(), wait_closed=AsyncMock())
     with patch("asyncio.open_connection", AsyncMock(return_value=(reader, writer))):

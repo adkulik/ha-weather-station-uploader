@@ -22,6 +22,9 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers import selector
 
 from .const import (
+    CONF_MAX_AGE,
+    CONF_QUALITY_CHECKS,
+    DEFAULT_MAX_AGE,
     CONF_LATITUDE,
     CONF_LONGITUDE,
     CONF_PRESSURE_ABSOLUTE,
@@ -63,6 +66,7 @@ from .const import (
     SERVICE_NAMES,
     SERVICE_HELP_URLS,
     SERVICE_SITES,
+    OPTION_KEYS,
     SERVICES,
     SUBENTRY_TYPE_SERVICE,
 )
@@ -110,8 +114,29 @@ def _sensors_schema(current: dict[str, Any]) -> vol.Schema:
 
 
 def _clean(user_input: dict[str, Any]) -> dict[str, Any]:
-    """Keep only the sensors that were filled in."""
-    return {k: v for k, v in user_input.items() if k in SENSOR_KEYS and v}
+    """Keep the sensors that were filled in, and the data-quality options."""
+    data = {k: v for k, v in user_input.items() if k in SENSOR_KEYS and v}
+    data.update({k: user_input[k] for k in OPTION_KEYS if k in user_input})
+    return data
+
+
+def _options_schema(current: dict[str, Any]) -> vol.Schema:
+    """Sensors, then the data-quality settings."""
+    return _sensors_schema(current).extend(
+        {
+            vol.Required(
+                CONF_MAX_AGE, default=int(current.get(CONF_MAX_AGE, DEFAULT_MAX_AGE))
+            ): selector.NumberSelector(
+                selector.NumberSelectorConfig(
+                    min=0, max=1440, step=10, unit_of_measurement="min",
+                    mode=selector.NumberSelectorMode.BOX,
+                )
+            ),
+            vol.Required(
+                CONF_QUALITY_CHECKS, default=bool(current.get(CONF_QUALITY_CHECKS, True))
+            ): selector.BooleanSelector(),
+        }
+    )
 
 
 class WeatherUploaderConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -149,7 +174,7 @@ class WeatherUploaderOptionsFlow(OptionsFlow):
         if user_input is not None:
             return self.async_create_entry(data=_clean(user_input))
         current = {**self.config_entry.data, **self.config_entry.options}
-        return self.async_show_form(step_id="init", data_schema=_sensors_schema(current))
+        return self.async_show_form(step_id="init", data_schema=_options_schema(current))
 
 
 SECRET_SELECTOR = selector.TextSelector(
