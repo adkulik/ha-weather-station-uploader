@@ -8,9 +8,9 @@ from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.core import HomeAssistant
 
 from . import WeatherUploaderConfigEntry
-from .const import CONF_KEY, CONF_STATION_ID
+from .const import CONF_KEY, CONF_SERVICE, CONF_STATION_ID, CONF_STATION_NAME
 
-TO_REDACT = {CONF_KEY, CONF_STATION_ID, "latitude", "longitude"}
+TO_REDACT = {CONF_KEY, CONF_STATION_ID, CONF_STATION_NAME, "latitude", "longitude"}
 
 
 async def async_get_config_entry_diagnostics(
@@ -20,12 +20,14 @@ async def async_get_config_entry_diagnostics(
         "sensors": {**entry.data, **entry.options},
         "station": entry.runtime_data.station.diagnostics(),
         "services": {
-            subentry.title: {
+            # Keyed by service and position: the subentry title holds the
+            # station ID, which for some services is the account user name.
+            f"{subentry.data.get(CONF_SERVICE, 'service')}_{index}": {
                 "config": async_redact_data(dict(subentry.data), TO_REDACT),
                 "runtime": entry.runtime_data.services[sid].diagnostics()
                 if sid in entry.runtime_data.services
                 else None,
             }
-            for sid, subentry in entry.subentries.items()
+            for index, (sid, subentry) in enumerate(entry.subentries.items(), 1)
         },
     }

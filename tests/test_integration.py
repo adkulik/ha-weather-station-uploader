@@ -171,3 +171,25 @@ def test_metesz_and_idokep_wu_urls() -> None:
     r = build_request({"service": "idokep", "station_id": "a", "key": "b", "account_type": "pro",
                        "upload_format": "wu"}, m, now, now)
     assert r.base_url == "https://pro.idokep.hu/sendws.php"
+
+
+async def test_diagnostics_hide_account_names(hass: HomeAssistant, aioclient_mock) -> None:
+    from custom_components.weather_station_uploader.diagnostics import (
+        async_get_config_entry_diagnostics,
+    )
+
+    entry = await _setup(hass, aioclient_mock, [("idokep", {"account_type": "normal", "upload_format": "idokep"})])
+    diag = await async_get_config_entry_diagnostics(hass, entry)
+    assert list(diag["services"]) == ["idokep_1"]
+    assert "ST1" not in repr(diag["services"])
+
+
+async def test_awekas_german_login_error_fails(hass: HomeAssistant, aioclient_mock) -> None:
+    from custom_components.weather_station_uploader.protocols import URL_AWEKAS
+
+    aioclient_mock.get(URL_AWEKAS, text="Benutzer/Passwort Fehler")
+    entry = await _setup(hass, aioclient_mock, [("awekas", {})])
+    sid = next(iter(entry.subentries))
+    service = entry.runtime_data.services[sid]
+    await service.async_upload()
+    assert service.diagnostics()["last_error"]

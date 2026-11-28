@@ -69,3 +69,8 @@ async def test_flow(hass: HomeAssistant, service: str, title: str) -> None:
     )
     assert r["type"] is FlowResultType.CREATE_ENTRY
     assert next(iter(entry.subentries.values())).title == title
+
+
+def test_password_services_use_https():
+    assert URL_AWEKAS.startswith("https://")
+    assert URL_WINDGURU.startswith("https://")

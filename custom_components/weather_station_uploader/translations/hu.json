@@ -284,7 +284,7 @@
         },
         "awekas": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nRegisztráld az állomást az [awekas.at]({help_url}) oldalon, és a *Report mode* beállítást állítsd **WU Fastlink**-re. Az AWEKAS-felhasználóneveddel és jelszavaddal küld. Az AWEKAS csak sima HTTP-n fogad adatot, ezért olyan jelszót használj, amit máshol nem.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nRegisztráld az állomást az [awekas.at]({help_url}) oldalon, és a *Report mode* beállítást állítsd **WU Fastlink**-re. Az AWEKAS-felhasználóneveddel és jelszavaddal küld.",
           "data": {
             "interval": "Feltöltés gyakorisága",
             "station_id": "AWEKAS-felhasználónév",
@@ -293,7 +293,7 @@
         },
         "reconfigure_awekas": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nRegisztráld az állomást az [awekas.at]({help_url}) oldalon, és a *Report mode* beállítást állítsd **WU Fastlink**-re. Az AWEKAS-felhasználóneveddel és jelszavaddal küld. Az AWEKAS csak sima HTTP-n fogad adatot, ezért olyan jelszót használj, amit máshol nem.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nRegisztráld az állomást az [awekas.at]({help_url}) oldalon, és a *Report mode* beállítást állítsd **WU Fastlink**-re. Az AWEKAS-felhasználóneveddel és jelszavaddal küld.",
           "data": {
             "interval": "Feltöltés gyakorisága",
             "station_id": "AWEKAS-felhasználónév",

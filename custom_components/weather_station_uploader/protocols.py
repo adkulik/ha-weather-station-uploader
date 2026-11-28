@@ -65,10 +65,10 @@ URL_PWSWEATHER = "https://pwsupdate.pwsweather.com/api/v1/submitwx"
 URL_WEATHERCLOUD = "https://api.weathercloud.net/v01/set"
 URL_OWM_MEASUREMENTS = "https://api.openweathermap.org/data/3.0/measurements"
 URL_OWM_STATIONS = "https://api.openweathermap.org/data/3.0/stations"
-# AWEKAS takes the WU protocol ("WU Fastlink"); documented on port 80 only
-URL_AWEKAS = "http://ws.awekas.at/weatherstation/updateweatherstation.php"
+# AWEKAS takes the WU protocol ("WU Fastlink")
+URL_AWEKAS = "https://ws.awekas.at/weatherstation/updateweatherstation.php"
 # Windguru upload API; the password never leaves HA, only an MD5 hash of it
-URL_WINDGURU = "http://www.windguru.cz/upload/api.php"
+URL_WINDGURU = "https://www.windguru.cz/upload/api.php"
 
 CWOP_HOST = "cwop.aprs.net"
 CWOP_PORT = 14580

@@ -98,7 +98,6 @@ Copy the `custom_components/weather_station_uploader` folder into your Home Assi
    * *Időkép – Upload format (Normal only):* Időkép format (24-hour rain) or Weather Underground format (daily rain; only this one shows solar radiation as global radiation on Időkép).
    * *Windy, PWSWeather, CWOP:* at most every 5 minutes. *Weathercloud:* at most every 10 minutes (free accounts).
    * *CWOP:* the coordinates are sent in a public APRS packet; they default to your Home Assistant location.
-   * *AWEKAS:* uploads go over plain HTTP (AWEKAS doesn't offer HTTPS for this), so use a password you don't use anywhere else.
    * *Windguru:* the password itself is never sent, only a salted MD5 hash of it.
 
 Credentials can be changed any time with the service's **Reconfigure** option.
@@ -173,6 +172,12 @@ The Windy, WOW-BE, PWSWeather, Weathercloud, OpenWeatherMap and CWOP upload prot
 ---
 
 ## 📋 Changelog
+
+### 0.4.1 (2026-11-28)
+
+* AWEKAS and Windguru uploads now go over HTTPS, so every site with a password is encrypted.
+* AWEKAS login errors (reported in German) are now recognised as failed uploads.
+* Diagnostics no longer show the station ID or user name in the service titles.
 
 ### 0.4.0 (2026-11-28)
 

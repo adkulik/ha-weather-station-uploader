@@ -177,7 +177,7 @@ class UploadService:
             if request.check == "body_200" and body != "200":
                 raise UploadError(f"code {body[:40] or resp.status}")
             if request.check == "no_error" and any(
-                word in body.lower() for word in ("error", "invalid", "wrong", "fail")
+                word in body.lower() for word in ("error", "fehler", "invalid", "wrong", "fail")
             ):
                 raise UploadError(body[:120])
             if request.check == "status_204" and resp.status != 204:
