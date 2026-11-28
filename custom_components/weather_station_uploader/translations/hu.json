@@ -1,0 +1,368 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Időjárás-állomás",
+        "description": "Válaszd ki az állomásod szenzorait. Csak a kültéri hőmérséklet kötelező, amit üresen hagysz, az egyszerűen nem megy fel. A mértékegységeket automatikusan átváltja. Ezután az integráció oldalán add hozzá a feltöltési szolgáltatásokat (Időkép, Weather Underground, Windy …).\n\nCsak hiteles adatot tölts fel: hőmérő 2 m magasan, árnyékolóban; szélmérő szabad területen (ideálisan 10 m); csapadékmérő vízszintesen, takarás nélkül; légnyomásból mindig a tengerszintre átszámított (relatív) értéket küldd.",
+        "data": {
+          "name": "Állomás neve",
+          "temperature": "Kültéri hőmérséklet",
+          "humidity": "Páratartalom",
+          "pressure": "Légnyomás (tengerszinti)",
+          "pressure_absolute": "Állomásnyomás (abszolút)",
+          "indoor_temperature": "Beltéri hőmérséklet",
+          "wind_direction": "Szélirány",
+          "wind_speed": "Szélsebesség",
+          "wind_gust": "Széllökés",
+          "rain_1h": "Csapadék, utolsó 1 óra",
+          "rain_rate": "Csapadékintenzitás",
+          "rain_24h": "Csapadék, utolsó 24 óra",
+          "rain_daily": "Csapadék éjfél óta",
+          "rain_total": "Csapadékszámláló (összes)",
+          "solar_radiation": "Napsugárzás",
+          "uv_index": "UV-index"
+        },
+        "data_description": {
+          "wind_direction": "Fokban (0–360) vagy égtáj-rövidítésként (N, NNE … vagy É, ÉK …).",
+          "rain_1h": "Gördülő 1 órás összeg.",
+          "rain_24h": "Gördülő 24 órás összeg (nem a napi összeg). Csak Időkép formátumban megy fel.",
+          "rain_daily": "Éjfél óta hullott csapadék. Minden szolgáltatás ezt használja napi csapadékként.",
+          "rain_total": "Folyamatosan növekvő számláló. Csak Időkép formátumban megy fel.",
+          "solar_radiation": "W/m² vagy lux (a luxot közelítőleg váltja át).",
+          "pressure_absolute": "Nem tengerszintre átszámított nyomás. Csak a Windy és a WOW-BE használja.",
+          "rain_rate": "Pillanatnyi csapadékintenzitás mm/h-ban. A WOW-BE és a Weathercloud használja."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Az állomás szenzorai",
+        "data": {
+          "temperature": "Kültéri hőmérséklet",
+          "humidity": "Páratartalom",
+          "pressure": "Légnyomás (tengerszinti)",
+          "pressure_absolute": "Állomásnyomás (abszolút)",
+          "indoor_temperature": "Beltéri hőmérséklet",
+          "wind_direction": "Szélirány",
+          "wind_speed": "Szélsebesség",
+          "wind_gust": "Széllökés",
+          "rain_1h": "Csapadék, utolsó 1 óra",
+          "rain_rate": "Csapadékintenzitás",
+          "rain_24h": "Csapadék, utolsó 24 óra",
+          "rain_daily": "Csapadék éjfél óta",
+          "rain_total": "Csapadékszámláló (összes)",
+          "solar_radiation": "Napsugárzás",
+          "uv_index": "UV-index"
+        },
+        "data_description": {
+          "wind_direction": "Fokban (0–360) vagy égtáj-rövidítésként (N, NNE … vagy É, ÉK …).",
+          "rain_1h": "Gördülő 1 órás összeg.",
+          "rain_24h": "Gördülő 24 órás összeg (nem a napi összeg). Csak Időkép formátumban megy fel.",
+          "rain_daily": "Éjfél óta hullott csapadék. Minden szolgáltatás ezt használja napi csapadékként.",
+          "rain_total": "Folyamatosan növekvő számláló. Csak Időkép formátumban megy fel.",
+          "solar_radiation": "W/m² vagy lux (a luxot közelítőleg váltja át).",
+          "pressure_absolute": "Nem tengerszintre átszámított nyomás. Csak a Windy és a WOW-BE használja.",
+          "rain_rate": "Pillanatnyi csapadékintenzitás mm/h-ban. A WOW-BE és a Weathercloud használja."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "service": {
+      "entry_type": "Feltöltési szolgáltatás",
+      "initiate_flow": {
+        "user": "Feltöltési szolgáltatás hozzáadása"
+      },
+      "step": {
+        "user": {
+          "title": "Feltöltési szolgáltatás",
+          "description": "Hová menjenek az adatok?",
+          "data": {
+            "service": "Szolgáltatás"
+          }
+        },
+        "idokep": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz idokep.hu-n regisztrált állomásod felhasználóneve és jelszava. Új állomást a [haladó szintű regisztrációval](https://www.idokep.hu/regisztracio?szint=halado) hozhatsz létre.",
+          "data": {
+            "account_type": "Fióktípus",
+            "upload_format": "Feltöltési formátum",
+            "station_id": "Felhasználónév",
+            "key": "Jelszó",
+            "interval": "Feltöltés gyakorisága"
+          },
+          "data_description": {
+            "account_type": "Normál, ha a haladó szintű regisztrációval hoztad létre a fiókod. A Pro csak speciális esetekben kell.",
+            "upload_format": "Csak Normál fióknál számít. Pro fióknál mindig Időkép formátum."
+          }
+        },
+        "reconfigure_idokep": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz idokep.hu-n regisztrált állomásod felhasználóneve és jelszava. Új állomást a [haladó szintű regisztrációval](https://www.idokep.hu/regisztracio?szint=halado) hozhatsz létre.",
+          "data": {
+            "account_type": "Fióktípus",
+            "upload_format": "Feltöltési formátum",
+            "station_id": "Felhasználónév",
+            "key": "Jelszó",
+            "interval": "Feltöltés gyakorisága"
+          },
+          "data_description": {
+            "account_type": "Normál, ha a haladó szintű regisztrációval hoztad létre a fiókod. A Pro csak speciális esetekben kell.",
+            "upload_format": "Csak Normál fióknál számít. Pro fióknál mindig Időkép formátum."
+          }
+        },
+        "metnet": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz állomásazonosítót és a kulcsot a Metnet állomásod beállításainál, a *Weather Underground protokollal küldő állomás* résznél találod.",
+          "data": {
+            "station_id": "Állomásazonosító (Station ID)",
+            "key": "Kulcs (Station Key)",
+            "interval": "Feltöltés gyakorisága"
+          }
+        },
+        "reconfigure_metnet": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz állomásazonosítót és a kulcsot a Metnet állomásod beállításainál, a *Weather Underground protokollal küldő állomás* résznél találod.",
+          "data": {
+            "station_id": "Állomásazonosító (Station ID)",
+            "key": "Kulcs (Station Key)",
+            "interval": "Feltöltés gyakorisága"
+          }
+        },
+        "metesz": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA HungaroMet önkéntes megfigyelőhálózata. A PWS azonosítót és a fix jelszót a MET-ÉSZ-ben az állomásod helyszínére belépve, a *Beállítás* lapon találod ([útmutató](https://docs.google.com/document/d/1tJW0m9SudvlGxoeCq2PnnRyquk1i1p9iz93StwaQMNY)).",
+          "data": {
+            "station_id": "PWS azonosító",
+            "key": "Fix jelszó",
+            "interval": "Feltöltés gyakorisága"
+          }
+        },
+        "reconfigure_metesz": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA HungaroMet önkéntes megfigyelőhálózata. A PWS azonosítót és a fix jelszót a MET-ÉSZ-ben az állomásod helyszínére belépve, a *Beállítás* lapon találod ([útmutató](https://docs.google.com/document/d/1tJW0m9SudvlGxoeCq2PnnRyquk1i1p9iz93StwaQMNY)).",
+          "data": {
+            "station_id": "PWS azonosító",
+            "key": "Fix jelszó",
+            "interval": "Feltöltés gyakorisága"
+          }
+        },
+        "wunderground": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA Station ID-t és a Station Key-t a Weather Underground fiókodban, a [My Devices](https://www.wunderground.com/member/devices) oldalon találod.",
+          "data": {
+            "station_id": "Station ID",
+            "key": "Station Key",
+            "interval": "Feltöltés gyakorisága"
+          }
+        },
+        "reconfigure_wunderground": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA Station ID-t és a Station Key-t a Weather Underground fiókodban, a [My Devices](https://www.wunderground.com/member/devices) oldalon találod.",
+          "data": {
+            "station_id": "Station ID",
+            "key": "Station Key",
+            "interval": "Feltöltés gyakorisága"
+          }
+        },
+        "windy": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz állomást a [stations.windy.com](https://stations.windy.com) oldalon regisztrálhatod; ott látod a Station ID-t és a Station password-öt. A Windy legfeljebb 5 percenként fogad adatot, és az állomásnyomást kéri: ha megadtad az *Állomásnyomás* szenzort, azt küldi, különben a tengerszintit.",
+          "data": {
+            "interval": "Feltöltés gyakorisága",
+            "station_id": "Station ID",
+            "key": "Station password"
+          }
+        },
+        "reconfigure_windy": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz állomást a [stations.windy.com](https://stations.windy.com) oldalon regisztrálhatod; ott látod a Station ID-t és a Station password-öt. A Windy legfeljebb 5 percenként fogad adatot, és az állomásnyomást kéri: ha megadtad az *Állomásnyomás* szenzort, azt küldi, különben a tengerszintit.",
+          "data": {
+            "interval": "Feltöltés gyakorisága",
+            "station_id": "Station ID",
+            "key": "Station password"
+          }
+        },
+        "wowbe": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA belga KMI/IRM megfigyelőhálózata (a Met Office WOW utódja). A Site ID-t és az Authentication Key-t (PIN vagy jelszó) a [wow.meteo.be](https://wow.meteo.be) oldalon, az állomásod beállításainál találod. Csapadékintenzitásként (*rainin*) a *Csapadékintenzitás* szenzort küldi.",
+          "data": {
+            "interval": "Feltöltés gyakorisága",
+            "station_id": "Site ID",
+            "key": "Authentication Key"
+          }
+        },
+        "reconfigure_wowbe": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA belga KMI/IRM megfigyelőhálózata (a Met Office WOW utódja). A Site ID-t és az Authentication Key-t (PIN vagy jelszó) a [wow.meteo.be](https://wow.meteo.be) oldalon, az állomásod beállításainál találod. Csapadékintenzitásként (*rainin*) a *Csapadékintenzitás* szenzort küldi.",
+          "data": {
+            "interval": "Feltöltés gyakorisága",
+            "station_id": "Site ID",
+            "key": "Authentication Key"
+          }
+        },
+        "pwsweather": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz AerisWeather PWSWeather hálózata. A Station ID-t és az API kulcsot a [dashboard.pwsweather.com](https://dashboard.pwsweather.com) oldalon, az állomásod adatainál találod. Legfeljebb 5 percenként érdemes küldeni.",
+          "data": {
+            "interval": "Feltöltés gyakorisága",
+            "station_id": "Station ID",
+            "key": "API Key / jelszó"
+          }
+        },
+        "reconfigure_pwsweather": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAz AerisWeather PWSWeather hálózata. A Station ID-t és az API kulcsot a [dashboard.pwsweather.com](https://dashboard.pwsweather.com) oldalon, az állomásod adatainál találod. Legfeljebb 5 percenként érdemes küldeni.",
+          "data": {
+            "interval": "Feltöltés gyakorisága",
+            "station_id": "Station ID",
+            "key": "API Key / jelszó"
+          }
+        },
+        "weathercloud": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA WID-et és a Key-t a [weathercloud.net](https://weathercloud.net) oldalon, az eszközöd (Devices) beállításainál találod. Az ingyenes fiók legfeljebb 10 percenként fogad adatot.",
+          "data": {
+            "interval": "Feltöltés gyakorisága",
+            "station_id": "Weathercloud ID (WID)",
+            "key": "Key"
+          }
+        },
+        "reconfigure_weathercloud": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nA WID-et és a Key-t a [weathercloud.net](https://weathercloud.net) oldalon, az eszközöd (Devices) beállításainál találod. Az ingyenes fiók legfeljebb 10 percenként fogad adatot.",
+          "data": {
+            "interval": "Feltöltés gyakorisága",
+            "station_id": "Weathercloud ID (WID)",
+            "key": "Key"
+          }
+        },
+        "openweathermap": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nKell hozzá egy OpenWeatherMap API kulcs ([API keys](https://home.openweathermap.org/api_keys)). Az állomást az integráció hozza létre a Home Assistant helyével; ha ilyen nevű állomásod már van, azt használja.",
+          "data": {
+            "interval": "Feltöltés gyakorisága",
+            "station_name": "Állomás neve (external ID)",
+            "key": "API kulcs"
+          }
+        },
+        "reconfigure_openweathermap": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nKell hozzá egy OpenWeatherMap API kulcs ([API keys](https://home.openweathermap.org/api_keys)). Az állomást az integráció hozza létre a Home Assistant helyével; ha ilyen nevű állomásod már van, azt használja.",
+          "data": {
+            "interval": "Feltöltés gyakorisága",
+            "key": "API kulcs",
+            "station_id": "Belső állomásazonosító"
+          }
+        },
+        "cwop": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nCitizen Weather Observer Program: az adatok a NOAA MADIS rendszerébe kerülnek. Azonosítót a [wxqa.com](http://www.wxqa.com/SIGN-UP.html) oldalon kérhetsz (pl. FW1234); jelszó nem kell. A koordináták az APRS csomagban nyilvánosan megjelennek, alapértelmezésként a Home Assistant helye. Legfeljebb 5 percenként küld.",
+          "data": {
+            "interval": "Feltöltés gyakorisága",
+            "station_id": "CWOP azonosító (callsign)",
+            "latitude": "Szélesség",
+            "longitude": "Hosszúság"
+          }
+        },
+        "reconfigure_cwop": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nCitizen Weather Observer Program: az adatok a NOAA MADIS rendszerébe kerülnek. Azonosítót a [wxqa.com](http://www.wxqa.com/SIGN-UP.html) oldalon kérhetsz (pl. FW1234); jelszó nem kell. A koordináták az APRS csomagban nyilvánosan megjelennek, alapértelmezésként a Home Assistant helye. Legfeljebb 5 percenként küld.",
+          "data": {
+            "interval": "Feltöltés gyakorisága",
+            "station_id": "CWOP azonosító (callsign)",
+            "latitude": "Szélesség",
+            "longitude": "Hosszúság"
+          }
+        }
+      },
+      "abort": {
+        "already_configured": "Ez az állomás ennél a szolgáltatásnál már be van állítva.",
+        "reconfigure_successful": "Mentve."
+      },
+      "error": {
+        "invalid_auth": "Érvénytelen API kulcs.",
+        "cannot_connect": "Nem sikerült kapcsolódni.",
+        "cannot_create": "Nem sikerült létrehozni az állomást."
+      }
+    }
+  },
+  "selector": {
+    "service": {
+      "options": {
+        "idokep": "Időkép – idokep.hu",
+        "metnet": "Metnet – metnet.hu",
+        "metesz": "MET-ÉSZ (HungaroMet) – metesz.met.hu",
+        "wunderground": "Weather Underground – wunderground.com",
+        "windy": "Windy – stations.windy.com",
+        "wowbe": "WOW-BE (KMI/IRM, Belgium) – wow.meteo.be",
+        "pwsweather": "PWSWeather – pwsweather.com",
+        "weathercloud": "Weathercloud – weathercloud.net",
+        "openweathermap": "OpenWeatherMap – openweathermap.org",
+        "cwop": "CWOP (NOAA) – wxqa.com"
+      }
+    },
+    "account_type": {
+      "options": {
+        "normal": "Normál",
+        "pro": "Pro"
+      }
+    },
+    "upload_format": {
+      "options": {
+        "idokep": "Időkép formátum (sendws.php)",
+        "wu": "Weather Underground formátum"
+      }
+    },
+    "interval": {
+      "options": {
+        "1": "Percenként",
+        "2": "2 percenként",
+        "5": "5 percenként",
+        "10": "10 percenként",
+        "15": "15 percenként"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Állapot",
+        "state": {
+          "waiting": "Várakozik",
+          "ok": "Rendben",
+          "error": "Hiba",
+          "no_data": "Nincs hőmérséklet-adat",
+          "paused": "Szüneteltetve"
+        }
+      },
+      "last_success": {
+        "name": "Utolsó sikeres feltöltés"
+      },
+      "last_error": {
+        "name": "Utolsó hiba"
+      },
+      "uploads_today": {
+        "name": "Mai feltöltések"
+      }
+    },
+    "switch": {
+      "upload": {
+        "name": "Feltöltés"
+      }
+    },
+    "button": {
+      "upload_now": {
+        "name": "Feltöltés most"
+      }
+    }
+  },
+  "issues": {
+    "upload_failing": {
+      "title": "{service}: a feltöltés folyamatosan hibás",
+      "description": "Az utolsó {count} feltöltés a(z) {service} felé nem sikerült. Utolsó hiba: {error}\n\nEllenőrizd az állomásazonosítót és a jelszót (Beállítások → Eszközök és szolgáltatások → Weather Station Uploader → a szolgáltatás ⋮ menüje → Újrakonfigurálás). Az üzenet a következő sikeres feltöltés után magától eltűnik."
+    }
+  }
+}

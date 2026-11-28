@@ -1,0 +1,261 @@
+"""Runtime for one upload service (one config subentry)."""
+
+from __future__ import annotations
+
+import asyncio
+import contextlib
+from collections.abc import Callable
+from datetime import datetime
+import logging
+from typing import Any
+
+import aiohttp
+
+from homeassistant.config_entries import ConfigEntry, ConfigSubentry
+from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
+from homeassistant.helpers import issue_registry as ir
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.event import async_track_time_change
+from homeassistant.util import dt as dt_util
+
+from .const import (
+    CONF_INTERVAL,
+    CONF_SERVICE,
+    CONF_STATION_ID,
+    DEFAULT_INTERVAL,
+    DOMAIN,
+    FAILURES_BEFORE_ISSUE,
+    REQUEST_TIMEOUT,
+    SERVICE_NAMES,
+)
+from .measurement import Measurement, read_measurement
+from .protocols import CwopPacket, UploadRequest, build_request
+
+_LOGGER = logging.getLogger(__name__)
+
+STATUS_WAITING = "waiting"
+STATUS_OK = "ok"
+STATUS_ERROR = "error"
+STATUS_NO_DATA = "no_data"
+STATUS_PAUSED = "paused"
+STATUSES = [STATUS_WAITING, STATUS_OK, STATUS_ERROR, STATUS_NO_DATA, STATUS_PAUSED]
+
+
+class UploadService:
+    """Uploads the station data to one service on a fixed schedule."""
+
+    def __init__(
+        self, hass: HomeAssistant, entry: ConfigEntry, subentry: ConfigSubentry
+    ) -> None:
+        self.hass = hass
+        self.entry = entry
+        self.subentry = subentry
+        self.service: str = subentry.data[CONF_SERVICE]
+        self.service_name = SERVICE_NAMES[self.service]
+
+        self.enabled = True
+        self.status = STATUS_WAITING
+        self.last_attempt: datetime | None = None
+        self.last_success: datetime | None = None
+        self.last_error: str | None = None
+        self.last_response: str | None = None
+        self.consecutive_failures = 0
+        self.uploads_today = 0
+        self._today = dt_util.now().date()
+        self.last_measurement: Measurement | None = None
+
+        self._listeners: list[CALLBACK_TYPE] = []
+        self._unsub_timer: CALLBACK_TYPE | None = None
+        self._lock = asyncio.Lock()
+
+    @property
+    def issue_id(self) -> str:
+        return f"upload_failing_{self.subentry.subentry_id}"
+
+    # ---- listeners -------------------------------------------------------
+    @callback
+    def async_add_listener(self, update: CALLBACK_TYPE) -> Callable[[], None]:
+        self._listeners.append(update)
+
+        def remove() -> None:
+            self._listeners.remove(update)
+
+        return remove
+
+    @callback
+    def _notify(self) -> None:
+        for update in list(self._listeners):
+            update()
+
+    # ---- schedule --------------------------------------------------------
+    @callback
+    def async_start(self) -> None:
+        minutes = int(self.subentry.data.get(CONF_INTERVAL, DEFAULT_INTERVAL))
+        self._unsub_timer = async_track_time_change(
+            self.hass, self._scheduled, minute=f"/{minutes}", second=0
+        )
+
+    @callback
+    def async_stop(self) -> None:
+        if self._unsub_timer:
+            self._unsub_timer()
+            self._unsub_timer = None
+
+    async def _scheduled(self, _now: datetime) -> None:
+        if self.enabled:
+            await self.async_upload()
+
+    @callback
+    def async_set_enabled(self, enabled: bool) -> None:
+        self.enabled = enabled
+        if not enabled:
+            self.status = STATUS_PAUSED
+            ir.async_delete_issue(self.hass, DOMAIN, self.issue_id)
+        elif self.status == STATUS_PAUSED:
+            self.status = STATUS_WAITING
+        self._notify()
+
+    # ---- upload ----------------------------------------------------------
+    async def async_upload(self) -> None:
+        """Read the sensors and send one upload."""
+        if self._lock.locked():
+            return
+        async with self._lock:
+            await self._upload()
+        self._notify()
+
+    async def _upload(self) -> None:
+        now_local = dt_util.now()
+        if now_local.date() != self._today:
+            self._today = now_local.date()
+            self.uploads_today = 0
+
+        sensors = {**self.entry.data, **self.entry.options}
+        measurement = read_measurement(self.hass, sensors)
+        self.last_measurement = measurement
+        if measurement.temperature is None:
+            self.status = STATUS_NO_DATA
+            return
+
+        request = build_request(
+            dict(self.subentry.data), measurement, now_local, dt_util.utcnow()
+        )
+        self.last_attempt = dt_util.utcnow()
+        try:
+            if isinstance(request, CwopPacket):
+                await self._send_cwop(request)
+            else:
+                await self._send_http(request)
+        except UploadError as err:
+            self._failed(str(err))
+        except (aiohttp.ClientError, TimeoutError, OSError) as err:
+            # Never log the URL: it carries the password
+            self._failed(type(err).__name__ if not str(err) else _strip_query(str(err)))
+        else:
+            self._succeeded()
+
+    async def _send_http(self, request: UploadRequest) -> None:
+        session = async_get_clientsession(self.hass)
+        async with session.request(
+            request.method,
+            request.url,
+            json=request.json,
+            headers={"User-Agent": request.user_agent},
+            timeout=aiohttp.ClientTimeout(total=REQUEST_TIMEOUT),
+        ) as resp:
+            body = (await resp.text(errors="replace")).strip()
+            self.last_response = body[:200] or f"HTTP {resp.status}"
+            if resp.status >= 400:
+                raise UploadError(f"HTTP {resp.status}: {body[:120]}")
+            if request.check == "wu_success" and "success" not in body.lower():
+                raise UploadError(body[:120] or "empty response")
+            if request.check == "body_200" and body != "200":
+                raise UploadError(f"code {body[:40] or resp.status}")
+            if request.check == "status_204" and resp.status != 204:
+                raise UploadError(f"HTTP {resp.status}: {body[:120]}")
+
+    async def _send_cwop(self, request: CwopPacket) -> None:
+        """APRS-IS: banner, login, one packet, disconnect."""
+        reader, writer = await asyncio.wait_for(
+            asyncio.open_connection(
+                request.host, request.port, happy_eyeballs_delay=0.25
+            ),
+            timeout=REQUEST_TIMEOUT,
+        )
+        try:
+            await asyncio.wait_for(reader.readline(), timeout=REQUEST_TIMEOUT)
+            writer.write(f"{request.login}\r\n".encode("ascii"))
+            await asyncio.wait_for(writer.drain(), timeout=REQUEST_TIMEOUT)
+            ack = await asyncio.wait_for(reader.readline(), timeout=REQUEST_TIMEOUT)
+            writer.write(f"{request.packet}\r\n".encode("ascii"))
+            await asyncio.wait_for(writer.drain(), timeout=REQUEST_TIMEOUT)
+            self.last_response = (
+                f"{ack.decode(errors='replace').strip()[:80]} | {request.redacted}"
+            )
+        finally:
+            writer.close()
+            with contextlib.suppress(OSError):
+                await writer.wait_closed()
+
+    def _succeeded(self) -> None:
+        if self.consecutive_failures >= FAILURES_BEFORE_ISSUE:
+            _LOGGER.info("%s upload works again", self.subentry.title)
+        self.status = STATUS_OK
+        self.last_success = dt_util.utcnow()
+        self.last_error = None
+        self.consecutive_failures = 0
+        self.uploads_today += 1
+        ir.async_delete_issue(self.hass, DOMAIN, self.issue_id)
+
+    def _failed(self, message: str) -> None:
+        self.status = STATUS_ERROR
+        self.last_error = message
+        self.consecutive_failures += 1
+        _LOGGER.debug("%s upload failed: %s", self.subentry.title, message)
+        if self.consecutive_failures == FAILURES_BEFORE_ISSUE:
+            _LOGGER.warning(
+                "%s upload has failed %s times in a row: %s",
+                self.subentry.title,
+                self.consecutive_failures,
+                message,
+            )
+            ir.async_create_issue(
+                self.hass,
+                DOMAIN,
+                self.issue_id,
+                is_fixable=False,
+                severity=ir.IssueSeverity.WARNING,
+                translation_key="upload_failing",
+                translation_placeholders={
+                    "service": self.subentry.title,
+                    "count": str(self.consecutive_failures),
+                    "error": message,
+                },
+            )
+
+    def diagnostics(self) -> dict[str, Any]:
+        return {
+            "service": self.service,
+            "station_id_set": bool(self.subentry.data.get(CONF_STATION_ID)),
+            "interval": self.subentry.data.get(CONF_INTERVAL),
+            "enabled": self.enabled,
+            "status": self.status,
+            "last_attempt": self.last_attempt,
+            "last_success": self.last_success,
+            "last_error": self.last_error,
+            "last_response": self.last_response,
+            "consecutive_failures": self.consecutive_failures,
+            "last_measurement": self.last_measurement.as_dict() if self.last_measurement else None,
+        }
+
+
+class UploadError(Exception):
+    """The service rejected the upload."""
+
+
+def _strip_query(text: str) -> str:
+    """Remove query strings (with credentials) from an error message."""
+    out = []
+    for word in text.split():
+        out.append(word.split("?", 1)[0] + ("?…" if "?" in word else ""))
+    return " ".join(out)

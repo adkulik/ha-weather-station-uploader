@@ -1,0 +1,368 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Weather station",
+        "description": "Pick the sensors of your weather station. Only the outdoor temperature is required; anything left empty is simply not uploaded. Units are converted automatically. After this, add the upload services (Időkép, Weather Underground, Windy …) on the integration page.\n\nOnly upload trustworthy data: thermometer in a radiation shield at 2 m, anemometer in the open (ideally 10 m), rain gauge level and unobstructed, and always send sea-level (relative) pressure.",
+        "data": {
+          "name": "Station name",
+          "temperature": "Outdoor temperature",
+          "humidity": "Humidity",
+          "pressure": "Pressure (sea level)",
+          "pressure_absolute": "Station pressure (absolute)",
+          "indoor_temperature": "Indoor temperature",
+          "wind_direction": "Wind direction",
+          "wind_speed": "Wind speed",
+          "wind_gust": "Wind gust",
+          "rain_1h": "Rain, last 1 hour",
+          "rain_rate": "Rain rate",
+          "rain_24h": "Rain, last 24 hours",
+          "rain_daily": "Rain since midnight",
+          "rain_total": "Rain counter (total)",
+          "solar_radiation": "Solar radiation",
+          "uv_index": "UV index"
+        },
+        "data_description": {
+          "wind_direction": "Degrees (0–360) or a compass point (N, NNE … or É, ÉK …).",
+          "rain_1h": "Rolling 1-hour sum.",
+          "rain_24h": "Rolling 24-hour sum (not the daily total). Időkép format only.",
+          "rain_daily": "Total since midnight. Used as daily rain by every service.",
+          "rain_total": "Ever-increasing counter. Időkép format only.",
+          "solar_radiation": "W/m² or lux (lux is converted approximately).",
+          "pressure_absolute": "Pressure not reduced to sea level. Only Windy and WOW-BE use it.",
+          "rain_rate": "Current rain rate in mm/h. Used by WOW-BE and Weathercloud."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Station sensors",
+        "data": {
+          "temperature": "Outdoor temperature",
+          "humidity": "Humidity",
+          "pressure": "Pressure (sea level)",
+          "pressure_absolute": "Station pressure (absolute)",
+          "indoor_temperature": "Indoor temperature",
+          "wind_direction": "Wind direction",
+          "wind_speed": "Wind speed",
+          "wind_gust": "Wind gust",
+          "rain_1h": "Rain, last 1 hour",
+          "rain_rate": "Rain rate",
+          "rain_24h": "Rain, last 24 hours",
+          "rain_daily": "Rain since midnight",
+          "rain_total": "Rain counter (total)",
+          "solar_radiation": "Solar radiation",
+          "uv_index": "UV index"
+        },
+        "data_description": {
+          "wind_direction": "Degrees (0–360) or a compass point (N, NNE … or É, ÉK …).",
+          "rain_1h": "Rolling 1-hour sum.",
+          "rain_24h": "Rolling 24-hour sum (not the daily total). Időkép format only.",
+          "rain_daily": "Total since midnight. Used as daily rain by every service.",
+          "rain_total": "Ever-increasing counter. Időkép format only.",
+          "solar_radiation": "W/m² or lux (lux is converted approximately).",
+          "pressure_absolute": "Pressure not reduced to sea level. Only Windy and WOW-BE use it.",
+          "rain_rate": "Current rain rate in mm/h. Used by WOW-BE and Weathercloud."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "service": {
+      "entry_type": "Upload service",
+      "initiate_flow": {
+        "user": "Add upload service"
+      },
+      "step": {
+        "user": {
+          "title": "Upload service",
+          "description": "Where should the data go?",
+          "data": {
+            "service": "Service"
+          }
+        },
+        "idokep": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nThe user name and password of your station registered on idokep.hu. New stations are created with the [advanced registration](https://www.idokep.hu/regisztracio?szint=halado).",
+          "data": {
+            "account_type": "Account type",
+            "upload_format": "Upload format",
+            "station_id": "User name",
+            "key": "Password",
+            "interval": "Upload every"
+          },
+          "data_description": {
+            "account_type": "Normal if you registered with the advanced registration. Pro is only needed in special cases.",
+            "upload_format": "Normal accounts only. Pro accounts always use the Időkép format."
+          }
+        },
+        "reconfigure_idokep": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nThe user name and password of your station registered on idokep.hu. New stations are created with the [advanced registration](https://www.idokep.hu/regisztracio?szint=halado).",
+          "data": {
+            "account_type": "Account type",
+            "upload_format": "Upload format",
+            "station_id": "User name",
+            "key": "Password",
+            "interval": "Upload every"
+          },
+          "data_description": {
+            "account_type": "Normal if you registered with the advanced registration. Pro is only needed in special cases.",
+            "upload_format": "Normal accounts only. Pro accounts always use the Időkép format."
+          }
+        },
+        "metnet": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nYou find the station ID and key in your Metnet station settings, under the *station sending with the Weather Underground protocol* section.",
+          "data": {
+            "station_id": "Station ID",
+            "key": "Station Key",
+            "interval": "Upload every"
+          }
+        },
+        "reconfigure_metnet": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nYou find the station ID and key in your Metnet station settings, under the *station sending with the Weather Underground protocol* section.",
+          "data": {
+            "station_id": "Station ID",
+            "key": "Station Key",
+            "interval": "Upload every"
+          }
+        },
+        "metesz": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nHungaroMet's volunteer observer network. You find the PWS ID and the fixed password in MET-ÉSZ on the *Settings* tab of your station's site ([guide](https://docs.google.com/document/d/1tJW0m9SudvlGxoeCq2PnnRyquk1i1p9iz93StwaQMNY)).",
+          "data": {
+            "station_id": "PWS ID",
+            "key": "Fixed password",
+            "interval": "Upload every"
+          }
+        },
+        "reconfigure_metesz": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nHungaroMet's volunteer observer network. You find the PWS ID and the fixed password in MET-ÉSZ on the *Settings* tab of your station's site ([guide](https://docs.google.com/document/d/1tJW0m9SudvlGxoeCq2PnnRyquk1i1p9iz93StwaQMNY)).",
+          "data": {
+            "station_id": "PWS ID",
+            "key": "Fixed password",
+            "interval": "Upload every"
+          }
+        },
+        "wunderground": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nYou find the Station ID and Station Key in your Weather Underground account on the [My Devices](https://www.wunderground.com/member/devices) page.",
+          "data": {
+            "station_id": "Station ID",
+            "key": "Station Key",
+            "interval": "Upload every"
+          }
+        },
+        "reconfigure_wunderground": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nYou find the Station ID and Station Key in your Weather Underground account on the [My Devices](https://www.wunderground.com/member/devices) page.",
+          "data": {
+            "station_id": "Station ID",
+            "key": "Station Key",
+            "interval": "Upload every"
+          }
+        },
+        "windy": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nRegister your station on [stations.windy.com](https://stations.windy.com), where you find the Station ID and Station password. Windy accepts data at most every 5 minutes and wants station pressure: the *Station pressure* sensor is sent if set, otherwise sea-level pressure.",
+          "data": {
+            "interval": "Upload every",
+            "station_id": "Station ID",
+            "key": "Station password"
+          }
+        },
+        "reconfigure_windy": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nRegister your station on [stations.windy.com](https://stations.windy.com), where you find the Station ID and Station password. Windy accepts data at most every 5 minutes and wants station pressure: the *Station pressure* sensor is sent if set, otherwise sea-level pressure.",
+          "data": {
+            "interval": "Upload every",
+            "station_id": "Station ID",
+            "key": "Station password"
+          }
+        },
+        "wowbe": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nThe observation network of the Belgian RMI/KMI (successor of Met Office WOW). You find the Site ID and Authentication Key (PIN or password) in your site settings on [wow.meteo.be](https://wow.meteo.be). The *Rain rate* sensor is sent as *rainin*.",
+          "data": {
+            "interval": "Upload every",
+            "station_id": "Site ID",
+            "key": "Authentication Key"
+          }
+        },
+        "reconfigure_wowbe": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nThe observation network of the Belgian RMI/KMI (successor of Met Office WOW). You find the Site ID and Authentication Key (PIN or password) in your site settings on [wow.meteo.be](https://wow.meteo.be). The *Rain rate* sensor is sent as *rainin*.",
+          "data": {
+            "interval": "Upload every",
+            "station_id": "Site ID",
+            "key": "Authentication Key"
+          }
+        },
+        "pwsweather": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAerisWeather's PWSWeather network. You find the Station ID and API key with your station on [dashboard.pwsweather.com](https://dashboard.pwsweather.com). Sending at most every 5 minutes is recommended.",
+          "data": {
+            "interval": "Upload every",
+            "station_id": "Station ID",
+            "key": "API Key / password"
+          }
+        },
+        "reconfigure_pwsweather": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nAerisWeather's PWSWeather network. You find the Station ID and API key with your station on [dashboard.pwsweather.com](https://dashboard.pwsweather.com). Sending at most every 5 minutes is recommended.",
+          "data": {
+            "interval": "Upload every",
+            "station_id": "Station ID",
+            "key": "API Key / password"
+          }
+        },
+        "weathercloud": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nYou find the WID and Key in your device settings on [weathercloud.net](https://weathercloud.net). Free accounts accept data at most every 10 minutes.",
+          "data": {
+            "interval": "Upload every",
+            "station_id": "Weathercloud ID (WID)",
+            "key": "Key"
+          }
+        },
+        "reconfigure_weathercloud": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nYou find the WID and Key in your device settings on [weathercloud.net](https://weathercloud.net). Free accounts accept data at most every 10 minutes.",
+          "data": {
+            "interval": "Upload every",
+            "station_id": "Weathercloud ID (WID)",
+            "key": "Key"
+          }
+        },
+        "openweathermap": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nNeeds an OpenWeatherMap API key ([API keys](https://home.openweathermap.org/api_keys)). The integration creates the station at your Home Assistant location; if a station with this name already exists, it is reused.",
+          "data": {
+            "interval": "Upload every",
+            "station_name": "Station name (external ID)",
+            "key": "API key"
+          }
+        },
+        "reconfigure_openweathermap": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nNeeds an OpenWeatherMap API key ([API keys](https://home.openweathermap.org/api_keys)). The integration creates the station at your Home Assistant location; if a station with this name already exists, it is reused.",
+          "data": {
+            "interval": "Upload every",
+            "key": "API key",
+            "station_id": "Internal station ID"
+          }
+        },
+        "cwop": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nCitizen Weather Observer Program: data goes to NOAA MADIS. Request an ID on [wxqa.com](http://www.wxqa.com/SIGN-UP.html) (e.g. FW1234); no password is needed. The coordinates are public in the APRS packet; they default to your Home Assistant location. Sends at most every 5 minutes.",
+          "data": {
+            "interval": "Upload every",
+            "station_id": "CWOP ID (callsign)",
+            "latitude": "Latitude",
+            "longitude": "Longitude"
+          }
+        },
+        "reconfigure_cwop": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nCitizen Weather Observer Program: data goes to NOAA MADIS. Request an ID on [wxqa.com](http://www.wxqa.com/SIGN-UP.html) (e.g. FW1234); no password is needed. The coordinates are public in the APRS packet; they default to your Home Assistant location. Sends at most every 5 minutes.",
+          "data": {
+            "interval": "Upload every",
+            "station_id": "CWOP ID (callsign)",
+            "latitude": "Latitude",
+            "longitude": "Longitude"
+          }
+        }
+      },
+      "abort": {
+        "already_configured": "This station is already set up for this service.",
+        "reconfigure_successful": "Saved."
+      },
+      "error": {
+        "invalid_auth": "Invalid API key.",
+        "cannot_connect": "Could not connect.",
+        "cannot_create": "Could not create the station."
+      }
+    }
+  },
+  "selector": {
+    "service": {
+      "options": {
+        "idokep": "Időkép – idokep.hu",
+        "metnet": "Metnet – metnet.hu",
+        "metesz": "MET-ÉSZ (HungaroMet) – metesz.met.hu",
+        "wunderground": "Weather Underground – wunderground.com",
+        "windy": "Windy – stations.windy.com",
+        "wowbe": "WOW-BE (RMI/KMI, Belgium) – wow.meteo.be",
+        "pwsweather": "PWSWeather – pwsweather.com",
+        "weathercloud": "Weathercloud – weathercloud.net",
+        "openweathermap": "OpenWeatherMap – openweathermap.org",
+        "cwop": "CWOP (NOAA) – wxqa.com"
+      }
+    },
+    "account_type": {
+      "options": {
+        "normal": "Normal",
+        "pro": "Pro"
+      }
+    },
+    "upload_format": {
+      "options": {
+        "idokep": "Időkép format (sendws.php)",
+        "wu": "Weather Underground format"
+      }
+    },
+    "interval": {
+      "options": {
+        "1": "1 minute",
+        "2": "2 minutes",
+        "5": "5 minutes",
+        "10": "10 minutes",
+        "15": "15 minutes"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "waiting": "Waiting",
+          "ok": "OK",
+          "error": "Error",
+          "no_data": "No temperature data",
+          "paused": "Paused"
+        }
+      },
+      "last_success": {
+        "name": "Last successful upload"
+      },
+      "last_error": {
+        "name": "Last error"
+      },
+      "uploads_today": {
+        "name": "Uploads today"
+      }
+    },
+    "switch": {
+      "upload": {
+        "name": "Upload"
+      }
+    },
+    "button": {
+      "upload_now": {
+        "name": "Upload now"
+      }
+    }
+  },
+  "issues": {
+    "upload_failing": {
+      "title": "{service}: upload keeps failing",
+      "description": "The last {count} uploads to {service} failed. Last error: {error}\n\nCheck the station ID and password (Settings → Devices & services → Weather Station Uploader → the service's ⋮ menu → Reconfigure). This message disappears by itself after the next successful upload."
+    }
+  }
+}
