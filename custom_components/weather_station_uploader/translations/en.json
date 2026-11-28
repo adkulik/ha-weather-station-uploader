@@ -259,7 +259,7 @@
         },
         "cwop": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nCitizen Weather Observer Program: data goes to NOAA MADIS. Request an ID on [wxqa.com](http://www.wxqa.com/SIGN-UP.html) (e.g. FW1234); no password is needed. The coordinates are public in the APRS packet; they default to your Home Assistant location. Sends at most every 5 minutes.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nCitizen Weather Observer Program: data goes to NOAA MADIS. Request an ID on [wxqa.com]({site}/SIGN-UP.html) (e.g. FW1234); no password is needed. The coordinates are public in the APRS packet; they default to your Home Assistant location. Sends at most every 5 minutes.",
           "data": {
             "interval": "Upload every",
             "station_id": "CWOP ID (callsign)",
@@ -269,7 +269,7 @@
         },
         "reconfigure_cwop": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nCitizen Weather Observer Program: data goes to NOAA MADIS. Request an ID on [wxqa.com](http://www.wxqa.com/SIGN-UP.html) (e.g. FW1234); no password is needed. The coordinates are public in the APRS packet; they default to your Home Assistant location. Sends at most every 5 minutes.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nCitizen Weather Observer Program: data goes to NOAA MADIS. Request an ID on [wxqa.com]({site}/SIGN-UP.html) (e.g. FW1234); no password is needed. The coordinates are public in the APRS packet; they default to your Home Assistant location. Sends at most every 5 minutes.",
           "data": {
             "interval": "Upload every",
             "station_id": "CWOP ID (callsign)",

@@ -154,7 +154,7 @@ Recurring support is available through [GitHub Sponsors](https://github.com/spon
 
 ## 🙏 Credits
 
-The Windy, WOW-BE, PWSWeather, Weathercloud, OpenWeatherMap and CWOP upload protocols follow [lancer73/ha-weather-uploader](https://github.com/lancer73/ha-weather-uploader) (MIT License, © Roel Gloudemans). Thank you!
+The Windy, WOW-BE, PWSWeather, Weathercloud, OpenWeatherMap and CWOP upload protocols follow [lancer73/ha-weather-uploader](https://github.com/lancer73/ha-weather-uploader) (MIT License, © Roel Gloudemans, see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)). Thank you!
 
 ---
 

@@ -259,7 +259,7 @@
         },
         "cwop": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nCitizen Weather Observer Program: az adatok a NOAA MADIS rendszerébe kerülnek. Azonosítót a [wxqa.com](http://www.wxqa.com/SIGN-UP.html) oldalon kérhetsz (pl. FW1234); jelszó nem kell. A koordináták az APRS csomagban nyilvánosan megjelennek, alapértelmezésként a Home Assistant helye. Legfeljebb 5 percenként küld.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nCitizen Weather Observer Program: az adatok a NOAA MADIS rendszerébe kerülnek. Azonosítót a [wxqa.com]({site}/SIGN-UP.html) oldalon kérhetsz (pl. FW1234); jelszó nem kell. A koordináták az APRS csomagban nyilvánosan megjelennek, alapértelmezésként a Home Assistant helye. Legfeljebb 5 percenként küld.",
           "data": {
             "interval": "Feltöltés gyakorisága",
             "station_id": "CWOP azonosító (callsign)",
@@ -269,7 +269,7 @@
         },
         "reconfigure_cwop": {
           "title": "{service}",
-          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nCitizen Weather Observer Program: az adatok a NOAA MADIS rendszerébe kerülnek. Azonosítót a [wxqa.com](http://www.wxqa.com/SIGN-UP.html) oldalon kérhetsz (pl. FW1234); jelszó nem kell. A koordináták az APRS csomagban nyilvánosan megjelennek, alapértelmezésként a Home Assistant helye. Legfeljebb 5 percenként küld.",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nCitizen Weather Observer Program: az adatok a NOAA MADIS rendszerébe kerülnek. Azonosítót a [wxqa.com]({site}/SIGN-UP.html) oldalon kérhetsz (pl. FW1234); jelszó nem kell. A koordináták az APRS csomagban nyilvánosan megjelennek, alapértelmezésként a Home Assistant helye. Legfeljebb 5 percenként küld.",
           "data": {
             "interval": "Feltöltés gyakorisága",
             "station_id": "CWOP azonosító (callsign)",
