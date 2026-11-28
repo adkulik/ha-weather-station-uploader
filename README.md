@@ -24,6 +24,8 @@ You pick your station's sensors once, then add each site as an upload service. T
 * Every site gets the data in its own format and units (°C/°F, hPa/inHg, m/s/mph, mm/inch, decimal comma or point).
 * Each service has its own schedule and is uploaded independently. If one site is down, the others still get the data.
 * Unavailable/unknown sensors are left out of the upload, so no fake zeros are sent.
+* **Data quality checks:** a frozen temperature or pressure sensor, impossible values (e.g. 85 °C, 0 % humidity, gusts below the wind speed) and sudden jumps are dropped instead of being uploaded. A *Data quality* sensor shows what was dropped and why.
+* **Rain from one counter:** give it your station's ever-increasing rain counter and it calculates the last-hour, last-24-hour and today's rain from the recorded history, so you don't need helper sensors for them.
 * Each service is a device with a status, last successful upload, last error and uploads-today sensor, a switch to pause it and an *Upload now* button.
 * After 10 failed uploads in a row a Repairs issue tells you which site is failing.
 * Passwords and keys are never written to the log and are redacted from diagnostics.
@@ -91,7 +93,8 @@ Copy the `custom_components/weather_station_uploader` folder into your Home Assi
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=weather_station_uploader)
 
 1. Go to **Settings → Devices & services → Add integration** and pick **Weather Station Uploader**.
-2. Give the station a name and pick its sensors. Only the outdoor temperature is required; anything left empty is simply not uploaded. You can change the sensors later with **Configure**.
+2. Give the station a name and pick its sensors. Only the outdoor temperature is required; anything left empty is simply not uploaded. You can change the sensors, and the data-quality settings, later with **Configure**.
+   * *Rain:* setting only the **rain counter** is enough: the 1-hour, 24-hour and daily rain you leave empty are calculated from its history (the counter must be recorded by the Recorder, which is the default).
 3. On the integration page, click **Add upload service** for each site, pick the site and fill in its credentials and how often to upload (every 1, 2, 5, 10 or 15 minutes).
    * *Időkép – Account type:* Normal or Pro.
    * *Időkép – Upload format (Normal only):* Időkép format (24-hour rain) or Weather Underground format (daily rain; only this one shows solar radiation as global radiation on Időkép).
@@ -125,7 +128,14 @@ Units are read from each sensor and converted. Wind direction can be degrees (0�
 | Solar radiation | `napfeny` (integer W/m²) | `solarradiation` (W/m²) | Windy, WOW-BE, Weathercloud, CWOP |
 | UV index | `uv` | `UV` | Windy, WOW-BE, Weathercloud |
 
-Set the *Rain since midnight* sensor if you upload anywhere except Időkép's own format; most sites use it as daily rain.
+Set the *Rain since midnight* sensor, or the rain counter, if you upload anywhere except Időkép's own format; most sites use it as daily rain.
+
+### Data quality
+
+The station has its own device with a **Data quality** sensor (*OK* / *Dropped values*; the `issues` attribute lists each dropped value with the reason) and, when a rain counter is set, the three calculated rain sensors. The checks, both adjustable under **Configure**:
+
+* **Stale data limit** (default 120 minutes, 0 = off): if the temperature or pressure sensor hasn't reported for this long, its value isn't uploaded; without temperature nothing is uploaded. Humidity, wind, sun and UV aren't checked, since they can legitimately stay the same for hours.
+* **Drop impossible values and sudden jumps** (default on): values outside physical limits, gusts below the wind speed, and jumps of more than 8 °C or 6 hPa within 15 minutes.
 
 ---
 
@@ -174,4 +184,6 @@ First version of the integration, the successor of the [3.1 blueprint](https://g
 * Sites: Időkép, Metnet, MET-ÉSZ, Weather Underground, plus the new **AWEKAS**, **Windy**, **Windguru**, **WOW-BE**, **PWSWeather**, **Weathercloud**, **OpenWeatherMap** and **CWOP**.
 * New optional sensors: station (absolute) pressure and rain rate.
 * Per-service status sensors, pause switch and *Upload now* button; Repairs issue after 10 failures in a row; redacted diagnostics.
+* Data quality checks (stale, impossible and jumping values) with a *Data quality* sensor.
+* Last-hour, last-24-hour and today's rain calculated from a single rain counter.
 * No `configuration.yaml` entry needed.
