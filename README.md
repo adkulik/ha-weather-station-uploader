@@ -116,12 +116,12 @@ Units are read from each sensor and converted. Wind direction can be degrees (0�
 | Rain, last 1 hour | `csap1h` (mm) | `rainin` (in) | Windy, CWOP, OpenWeatherMap |
 | Rain rate | – | – | WOW-BE, Weathercloud |
 | Rain, last 24 hours | `csap` (mm) | – | CWOP, OpenWeatherMap |
-| Rain since midnight | – | `dailyrainin` (in) | WOW-BE, Weathercloud, CWOP |
+| Rain since midnight | `csapdaily` (mm, Normal account only) | `dailyrainin` (in) | WOW-BE, Weathercloud, CWOP |
 | Rain counter (total) | `csaptotal` (mm) | – | – |
 | Solar radiation | `napfeny` (integer W/m²) | `solarradiation` (W/m²) | Windy, WOW-BE, Weathercloud, CWOP |
 | UV index | `uv` | `UV` | Windy, WOW-BE, Weathercloud |
 
-Set the *Rain since midnight* sensor, or the rain counter, if you upload anywhere except Időkép's own format; most sites use it as daily rain.
+Set the *Rain since midnight* sensor, or the rain counter: almost every site uses it as daily rain, including Időkép (`csapdaily`, Normal accounts only).
 
 ### Data quality
 
@@ -168,6 +168,10 @@ The Windy, WOW-BE, PWSWeather, Weathercloud, OpenWeatherMap and CWOP upload prot
 ---
 
 ## 📋 Changelog
+
+### 0.4.2 (2026-11-28)
+
+* Időkép: daily rain (since midnight) is documented as `csapdaily` in Időkép's own format, and is no longer sent to Pro accounts, which don't take it.
 
 ### 0.4.1 (2026-11-28)
 

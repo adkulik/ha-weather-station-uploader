@@ -159,8 +159,13 @@ def wu_params(m: Measurement) -> list[tuple[str, str]]:
     return p
 
 
-def idokep_params(m: Measurement, user: str, password: str, now_local: datetime) -> list[tuple[str, str]]:
-    """Időkép's own sendws.php fields (metric units)."""
+def idokep_params(
+    m: Measurement, user: str, password: str, now_local: datetime, pro: bool = False
+) -> list[tuple[str, str]]:
+    """Időkép's own sendws.php fields (metric units).
+
+    Daily rain (csapdaily) is only taken by Normal accounts, not by pro.idokep.hu.
+    """
     p: list[tuple[str, str]] = [
         ("user", user),
         ("pass", password),
@@ -177,7 +182,7 @@ def idokep_params(m: Measurement, user: str, password: str, now_local: datetime)
         ("p", m.pressure),
         ("inhom", m.indoor_temperature),
         ("csap", m.rain_24h),
-        ("csapdaily", m.rain_daily),
+        ("csapdaily", None if pro else m.rain_daily),
         ("csap1h", m.rain_1h),
         ("csaptotal", m.rain_total),
         ("szelirany", m.wind_direction),
@@ -392,7 +397,7 @@ def build_request(
         if not pro and service_data.get(CONF_UPLOAD_FORMAT) == FORMAT_WU:
             params = [*head, ("dateutc", "now"), *wu_params(m)]
             return UploadRequest(URL_IDOKEP_WU, urlencode(params), IDOKEP_USER_AGENT)
-        params = idokep_params(m, station, key, now_local)
+        params = idokep_params(m, station, key, now_local, pro)
         return UploadRequest(
             URL_IDOKEP_PRO if pro else URL_IDOKEP, urlencode(params, safe=","), IDOKEP_USER_AGENT
         )

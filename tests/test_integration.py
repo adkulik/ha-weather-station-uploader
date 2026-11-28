@@ -193,3 +193,16 @@ async def test_awekas_german_login_error_fails(hass: HomeAssistant, aioclient_mo
     service = entry.runtime_data.services[sid]
     await service.async_upload()
     assert service.diagnostics()["last_error"]
+
+
+def test_idokep_daily_rain_normal_only() -> None:
+    m = Measurement(temperature=10.0, rain_daily=2.4)
+    now = dt_util.now()
+    normal = dict(parse_qsl(urlsplit(build_request(
+        {"service": "idokep", "station_id": "u", "key": "p", "account_type": "normal", "upload_format": "idokep"},
+        m, now, now).url).query))
+    pro = dict(parse_qsl(urlsplit(build_request(
+        {"service": "idokep", "station_id": "u", "key": "p", "account_type": "pro"},
+        m, now, now).url).query))
+    assert normal["csapdaily"] == "2,40"
+    assert "csapdaily" not in pro
