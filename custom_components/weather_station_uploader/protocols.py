@@ -8,6 +8,7 @@ against each service's documentation.
 
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, Literal
@@ -24,6 +25,7 @@ from homeassistant.util.unit_conversion import (
 from .const import (
     ACCOUNT_PRO,
     CONF_ACCOUNT_TYPE,
+    CONF_INTERVAL,
     CONF_KEY,
     CONF_LATITUDE,
     CONF_LONGITUDE,
@@ -31,6 +33,7 @@ from .const import (
     CONF_STATION_ID,
     CONF_UPLOAD_FORMAT,
     FORMAT_WU,
+    SERVICE_AWEKAS,
     SERVICE_CWOP,
     SERVICE_IDOKEP,
     SERVICE_METESZ,
@@ -38,6 +41,7 @@ from .const import (
     SERVICE_OPENWEATHERMAP,
     SERVICE_PWSWEATHER,
     SERVICE_WEATHERCLOUD,
+    SERVICE_WINDGURU,
     SERVICE_WINDY,
     SERVICE_WOWBE,
     SERVICE_WUNDERGROUND,
@@ -61,12 +65,16 @@ URL_PWSWEATHER = "https://pwsupdate.pwsweather.com/api/v1/submitwx"
 URL_WEATHERCLOUD = "https://api.weathercloud.net/v01/set"
 URL_OWM_MEASUREMENTS = "https://api.openweathermap.org/data/3.0/measurements"
 URL_OWM_STATIONS = "https://api.openweathermap.org/data/3.0/stations"
+# AWEKAS takes the WU protocol ("WU Fastlink"); documented on port 80 only
+URL_AWEKAS = "http://ws.awekas.at/weatherstation/updateweatherstation.php"
+# Windguru upload API; the password never leaves HA, only an MD5 hash of it
+URL_WINDGURU = "http://www.windguru.cz/upload/api.php"
 
 CWOP_HOST = "cwop.aprs.net"
 CWOP_PORT = 14580
 
 # How success is decided
-Check = Literal["http", "wu_success", "body_200", "status_204"]
+Check = Literal["http", "wu_success", "body_200", "status_204", "no_error"]
 
 
 @dataclass(slots=True)
@@ -107,6 +115,10 @@ def _mph(ms: float) -> float:
 
 def _inch(mm: float) -> float:
     return DistanceConverter.convert(mm, UnitOfLength.MILLIMETERS, UnitOfLength.INCHES)
+
+
+def _knots(ms: float) -> float:
+    return SpeedConverter.convert(ms, UnitOfSpeed.METERS_PER_SECOND, UnitOfSpeed.KNOTS)
 
 
 def _inhg(hpa: float) -> float:
@@ -282,6 +294,29 @@ def owm_measurement(m: Measurement, station_id: str, now_utc: datetime) -> dict[
     return body
 
 
+# ---- Windguru -------------------------------------------------------------
+def windguru_params(
+    m: Measurement, uid: str, password: str, interval_min: int, now_utc: datetime
+) -> list[tuple[str, str]]:
+    """Windguru upload API: knots, °C, hPa; auth = md5(salt + uid + password)."""
+    salt = str(int(now_utc.timestamp() * 1000))
+    digest = hashlib.md5(f"{salt}{uid}{password}".encode()).hexdigest()  # noqa: S324 - required by the API
+    p: list[tuple[str, str]] = [
+        ("uid", uid),
+        ("salt", salt),
+        ("hash", digest),
+        ("interval", str(interval_min * 60)),
+    ]
+    _put(p, "wind_avg", None if m.wind_speed is None else _knots(m.wind_speed), ".1f")
+    _put(p, "wind_max", None if m.wind_gust is None else _knots(m.wind_gust), ".1f")
+    if m.wind_direction is not None:
+        p.append(("wind_direction", str(int(round(m.wind_direction)) % 360)))
+    _put(p, "temperature", m.temperature, ".1f")
+    _put(p, "rh", m.humidity, ".0f")
+    _put(p, "mslp", m.pressure, ".1f")
+    return p
+
+
 # ---- CWOP (APRS-IS) -------------------------------------------------------
 def _lat(value: float) -> str:
     hemi = "N" if value >= 0 else "S"
@@ -390,6 +425,14 @@ def build_request(
             json=[owm_measurement(m, station, now_utc)],
             check="status_204",
         )
+    if service == SERVICE_AWEKAS:
+        return UploadRequest(
+            URL_AWEKAS, urlencode([*head, ("dateutc", "now"), *wu_params(m)]), check="no_error"
+        )
+    if service == SERVICE_WINDGURU:
+        interval = int(service_data.get(CONF_INTERVAL, 5))
+        params = windguru_params(m, station, key, interval, now_utc)
+        return UploadRequest(URL_WINDGURU, urlencode(params), check="no_error")
     if service == SERVICE_CWOP:
         return cwop_packet(
             m,

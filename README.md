@@ -10,7 +10,9 @@ This Home Assistant integration sends your weather sensors to several weather ne
 * **[Metnet](https://www.metnet.hu)** (Hungarian weather community)
 * **[MET-ÉSZ](https://metesz.met.hu)** (the volunteer observer network of HungaroMet, the Hungarian Meteorological Service)
 * **[Weather Underground](https://www.wunderground.com)**
+* **[AWEKAS](https://www.awekas.at)** (Austrian weather network, popular across Central Europe)
 * **[Windy](https://stations.windy.com)**
+* **[Windguru](https://stations.windguru.cz)** (wind network for kiters, surfers and paragliders)
 * **[WOW-BE](https://wow.meteo.be)** (the observation network of the Belgian RMI/KMI)
 * **[PWSWeather](https://www.pwsweather.com)**
 * **[Weathercloud](https://weathercloud.net)**
@@ -53,7 +55,9 @@ An account on each site you want to upload to:
 * **[Metnet](https://www.metnet.hu):** your Station ID and key are on the station settings page, under *Weather Underground protokollal küldő állomás*.
 * **[MET-ÉSZ](https://metesz.met.hu):** open your station's **location** and its *Beállítás* (settings) tab for the PWS ID and the fixed password you set there ([guide, Hungarian](https://docs.google.com/document/d/1tJW0m9SudvlGxoeCq2PnnRyquk1i1p9iz93StwaQMNY)).
 * **[Weather Underground](https://www.wunderground.com):** your Station ID and Station Key are on the [My Devices](https://www.wunderground.com/member/devices) page.
+* **[AWEKAS](https://www.awekas.at/main/en/join/):** register your station and set its *Report mode* to **WU Fastlink**. You log in with your AWEKAS user name and password. In the sensor list, switch off what the integration doesn't send (air quality, inside humidity, extra/soil/leaf sensors).
 * **[Windy](https://stations.windy.com):** register your station there for the Station ID and Station password.
+* **[Windguru](https://stations.windguru.cz):** register your station with the station type *Other (upload API)*, choosing a station UID and password.
 * **[WOW-BE](https://wow.meteo.be):** the Site ID and Authentication Key (PIN or password) are in your site settings.
 * **[PWSWeather](https://dashboard.pwsweather.com):** the Station ID and API key are shown with your station.
 * **[Weathercloud](https://weathercloud.net):** the WID and Key are in your device settings.
@@ -93,6 +97,8 @@ Copy the `custom_components/weather_station_uploader` folder into your Home Assi
    * *Időkép – Upload format (Normal only):* Időkép format (24-hour rain) or Weather Underground format (daily rain; only this one shows solar radiation as global radiation on Időkép).
    * *Windy, PWSWeather, CWOP:* at most every 5 minutes. *Weathercloud:* at most every 10 minutes (free accounts).
    * *CWOP:* the coordinates are sent in a public APRS packet; they default to your Home Assistant location.
+   * *AWEKAS:* uploads go over plain HTTP (AWEKAS doesn't offer HTTPS for this), so use a password you don't use anywhere else.
+   * *Windguru:* the password itself is never sent, only a salted MD5 hash of it.
 
 Credentials can be changed any time with the service's **Reconfigure** option.
 
@@ -100,17 +106,17 @@ Credentials can be changed any time with the service's **Reconfigure** option.
 
 Units are read from each sensor and converted. Wind direction can be degrees (0–360) or a compass point in English (N, NNE …) or Hungarian (É, ÉK, K, DK, D, DNY, NY, ÉNY). Lux sensors are approximately converted to W/m².
 
-| Data | Időkép format | WU format (Metnet, MET-ÉSZ, Weather Underground, Időkép WU, PWSWeather) | Also used by |
+| Data | Időkép format | WU format (Metnet, MET-ÉSZ, Weather Underground, AWEKAS, Időkép WU, PWSWeather) | Also used by |
 |---|---|---|---|
-| Outdoor temperature (required) | `hom` (°C) | `tempf` (°F) | all |
-| Humidity | `rh` (%) | `humidity` (%) | all |
+| Outdoor temperature (required) | `hom` (°C) | `tempf` (°F) | all (Windguru: `temperature`, °C) |
+| Humidity | `rh` (%) | `humidity` (%) | all (Windguru: `rh`) |
 | Dew point (calculated) | – | `dewptf` (°F) | Windy, WOW-BE, Weathercloud, OpenWeatherMap |
-| Pressure (sea level) | `p` (hPa) | `baromin` (inHg) | all |
+| Pressure (sea level) | `p` (hPa) | `baromin` (inHg) | all (Windguru: `mslp`, hPa) |
 | Station pressure (absolute) | – | – | Windy, WOW-BE |
 | Indoor temperature | `inhom` (°C) | `indoortempf` (°F) | Weathercloud |
-| Wind direction | `szelirany` (°) | `winddir` (°) | all |
-| Wind speed | `szelero` (m/s) | `windspeedmph` (mph) | all |
-| Wind gust | `szellokes` (m/s) | `windgustmph` (mph) | all |
+| Wind direction | `szelirany` (°) | `winddir` (°) | all (Windguru: `wind_direction`) |
+| Wind speed | `szelero` (m/s) | `windspeedmph` (mph) | all (Windguru: `wind_avg`, knots) |
+| Wind gust | `szellokes` (m/s) | `windgustmph` (mph) | all (Windguru: `wind_max`, knots) |
 | Rain, last 1 hour | `csap1h` (mm) | `rainin` (in) | Windy, CWOP, OpenWeatherMap |
 | Rain rate | – | – | WOW-BE, Weathercloud |
 | Rain, last 24 hours | `csap` (mm) | – | CWOP, OpenWeatherMap |
@@ -165,7 +171,7 @@ The Windy, WOW-BE, PWSWeather, Weathercloud, OpenWeatherMap and CWOP upload prot
 First version of the integration, the successor of the [3.1 blueprint](https://github.com/adkulik/ha-weather-uploader).
 
 * UI setup: a station with its sensors, and each site as its own upload service with its own schedule.
-* Sites: Időkép, Metnet, MET-ÉSZ, Weather Underground, plus the new **Windy**, **WOW-BE**, **PWSWeather**, **Weathercloud**, **OpenWeatherMap** and **CWOP**.
+* Sites: Időkép, Metnet, MET-ÉSZ, Weather Underground, plus the new **AWEKAS**, **Windy**, **Windguru**, **WOW-BE**, **PWSWeather**, **Weathercloud**, **OpenWeatherMap** and **CWOP**.
 * New optional sensors: station (absolute) pressure and rain rate.
 * Per-service status sensors, pause switch and *Upload now* button; Repairs issue after 10 failures in a row; redacted diagnostics.
 * No `configuration.yaml` entry needed.

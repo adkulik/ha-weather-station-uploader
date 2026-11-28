@@ -276,6 +276,42 @@
             "latitude": "Szélesség",
             "longitude": "Hosszúság"
           }
+        },
+        "awekas": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nRegisztráld az állomást az [awekas.at]({help_url}) oldalon, és a *Report mode* beállítást állítsd **WU Fastlink**-re. Az AWEKAS-felhasználóneveddel és jelszavaddal küld. Az AWEKAS csak sima HTTP-n fogad adatot, ezért olyan jelszót használj, amit máshol nem.",
+          "data": {
+            "interval": "Feltöltés gyakorisága",
+            "station_id": "AWEKAS-felhasználónév",
+            "key": "AWEKAS-jelszó"
+          }
+        },
+        "reconfigure_awekas": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nRegisztráld az állomást az [awekas.at]({help_url}) oldalon, és a *Report mode* beállítást állítsd **WU Fastlink**-re. Az AWEKAS-felhasználóneveddel és jelszavaddal küld. Az AWEKAS csak sima HTTP-n fogad adatot, ezért olyan jelszót használj, amit máshol nem.",
+          "data": {
+            "interval": "Feltöltés gyakorisága",
+            "station_id": "AWEKAS-felhasználónév",
+            "key": "AWEKAS-jelszó"
+          }
+        },
+        "windguru": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nRegisztráld az állomást a [stations.windguru.cz]({help_url}) oldalon *Other (upload API)* állomástípussal. Add meg a választott állomás-UID-t és az állomás- vagy API-jelszót. A jelszó nem megy át, csak egy sózott MD5-hash belőle.",
+          "data": {
+            "interval": "Feltöltés gyakorisága",
+            "station_id": "Állomás-UID",
+            "key": "Állomás- / API-jelszó"
+          }
+        },
+        "reconfigure_windguru": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nRegisztráld az állomást a [stations.windguru.cz]({help_url}) oldalon *Other (upload API)* állomástípussal. Add meg a választott állomás-UID-t és az állomás- vagy API-jelszót. A jelszó nem megy át, csak egy sózott MD5-hash belőle.",
+          "data": {
+            "interval": "Feltöltés gyakorisága",
+            "station_id": "Állomás-UID",
+            "key": "Állomás- / API-jelszó"
+          }
         }
       },
       "abort": {
@@ -296,7 +332,9 @@
         "metnet": "Metnet – metnet.hu",
         "metesz": "MET-ÉSZ (HungaroMet) – metesz.met.hu",
         "wunderground": "Weather Underground – wunderground.com",
+        "awekas": "AWEKAS – awekas.at",
         "windy": "Windy – stations.windy.com",
+        "windguru": "Windguru – windguru.cz",
         "wowbe": "WOW-BE (KMI/IRM, Belgium) – wow.meteo.be",
         "pwsweather": "PWSWeather – pwsweather.com",
         "weathercloud": "Weathercloud – weathercloud.net",

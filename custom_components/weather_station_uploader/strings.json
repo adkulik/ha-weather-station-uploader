@@ -276,6 +276,42 @@
             "latitude": "Latitude",
             "longitude": "Longitude"
           }
+        },
+        "awekas": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nRegister your station on [awekas.at]({help_url}) and set its *Report mode* to **WU Fastlink**. Log in with your AWEKAS user name and password. AWEKAS only accepts uploads over plain HTTP, so use a password you don't use anywhere else.",
+          "data": {
+            "interval": "Upload every",
+            "station_id": "AWEKAS user name",
+            "key": "AWEKAS password"
+          }
+        },
+        "reconfigure_awekas": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nRegister your station on [awekas.at]({help_url}) and set its *Report mode* to **WU Fastlink**. Log in with your AWEKAS user name and password. AWEKAS only accepts uploads over plain HTTP, so use a password you don't use anywhere else.",
+          "data": {
+            "interval": "Upload every",
+            "station_id": "AWEKAS user name",
+            "key": "AWEKAS password"
+          }
+        },
+        "windguru": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nRegister your station on [stations.windguru.cz]({help_url}) with the station type *Other (upload API)*. Enter the station UID you chose and the station or API password. The password is never sent: only a salted MD5 hash of it.",
+          "data": {
+            "interval": "Upload every",
+            "station_id": "Station UID",
+            "key": "Station / API password"
+          }
+        },
+        "reconfigure_windguru": {
+          "title": "{service}",
+          "description": "{logo}\n\n**{service}** · [{domain}]({site})\n\nRegister your station on [stations.windguru.cz]({help_url}) with the station type *Other (upload API)*. Enter the station UID you chose and the station or API password. The password is never sent: only a salted MD5 hash of it.",
+          "data": {
+            "interval": "Upload every",
+            "station_id": "Station UID",
+            "key": "Station / API password"
+          }
         }
       },
       "abort": {
@@ -296,7 +332,9 @@
         "metnet": "Metnet – metnet.hu",
         "metesz": "MET-ÉSZ (HungaroMet) – metesz.met.hu",
         "wunderground": "Weather Underground – wunderground.com",
+        "awekas": "AWEKAS – awekas.at",
         "windy": "Windy – stations.windy.com",
+        "windguru": "Windguru – windguru.cz",
         "wowbe": "WOW-BE (RMI/KMI, Belgium) – wow.meteo.be",
         "pwsweather": "PWSWeather – pwsweather.com",
         "weathercloud": "Weathercloud – weathercloud.net",

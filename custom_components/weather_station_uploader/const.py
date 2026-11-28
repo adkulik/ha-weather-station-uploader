@@ -65,12 +65,16 @@ SERVICE_PWSWEATHER: Final = "pwsweather"
 SERVICE_WEATHERCLOUD: Final = "weathercloud"
 SERVICE_OPENWEATHERMAP: Final = "openweathermap"
 SERVICE_CWOP: Final = "cwop"
+SERVICE_AWEKAS: Final = "awekas"
+SERVICE_WINDGURU: Final = "windguru"
 SERVICES: Final = (
     SERVICE_IDOKEP,
     SERVICE_METNET,
     SERVICE_METESZ,
     SERVICE_WUNDERGROUND,
+    SERVICE_AWEKAS,
     SERVICE_WINDY,
+    SERVICE_WINDGURU,
     SERVICE_WOWBE,
     SERVICE_PWSWEATHER,
     SERVICE_WEATHERCLOUD,
@@ -89,6 +93,8 @@ SERVICE_NAMES: Final = {
     SERVICE_WEATHERCLOUD: "Weathercloud",
     SERVICE_OPENWEATHERMAP: "OpenWeatherMap",
     SERVICE_CWOP: "CWOP",
+    SERVICE_AWEKAS: "AWEKAS",
+    SERVICE_WINDGURU: "Windguru",
 }
 
 SERVICE_SITES: Final = {
@@ -102,6 +108,8 @@ SERVICE_SITES: Final = {
     SERVICE_WEATHERCLOUD: "https://weathercloud.net",
     SERVICE_OPENWEATHERMAP: "https://openweathermap.org",
     SERVICE_CWOP: "http://www.wxqa.com",
+    SERVICE_AWEKAS: "https://www.awekas.at",
+    SERVICE_WINDGURU: "https://stations.windguru.cz",
 }
 
 # Logos are loaded straight from each service's own site
@@ -116,6 +124,8 @@ SERVICE_LOGOS: Final = {
     SERVICE_WEATHERCLOUD: "https://weathercloud.net/images/logos/apple-touch-icon.png",
     SERVICE_OPENWEATHERMAP: "https://openweathermap.org/icon.svg",
     SERVICE_CWOP: "https://www.google.com/s2/favicons?domain=wxqa.com&sz=128",
+    SERVICE_AWEKAS: "https://www.google.com/s2/favicons?domain=awekas.at&sz=128",
+    SERVICE_WINDGURU: "https://www.google.com/s2/favicons?domain=windguru.cz&sz=128",
 }
 
 # Fastest upload each service allows, in minutes (documented limits)
@@ -151,4 +161,6 @@ SERVICE_HELP_URLS: Final = {
     "pwsweather": "https://dashboard.pwsweather.com",
     "weathercloud": "https://weathercloud.net",
     "openweathermap": "https://home.openweathermap.org/api_keys",
+    "awekas": "https://www.awekas.at/main/en/join/",
+    "windguru": "https://stations.windguru.cz",
 }
