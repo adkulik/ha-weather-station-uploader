@@ -1,7 +1,7 @@
 # ⛅ Weather Station Uploader (Home Assistant integration)
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/adkulik)
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz)
 [![Validate](https://github.com/adkulik/ha-weather-station-uploader/actions/workflows/validate.yml/badge.svg)](https://github.com/adkulik/ha-weather-station-uploader/actions/workflows/validate.yml)
 
 This Home Assistant integration sends your weather sensors to several weather networks at once, configured entirely from the UI:
@@ -18,6 +18,18 @@ This Home Assistant integration sends your weather sensors to several weather ne
 * **[Weathercloud](https://weathercloud.net)**
 * **[OpenWeatherMap](https://openweathermap.org)**
 * **[CWOP](http://www.wxqa.com)** (Citizen Weather Observer Program, NOAA)
+
+### Where does the data come from?
+
+The integration doesn't talk to your weather station directly. It reads **Home Assistant sensors**, so any station whose readings are already in Home Assistant works, whatever the brand or connection. For example:
+
+* **Ecowitt / Fine Offset** (and rebrands like Froggit, Ambient, Misol) via the built-in *Ecowitt* integration
+* **Netatmo** via the built-in *Netatmo* integration
+* **Davis** via the *WeatherLink* integration
+* **Tempest (WeatherFlow)**, **Shelly**, **Zigbee/Z-Wave** sensors, an **ESPHome** DIY station, or values from a **REST/MQTT** feed
+* …or anything else that shows up as a sensor in Home Assistant
+
+Sensors from different devices can be mixed, e.g. temperature from a Zigbee sensor and wind from an Ecowitt anemometer. Only the temperature is required; everything else is optional. Units are converted automatically.
 
 You pick your station's sensors once, then add each site as an upload service. The integration takes care of the rest:
 
