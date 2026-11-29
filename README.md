@@ -181,6 +181,10 @@ The Windy, WOW-BE, PWSWeather, Weathercloud, OpenWeatherMap and CWOP upload prot
 
 ## 📋 Changelog
 
+### 0.4.5 (2026-11-29)
+
+* Every sensor field now lists all `sensor`, `number` and `input_number` entities. Temperature, humidity and pressure no longer require a matching device class, so sensors from integrations or templates without one can be picked too.
+
 ### 0.4.4 (2026-11-29)
 
 * The log names only the site (e.g. *Időkép Pro*), never the station ID or user name, so logs can be shared safely.
