@@ -195,7 +195,7 @@ async def test_awekas_german_login_error_fails(hass: HomeAssistant, aioclient_mo
     assert service.diagnostics()["last_error"]
 
 
-def test_idokep_daily_rain_normal_only() -> None:
+def test_idokep_normal_and_pro_send_the_same() -> None:
     m = Measurement(temperature=10.0, rain_daily=2.4)
     now = dt_util.now()
     normal = dict(parse_qsl(urlsplit(build_request(
@@ -204,5 +204,25 @@ def test_idokep_daily_rain_normal_only() -> None:
     pro = dict(parse_qsl(urlsplit(build_request(
         {"service": "idokep", "station_id": "u", "key": "p", "account_type": "pro"},
         m, now, now).url).query))
-    assert normal["csapdaily"] == "2,40"
-    assert "csapdaily" not in pro
+    assert normal["csapdaily"] == pro["csapdaily"] == "2,40"
+    assert normal.keys() == pro.keys()
+
+
+async def test_idokep_normal_and_pro_same_user(hass: HomeAssistant, aioclient_mock) -> None:
+    entry = await _setup(
+        hass,
+        aioclient_mock,
+        [
+            ("idokep", {"account_type": "pro"}),
+            ("idokep", {"account_type": "normal", "upload_format": "idokep"}),
+        ],
+    )
+    titles = sorted(sub.title for sub in entry.subentries.values())
+    assert titles == ["Időkép (ST1)", "Időkép Pro (ST1)"]
+
+    r = await hass.config_entries.subentries.async_init((entry.entry_id, "service"), context={"source": SOURCE_USER})
+    r = await hass.config_entries.subentries.async_configure(r["flow_id"], {"service": "idokep"})
+    r = await hass.config_entries.subentries.async_configure(
+        r["flow_id"], {"station_id": "st1", "key": "x", "interval": "5", "account_type": "pro"}
+    )
+    assert r["type"] is FlowResultType.ABORT and r["reason"] == "already_configured"

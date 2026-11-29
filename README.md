@@ -128,12 +128,12 @@ Units are read from each sensor and converted. Wind direction can be degrees (0�
 | Rain, last 1 hour | `csap1h` (mm) | `rainin` (in) | Windy, CWOP, OpenWeatherMap |
 | Rain rate | – | – | WOW-BE, Weathercloud |
 | Rain, last 24 hours | `csap` (mm) | – | CWOP, OpenWeatherMap |
-| Rain since midnight | `csapdaily` (mm, Normal account only) | `dailyrainin` (in) | WOW-BE, Weathercloud, CWOP |
+| Rain since midnight | `csapdaily` (mm) | `dailyrainin` (in) | WOW-BE, Weathercloud, CWOP |
 | Rain counter (total) | `csaptotal` (mm) | – | – |
 | Solar radiation | `napfeny` (integer W/m²) | `solarradiation` (W/m²) | Windy, WOW-BE, Weathercloud, CWOP |
 | UV index | `uv` | `UV` | Windy, WOW-BE, Weathercloud |
 
-Set the *Rain since midnight* sensor, or the rain counter: almost every site uses it as daily rain, including Időkép (`csapdaily`, Normal accounts only).
+Set the *Rain since midnight* sensor, or the rain counter: almost every site uses it as daily rain, including Időkép (`csapdaily`).
 
 ### Data quality
 
@@ -180,6 +180,11 @@ The Windy, WOW-BE, PWSWeather, Weathercloud, OpenWeatherMap and CWOP upload prot
 ---
 
 ## 📋 Changelog
+
+### 0.4.3 (2026-11-29)
+
+* Időkép Pro accounts now get the daily rain (`csapdaily`) too, so Normal and Pro uploads in Időkép format are identical; only the address differs.
+* A Normal and a Pro Időkép account can be set up side by side, even with the same user name. Pro uploads are named *Időkép Pro*.
 
 ### 0.4.2 (2026-11-28)
 

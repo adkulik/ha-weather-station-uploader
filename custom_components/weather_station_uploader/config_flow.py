@@ -296,9 +296,9 @@ class ServiceSubentryFlow(ConfigSubentryFlow):
                     errors["base"] = err.reason
             if not errors:
                 data[CONF_STATION_ID] = str(data[CONF_STATION_ID]).strip()
-                unique_id = f"{service}_{data[CONF_STATION_ID].lower()}"
+                unique_id = _unique_id(data)
                 for sub in self._get_entry().subentries.values():
-                    if sub.unique_id == unique_id:
+                    if _unique_id(dict(sub.data)) == unique_id:
                         return self.async_abort(reason="already_configured")
                 return self.async_create_entry(
                     title=_title(data), data=data, unique_id=unique_id
@@ -325,12 +325,16 @@ class ServiceSubentryFlow(ConfigSubentryFlow):
         if user_input is not None:
             data = {**subentry.data, CONF_SERVICE: service, **user_input}
             data[CONF_STATION_ID] = str(data[CONF_STATION_ID]).strip()
+            unique_id = _unique_id(data)
+            for sub in self._get_entry().subentries.values():
+                if sub.subentry_id != subentry.subentry_id and _unique_id(dict(sub.data)) == unique_id:
+                    return self.async_abort(reason="already_configured")
             return self.async_update_and_abort(
                 self._get_entry(),
                 subentry,
                 data=data,
                 title=_title(data),
-                unique_id=f"{service}_{data[CONF_STATION_ID].lower()}",
+                unique_id=_unique_id(data),
             )
         return self.async_show_form(
             step_id=f"reconfigure_{service}",
@@ -389,9 +393,25 @@ async def owm_station_id(hass: HomeAssistant, api_key: str, name: str) -> str:
     return str(internal)
 
 
+def _is_idokep_pro(data: dict[str, Any]) -> bool:
+    return data[CONF_SERVICE] == SERVICE_IDOKEP and data.get(CONF_ACCOUNT_TYPE) == ACCOUNT_PRO
+
+
+def _unique_id(data: dict[str, Any]) -> str:
+    """One upload per site and account. Időkép Normal and Pro are separate
+    accounts, even with the same user name."""
+    service = data[CONF_SERVICE]
+    if service == SERVICE_IDOKEP:
+        service = f"{service}_{data.get(CONF_ACCOUNT_TYPE) or ACCOUNT_NORMAL}"
+    return f"{service}_{str(data[CONF_STATION_ID]).strip().lower()}"
+
+
 def _title(data: dict[str, Any]) -> str:
     label = data.get(CONF_STATION_NAME) or data[CONF_STATION_ID]
-    return f"{SERVICE_NAMES[data[CONF_SERVICE]]} ({label})"
+    name = SERVICE_NAMES[data[CONF_SERVICE]]
+    if _is_idokep_pro(data):
+        name = f"{name} Pro"
+    return f"{name} ({label})"
 
 
 def _placeholders(service: str) -> dict[str, str]:
