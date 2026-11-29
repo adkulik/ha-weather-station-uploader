@@ -23,14 +23,21 @@
           "uv_index": "UV-index"
         },
         "data_description": {
-          "wind_direction": "Fokban (0–360) vagy égtáj-rövidítésként (N, NNE … vagy É, ÉK …).",
-          "rain_1h": "Csúszó 1 órás összeg. Ha üresen hagyod, a csapadékszámlálóból számolja.",
-          "rain_24h": "Csúszó 24 órás összeg (nem a napi). Ha üresen hagyod, a csapadékszámlálóból számolja.",
-          "rain_daily": "Éjfél óta. Minden szolgáltatás ezt küldi napi csapadékként. Ha üresen hagyod, a csapadékszámlálóból számolja.",
-          "rain_total": "Folyamatosan növekvő csapadékszámláló. Az Időkép csapadékszámlálójához, és az üresen hagyott csapadékösszegek kiszámításához használja.",
-          "solar_radiation": "W/m² vagy lux (a luxot közelítőleg váltja át).",
-          "pressure_absolute": "Nem tengerszintre átszámított nyomás. Csak a Windy és a WOW-BE használja.",
-          "rain_rate": "Pillanatnyi csapadékintenzitás mm/h-ban. A WOW-BE és a Weathercloud használja. Ha üresen hagyod, a csapadékszámlálóból számolja (az elmúlt 10 perc csapadéka × 6)."
+          "wind_direction": "Fokban (0–360) vagy égtáj-rövidítésként (N, NNE … vagy É, ÉK …). Eszközosztály: `wind_direction`.",
+          "rain_1h": "Csúszó 1 órás összeg. Ha üresen hagyod, a csapadékszámlálóból számolja. Eszközosztály: `precipitation`.",
+          "rain_24h": "Csúszó 24 órás összeg (nem a napi). Ha üresen hagyod, a csapadékszámlálóból számolja. Eszközosztály: `precipitation`.",
+          "rain_daily": "Éjfél óta. Minden szolgáltatás ezt küldi napi csapadékként. Ha üresen hagyod, a csapadékszámlálóból számolja. Eszközosztály: `precipitation`.",
+          "rain_total": "Folyamatosan növekvő csapadékszámláló. Az Időkép csapadékszámlálójához, és az üresen hagyott csapadékösszegek kiszámításához használja. Eszközosztály: `precipitation`.",
+          "solar_radiation": "W/m² vagy lux (a luxot közelítőleg váltja át). Eszközosztály: `irradiance`, `illuminance`.",
+          "pressure_absolute": "Nem tengerszintre átszámított nyomás. Csak a Windy és a WOW-BE használja. Eszközosztály: `atmospheric_pressure`, `pressure`.",
+          "rain_rate": "Pillanatnyi csapadékintenzitás mm/h-ban. A WOW-BE és a Weathercloud használja. Ha üresen hagyod, a csapadékszámlálóból számolja (az elmúlt 10 perc csapadéka × 6). Eszközosztály: `precipitation_intensity`.",
+          "temperature": "Eszközosztály: `temperature`.",
+          "humidity": "Eszközosztály: `humidity`.",
+          "pressure": "Eszközosztály: `atmospheric_pressure`, `pressure`.",
+          "indoor_temperature": "Eszközosztály: `temperature`.",
+          "wind_speed": "Eszközosztály: `wind_speed`, `speed`.",
+          "wind_gust": "Eszközosztály: `wind_speed`, `speed`.",
+          "uv_index": "Bármelyik szenzor (az UV-indexnek nincs eszközosztálya)."
         }
       }
     }
@@ -59,16 +66,23 @@
           "quality_checks": "Lehetetlen értékek és hirtelen ugrások kiszűrése"
         },
         "data_description": {
-          "wind_direction": "Fokban (0–360) vagy égtáj-rövidítésként (N, NNE … vagy É, ÉK …).",
-          "rain_1h": "Csúszó 1 órás összeg. Ha üresen hagyod, a csapadékszámlálóból számolja.",
-          "rain_24h": "Csúszó 24 órás összeg (nem a napi). Ha üresen hagyod, a csapadékszámlálóból számolja.",
-          "rain_daily": "Éjfél óta. Minden szolgáltatás ezt küldi napi csapadékként. Ha üresen hagyod, a csapadékszámlálóból számolja.",
-          "rain_total": "Folyamatosan növekvő csapadékszámláló. Az Időkép csapadékszámlálójához, és az üresen hagyott csapadékösszegek kiszámításához használja.",
-          "solar_radiation": "W/m² vagy lux (a luxot közelítőleg váltja át).",
-          "pressure_absolute": "Nem tengerszintre átszámított nyomás. Csak a Windy és a WOW-BE használja.",
-          "rain_rate": "Pillanatnyi csapadékintenzitás mm/h-ban. A WOW-BE és a Weathercloud használja. Ha üresen hagyod, a csapadékszámlálóból számolja (az elmúlt 10 perc csapadéka × 6).",
+          "wind_direction": "Fokban (0–360) vagy égtáj-rövidítésként (N, NNE … vagy É, ÉK …). Eszközosztály: `wind_direction`.",
+          "rain_1h": "Csúszó 1 órás összeg. Ha üresen hagyod, a csapadékszámlálóból számolja. Eszközosztály: `precipitation`.",
+          "rain_24h": "Csúszó 24 órás összeg (nem a napi). Ha üresen hagyod, a csapadékszámlálóból számolja. Eszközosztály: `precipitation`.",
+          "rain_daily": "Éjfél óta. Minden szolgáltatás ezt küldi napi csapadékként. Ha üresen hagyod, a csapadékszámlálóból számolja. Eszközosztály: `precipitation`.",
+          "rain_total": "Folyamatosan növekvő csapadékszámláló. Az Időkép csapadékszámlálójához, és az üresen hagyott csapadékösszegek kiszámításához használja. Eszközosztály: `precipitation`.",
+          "solar_radiation": "W/m² vagy lux (a luxot közelítőleg váltja át). Eszközosztály: `irradiance`, `illuminance`.",
+          "pressure_absolute": "Nem tengerszintre átszámított nyomás. Csak a Windy és a WOW-BE használja. Eszközosztály: `atmospheric_pressure`, `pressure`.",
+          "rain_rate": "Pillanatnyi csapadékintenzitás mm/h-ban. A WOW-BE és a Weathercloud használja. Ha üresen hagyod, a csapadékszámlálóból számolja (az elmúlt 10 perc csapadéka × 6). Eszközosztály: `precipitation_intensity`.",
           "max_sensor_age": "Ha a hőmérséklet- vagy légnyomásszenzor ennyi ideje nem jelentkezett, az értékét nem tölti fel (hőmérséklet nélkül egyáltalán nincs feltöltés). 0 = kikapcsolva.",
-          "quality_checks": "A fizikai határokon kívüli értékek (pl. -60…60 °C, 870…1090 hPa), a szélsebességnél kisebb széllökés, és a 15 percen belüli 8 °C-nál vagy 6 hPa-nál nagyobb ugrás kimarad a feltöltésből."
+          "quality_checks": "A fizikai határokon kívüli értékek (pl. -60…60 °C, 870…1090 hPa), a szélsebességnél kisebb széllökés, és a 15 percen belüli 8 °C-nál vagy 6 hPa-nál nagyobb ugrás kimarad a feltöltésből.",
+          "temperature": "Eszközosztály: `temperature`.",
+          "humidity": "Eszközosztály: `humidity`.",
+          "pressure": "Eszközosztály: `atmospheric_pressure`, `pressure`.",
+          "indoor_temperature": "Eszközosztály: `temperature`.",
+          "wind_speed": "Eszközosztály: `wind_speed`, `speed`.",
+          "wind_gust": "Eszközosztály: `wind_speed`, `speed`.",
+          "uv_index": "Bármelyik szenzor (az UV-indexnek nincs eszközosztálya)."
         },
         "description": "Az állomás szenzorai és az adatellenőrzés. Csak a kültéri hőmérséklet kötelező, amit üresen hagysz, az egyszerűen nem megy fel.\n\nHa megadod a **csapadékszámlálót**, az 1 órás, a 24 órás és a napi csapadékot, valamint az intenzitást a rögzített előzményeiből számolja ki, ha azokat üresen hagyod."
       }

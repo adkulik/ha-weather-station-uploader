@@ -77,16 +77,21 @@ DEFAULT_NAME = "Weather station"
 
 
 def _sensor(*device_classes: SensorDeviceClass) -> selector.EntitySelector:
-    return selector.EntitySelector(
-        selector.EntitySelectorConfig(
-            domain="sensor",
-            device_class=[dc.value for dc in device_classes] if device_classes else None,
-        )
-    )
+    """Sensors of the given device classes; any sensor when none is given.
+
+    The device_class key is left out when empty: an empty list would make the
+    frontend hide every entity.
+    """
+    config = selector.EntitySelectorConfig(domain="sensor")
+    if device_classes:
+        config["device_class"] = [dc.value for dc in device_classes]
+    return selector.EntitySelector(config)
 
 
-# Many integrations (e.g. Ecowitt) use the generic "pressure" class for the barometer
+# Many integrations (e.g. Ecowitt) use the generic "pressure" / "speed" classes
 _PRESSURE = (SensorDeviceClass.ATMOSPHERIC_PRESSURE, SensorDeviceClass.PRESSURE)
+_WIND = (SensorDeviceClass.WIND_SPEED, SensorDeviceClass.SPEED)
+_RAIN = SensorDeviceClass.PRECIPITATION
 
 
 SENSOR_SELECTORS: dict[str, selector.EntitySelector] = {
@@ -95,15 +100,15 @@ SENSOR_SELECTORS: dict[str, selector.EntitySelector] = {
     CONF_PRESSURE: _sensor(*_PRESSURE),
     CONF_PRESSURE_ABSOLUTE: _sensor(*_PRESSURE),
     CONF_INDOOR_TEMPERATURE: _sensor(SensorDeviceClass.TEMPERATURE),
-    CONF_WIND_DIRECTION: _sensor(),
-    CONF_WIND_SPEED: _sensor(),
-    CONF_WIND_GUST: _sensor(),
-    CONF_RAIN_1H: _sensor(),
-    CONF_RAIN_RATE: _sensor(),
-    CONF_RAIN_24H: _sensor(),
-    CONF_RAIN_DAILY: _sensor(),
-    CONF_RAIN_TOTAL: _sensor(),
-    CONF_SOLAR_RADIATION: _sensor(),
+    CONF_WIND_DIRECTION: _sensor(SensorDeviceClass.WIND_DIRECTION),
+    CONF_WIND_SPEED: _sensor(*_WIND),
+    CONF_WIND_GUST: _sensor(*_WIND),
+    CONF_RAIN_1H: _sensor(_RAIN),
+    CONF_RAIN_RATE: _sensor(SensorDeviceClass.PRECIPITATION_INTENSITY),
+    CONF_RAIN_24H: _sensor(_RAIN),
+    CONF_RAIN_DAILY: _sensor(_RAIN),
+    CONF_RAIN_TOTAL: _sensor(_RAIN),
+    CONF_SOLAR_RADIATION: _sensor(SensorDeviceClass.IRRADIANCE, SensorDeviceClass.ILLUMINANCE),
     CONF_UV_INDEX: _sensor(),
 }
 

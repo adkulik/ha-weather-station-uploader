@@ -241,3 +241,18 @@ async def test_log_hides_user_name(hass: HomeAssistant, aioclient_mock, caplog) 
         await service.async_upload()
     assert "Időkép Pro upload has failed" in caplog.text
     assert "ST1" not in caplog.text
+
+
+def test_sensor_selectors_filter_by_device_class() -> None:
+    from custom_components.weather_station_uploader.config_flow import SENSOR_SELECTORS
+
+    def classes(key):
+        return SENSOR_SELECTORS[key].serialize()["selector"]["entity"].get("device_class")
+
+    assert classes("wind_speed") == ["wind_speed", "speed"]
+    assert classes("wind_direction") == ["wind_direction"]
+    assert classes("rain_total") == ["precipitation"]
+    assert classes("rain_rate") == ["precipitation_intensity"]
+    assert classes("solar_radiation") == ["irradiance", "illuminance"]
+    # No device class for UV: the key must be absent, an empty list hides everything
+    assert classes("uv_index") is None
