@@ -181,6 +181,10 @@ The Windy, WOW-BE, PWSWeather, Weathercloud, OpenWeatherMap and CWOP upload prot
 
 ## 📋 Changelog
 
+### 0.4.4 (2026-11-29)
+
+* The log names only the site (e.g. *Időkép Pro*), never the station ID or user name, so logs can be shared safely.
+
 ### 0.4.3 (2026-11-29)
 
 * Időkép Pro accounts now get the daily rain (`csapdaily`) too, so Normal and Pro uploads in Időkép format are identical; only the address differs.

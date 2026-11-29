@@ -226,3 +226,18 @@ async def test_idokep_normal_and_pro_same_user(hass: HomeAssistant, aioclient_mo
         r["flow_id"], {"station_id": "st1", "key": "x", "interval": "5", "account_type": "pro"}
     )
     assert r["type"] is FlowResultType.ABORT and r["reason"] == "already_configured"
+
+
+async def test_log_hides_user_name(hass: HomeAssistant, aioclient_mock, caplog) -> None:
+    import logging
+
+    from custom_components.weather_station_uploader.protocols import URL_IDOKEP_PRO
+
+    caplog.set_level(logging.DEBUG, logger="custom_components.weather_station_uploader")
+    aioclient_mock.get(URL_IDOKEP_PRO, status=500, text="oops")
+    entry = await _setup(hass, aioclient_mock, [("idokep", {"account_type": "pro"})])
+    service = next(iter(entry.runtime_data.services.values()))
+    for _ in range(FAILURES_BEFORE_ISSUE):
+        await service.async_upload()
+    assert "Időkép Pro upload has failed" in caplog.text
+    assert "ST1" not in caplog.text

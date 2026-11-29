@@ -19,6 +19,8 @@ from homeassistant.helpers.event import async_track_time_change
 from homeassistant.util import dt as dt_util
 
 from .const import (
+    ACCOUNT_PRO,
+    CONF_ACCOUNT_TYPE,
     CONF_INTERVAL,
     CONF_SERVICE,
     CONF_STATION_ID,
@@ -26,6 +28,7 @@ from .const import (
     DOMAIN,
     FAILURES_BEFORE_ISSUE,
     REQUEST_TIMEOUT,
+    SERVICE_IDOKEP,
     SERVICE_NAMES,
 )
 from .measurement import Measurement
@@ -73,6 +76,17 @@ class UploadService:
         self._listeners: list[CALLBACK_TYPE] = []
         self._unsub_timer: CALLBACK_TYPE | None = None
         self._lock = asyncio.Lock()
+
+    @property
+    def log_name(self) -> str:
+        """Name for the log: the site (and Időkép account type), never the
+        subentry title, which holds the station ID / user name."""
+        if (
+            self.service == SERVICE_IDOKEP
+            and self.subentry.data.get(CONF_ACCOUNT_TYPE) == ACCOUNT_PRO
+        ):
+            return f"{self.service_name} Pro"
+        return self.service_name
 
     @property
     def issue_id(self) -> str:
@@ -208,7 +222,7 @@ class UploadService:
 
     def _succeeded(self) -> None:
         if self.consecutive_failures >= FAILURES_BEFORE_ISSUE:
-            _LOGGER.info("%s upload works again", self.subentry.title)
+            _LOGGER.info("%s upload works again", self.log_name)
         self.status = STATUS_OK
         self.last_success = dt_util.utcnow()
         self.last_error = None
@@ -220,11 +234,11 @@ class UploadService:
         self.status = STATUS_ERROR
         self.last_error = message
         self.consecutive_failures += 1
-        _LOGGER.debug("%s upload failed: %s", self.subentry.title, message)
+        _LOGGER.debug("%s upload failed: %s", self.log_name, message)
         if self.consecutive_failures == FAILURES_BEFORE_ISSUE:
             _LOGGER.warning(
                 "%s upload has failed %s times in a row: %s",
-                self.subentry.title,
+                self.log_name,
                 self.consecutive_failures,
                 message,
             )
