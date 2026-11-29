@@ -1,0 +1,31 @@
+name: Release
+
+# Attaches weather_station_uploader.zip to every published release. HACS installs from this
+# file (zip_release in hacs.json), and GitHub counts its downloads, which HACS
+# shows as the download count.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    name: Build and attach weather_station_uploader.zip
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Set the manifest version from the tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          jq --arg v "$version" '.version = $v' custom_components/weather_station_uploader/manifest.json > manifest.tmp
+          mv manifest.tmp custom_components/weather_station_uploader/manifest.json
+      - name: Build the zip
+        run: |
+          cd custom_components/weather_station_uploader
+          zip -r "$GITHUB_WORKSPACE/weather_station_uploader.zip" . -x '*__pycache__*' -x '*.pyc'
+      - name: Attach it to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" weather_station_uploader.zip --clobber
