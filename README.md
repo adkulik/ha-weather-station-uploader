@@ -181,9 +181,13 @@ The Windy, WOW-BE, PWSWeather, Weathercloud, OpenWeatherMap and CWOP upload prot
 
 ## 📋 Changelog
 
+### 0.4.6 (2026-11-29)
+
+* Reverts 0.4.5: temperature, humidity and pressure again only list sensors of the matching device class (pressure accepts both `atmospheric_pressure` and `pressure`). The other fields still list every sensor.
+
 ### 0.4.5 (2026-11-29)
 
-* Every sensor field now lists all `sensor`, `number` and `input_number` entities. Temperature, humidity and pressure no longer require a matching device class, so sensors from integrations or templates without one can be picked too.
+* Every sensor field listed all `sensor`, `number` and `input_number` entities, without device-class filtering (reverted in 0.4.6).
 
 ### 0.4.4 (2026-11-29)
 

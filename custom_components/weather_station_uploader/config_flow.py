@@ -7,6 +7,7 @@ from typing import Any
 import aiohttp
 import voluptuous as vol
 
+from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.config_entries import (
     ConfigEntry,
     ConfigFlow,
@@ -26,6 +27,8 @@ from .const import (
     DEFAULT_MAX_AGE,
     CONF_LATITUDE,
     CONF_LONGITUDE,
+    CONF_PRESSURE_ABSOLUTE,
+    CONF_RAIN_RATE,
     CONF_STATION_NAME,
     SERVICE_CWOP,
     SERVICE_MIN_INTERVAL,
@@ -34,12 +37,24 @@ from .const import (
     ACCOUNT_NORMAL,
     ACCOUNT_PRO,
     CONF_ACCOUNT_TYPE,
+    CONF_HUMIDITY,
+    CONF_INDOOR_TEMPERATURE,
     CONF_INTERVAL,
     CONF_KEY,
+    CONF_PRESSURE,
+    CONF_RAIN_1H,
+    CONF_RAIN_24H,
+    CONF_RAIN_DAILY,
+    CONF_RAIN_TOTAL,
     CONF_SERVICE,
+    CONF_SOLAR_RADIATION,
     CONF_STATION_ID,
     CONF_TEMPERATURE,
     CONF_UPLOAD_FORMAT,
+    CONF_UV_INDEX,
+    CONF_WIND_DIRECTION,
+    CONF_WIND_GUST,
+    CONF_WIND_SPEED,
     DEFAULT_INTERVAL,
     DOMAIN,
     FORMAT_IDOKEP,
@@ -61,13 +76,36 @@ from .protocols import URL_OWM_STATIONS
 DEFAULT_NAME = "Weather station"
 
 
-# Any sensor or number entity can feed any field: many integrations and
-# template sensors set no (or an unexpected) device class, so none is required.
-_SOURCE = selector.EntitySelector(
-    selector.EntitySelectorConfig(domain=["sensor", "number", "input_number"])
-)
+def _sensor(*device_classes: SensorDeviceClass) -> selector.EntitySelector:
+    return selector.EntitySelector(
+        selector.EntitySelectorConfig(
+            domain="sensor",
+            device_class=[dc.value for dc in device_classes] if device_classes else None,
+        )
+    )
 
-SENSOR_SELECTORS: dict[str, selector.EntitySelector] = {key: _SOURCE for key in SENSOR_KEYS}
+
+# Many integrations (e.g. Ecowitt) use the generic "pressure" class for the barometer
+_PRESSURE = (SensorDeviceClass.ATMOSPHERIC_PRESSURE, SensorDeviceClass.PRESSURE)
+
+
+SENSOR_SELECTORS: dict[str, selector.EntitySelector] = {
+    CONF_TEMPERATURE: _sensor(SensorDeviceClass.TEMPERATURE),
+    CONF_HUMIDITY: _sensor(SensorDeviceClass.HUMIDITY),
+    CONF_PRESSURE: _sensor(*_PRESSURE),
+    CONF_PRESSURE_ABSOLUTE: _sensor(*_PRESSURE),
+    CONF_INDOOR_TEMPERATURE: _sensor(SensorDeviceClass.TEMPERATURE),
+    CONF_WIND_DIRECTION: _sensor(),
+    CONF_WIND_SPEED: _sensor(),
+    CONF_WIND_GUST: _sensor(),
+    CONF_RAIN_1H: _sensor(),
+    CONF_RAIN_RATE: _sensor(),
+    CONF_RAIN_24H: _sensor(),
+    CONF_RAIN_DAILY: _sensor(),
+    CONF_RAIN_TOTAL: _sensor(),
+    CONF_SOLAR_RADIATION: _sensor(),
+    CONF_UV_INDEX: _sensor(),
+}
 
 
 def _sensors_schema(current: dict[str, Any]) -> vol.Schema:
