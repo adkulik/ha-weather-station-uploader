@@ -181,6 +181,10 @@ The Windy, WOW-BE, PWSWeather, Weathercloud, OpenWeatherMap and CWOP upload prot
 
 ## 📋 Changelog
 
+### 0.4.9 (2026-12-02)
+
+* Időkép Normal accounts upload to Időkép's new address, `automata.idokep.hu/sendws.php`. The old `idokep.hu` address no longer accepts the data.
+
 ### 0.4.7 (2026-11-29)
 
 * Fix: the wind, rain, sun and UV fields listed hardly any sensors. They now list the sensors of the matching device class: wind speed and gust `wind_speed` or `speed`, wind direction `wind_direction`, rain `precipitation`, rain rate `precipitation_intensity`, solar radiation `irradiance` or `illuminance`. UV index has no device class, so it lists every sensor.

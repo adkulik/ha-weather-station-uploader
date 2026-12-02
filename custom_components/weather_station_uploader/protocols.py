@@ -53,7 +53,7 @@ USER_AGENT = f"HA-Weather-Station-Uploader/{VERSION}"
 IDOKEP_USER_AGENT = "IdokepAutomata/500 (Windows)"
 SOFTWARE_TYPE = "HA_Uploader"
 
-URL_IDOKEP = "https://idokep.hu/sendws.php"
+URL_IDOKEP = "https://automata.idokep.hu/sendws.php"
 URL_IDOKEP_PRO = "https://pro.idokep.hu/sendws.php"
 URL_IDOKEP_WU = "https://automata.idokep.hu/weatherstation/updateweatherstation.php"
 URL_METNET = "https://www.metnet.hu/api/wu/updateweatherstation.php"

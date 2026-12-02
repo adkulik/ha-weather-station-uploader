@@ -72,7 +72,7 @@ async def test_full_flow_and_upload(hass: HomeAssistant, aioclient_mock) -> None
         "https://weatherstation.wunderground.com/weatherstation/updateweatherstation.php",
         text="success\n",
     )
-    aioclient_mock.get("https://idokep.hu/sendws.php", text="OK")
+    aioclient_mock.get("https://automata.idokep.hu/sendws.php", text="OK")
     entry = await _setup(
         hass,
         aioclient_mock,
@@ -101,7 +101,7 @@ async def test_full_flow_and_upload(hass: HomeAssistant, aioclient_mock) -> None
     assert wu["dailyrainin"] == "0.094"
     assert wu["solarradiation"] == "100.0"
     assert "UV" not in wu
-    idk = dict(parse_qsl(urlsplit(str(calls["https://idokep.hu/sendws.php"])).query))
+    idk = dict(parse_qsl(urlsplit(str(calls["https://automata.idokep.hu/sendws.php"])).query))
     assert idk["user"] == "ST1" and idk["hom"] == "12,30" and idk["szelero"] == "5,00"
     assert idk["szellokes"] == "7,50" and idk["napfeny"] == "100" and idk["csapdaily"] == "2,40"
     assert idk["tipus"] == "HA_Uploader"
