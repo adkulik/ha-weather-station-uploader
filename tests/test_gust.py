@@ -98,19 +98,21 @@ def test_speed_mean_is_time_weighted() -> None:
     h.add(4.0, T0 + timedelta(minutes=5))
     now = T0 + timedelta(minutes=10)
     # 5 minutes of 2 m/s and 5 minutes of 4 m/s, whatever the number of reports
-    assert h.mean(now) == pytest.approx(3.0)
+    assert h.mean(now, GUST_WINDOW) == pytest.approx(3.0)
     # a value repeated by the sensor doesn't add weight
     h.add(4.0, T0 + timedelta(minutes=9))
-    assert h.mean(now) == pytest.approx(3.0)
+    assert h.mean(now, GUST_WINDOW) == pytest.approx(3.0)
 
 
 def test_speed_mean_with_short_history() -> None:
     h = SpeedHistory()
-    assert h.mean(T0) is None
+    assert h.mean(T0, GUST_WINDOW) is None
     h.add(5.0, T0)
-    assert h.mean(T0) == 5.0  # just started: the current value
+    assert h.mean(T0, GUST_WINDOW) == 5.0  # just started: the current value
     h.add(1.0, T0 + timedelta(minutes=1))
-    assert h.mean(T0 + timedelta(minutes=2)) == pytest.approx(3.0)
+    assert h.mean(T0 + timedelta(minutes=2), GUST_WINDOW) == pytest.approx(3.0)
+    # a shorter window only sees the last minute
+    assert h.mean(T0 + timedelta(minutes=2), timedelta(minutes=1)) == pytest.approx(1.0)
 
 
 async def test_idokep_sends_10_minute_gust_and_average_speed(
@@ -148,3 +150,41 @@ async def test_idokep_sends_10_minute_gust_and_average_speed(
     sent = float(idk["szelero"].replace(",", "."))
     assert 2.0 < sent < 5.0
     assert wu["windspeedmph"] == "4.5"  # 2 m/s, the current value
+
+
+def test_site_wind_rules() -> None:
+    """Which site gets which average: Időkép and MET-ÉSZ 10 min, Windguru its interval, CWOP 1 min."""
+    from types import SimpleNamespace
+
+    from custom_components.weather_station_uploader.measurement import Measurement
+    from custom_components.weather_station_uploader.uploader import UploadService
+
+    asked: list[timedelta] = []
+
+    def mean(now, window):
+        asked.append(window)
+        return 3.0
+
+    station = SimpleNamespace(mean_wind_speed=mean)
+    expected = {
+        "idokep": (timedelta(minutes=10), 9.0),
+        "metesz": (timedelta(minutes=10), 5.0),
+        "windguru": (timedelta(minutes=15), 5.0),
+        "cwop": (timedelta(minutes=1), 5.0),
+        "wunderground": (None, 5.0),
+    }
+    for service, (window, gust) in expected.items():
+        asked.clear()
+        stub = SimpleNamespace(
+            service=service,
+            station=station,
+            subentry=SimpleNamespace(data={"interval": "15"}),
+            last_gust_window={},
+        )
+        m = Measurement(wind_speed=2.0, wind_gust=5.0, wind_gust_10m=9.0)
+        UploadService._use_site_wind_rules(stub, m)
+        if window is None:
+            assert asked == [] and m.wind_speed == 2.0
+        else:
+            assert asked == [window] and m.wind_speed == 3.0
+        assert m.wind_gust == gust  # only Időkép switches to the 10-minute gust

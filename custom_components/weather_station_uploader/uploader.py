@@ -28,8 +28,11 @@ from .const import (
     DOMAIN,
     FAILURES_BEFORE_ISSUE,
     REQUEST_TIMEOUT,
+    SERVICE_CWOP,
     SERVICE_IDOKEP,
+    SERVICE_METESZ,
     SERVICE_NAMES,
+    SERVICE_WINDGURU,
 )
 from .gust import GUST_WINDOW
 from .measurement import Measurement
@@ -155,8 +158,7 @@ class UploadService:
 
         measurement = await self.station.async_read()
         self._use_peak_gust(measurement)
-        if self.service == SERVICE_IDOKEP:
-            self._use_10_minute_wind(measurement)
+        self._use_site_wind_rules(measurement)
         self.last_measurement = measurement
         if measurement.temperature is None:
             self.status = STATUS_NO_DATA
@@ -203,17 +205,29 @@ class UploadService:
             m, self.station.peak_gust(now - timedelta(minutes=5), now)[0], current
         )
 
-    def _use_10_minute_wind(self, m: Measurement) -> None:
-        """Időkép: the last 10 minutes' highest gust and average wind speed,
-        as weather services report them."""
-        if m.wind_gust_10m is not None:
+    def _use_site_wind_rules(self, m: Measurement) -> None:
+        """Wind the way some sites define it (the others get the current speed).
+
+        * Időkép: the last 10 minutes' highest gust and average speed.
+        * MET-ÉSZ: the last 10 minutes' average speed.
+        * Windguru: the average speed of the upload interval (wind_avg).
+        * CWOP: the 1-minute sustained speed of the APRS weather format.
+        """
+        if self.service == SERVICE_IDOKEP and m.wind_gust_10m is not None:
             m.wind_gust = m.wind_gust_10m
-        if m.wind_speed is not None and (
-            mean := self.station.mean_wind_speed(dt_util.utcnow())
-        ) is not None:
+        minutes = {
+            SERVICE_IDOKEP: 10,
+            SERVICE_METESZ: 10,
+            SERVICE_WINDGURU: int(self.subentry.data.get(CONF_INTERVAL, DEFAULT_INTERVAL)),
+            SERVICE_CWOP: 1,
+        }.get(self.service)
+        if minutes is None or m.wind_speed is None:
+            return
+        mean = self.station.mean_wind_speed(dt_util.utcnow(), timedelta(minutes=minutes))
+        if mean is not None:
             m.wind_speed = mean
         if self.last_gust_window is not None:
-            self.last_gust_window["wind_speed_10m_avg"] = m.wind_speed
+            self.last_gust_window[f"wind_speed_{minutes}m_avg"] = m.wind_speed
 
     def _highest(self, m: Measurement, peak: float | None, current: float | None) -> float | None:
         """The larger of the recorded peak and the current gust (which passed the checks)."""

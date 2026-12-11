@@ -12,6 +12,8 @@ from collections import deque
 from datetime import datetime, timedelta
 
 GUST_WINDOW = timedelta(minutes=10)
+# Wind speed is averaged over at most the longest upload interval
+SPEED_HISTORY = timedelta(minutes=15)
 
 
 class GustTracker:
@@ -45,12 +47,12 @@ class SpeedHistory:
 
     def add(self, value: float, at: datetime) -> None:
         self._samples.append((at, value))
-        oldest = at - GUST_WINDOW
+        oldest = at - SPEED_HISTORY
         # keep the last value from before the window: it was valid at its start
         while len(self._samples) > 1 and self._samples[1][0] <= oldest:
             self._samples.popleft()
 
-    def mean(self, now: datetime, window: timedelta = GUST_WINDOW) -> float | None:
+    def mean(self, now: datetime, window: timedelta) -> float | None:
         """Time-weighted mean over the last `window` (or the part of it we have seen)."""
         start = now - window
         total = 0.0

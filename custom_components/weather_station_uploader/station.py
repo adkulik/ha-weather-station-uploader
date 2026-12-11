@@ -102,9 +102,9 @@ class Station:
             return
         self._speeds.add(value, at)
 
-    def mean_wind_speed(self, now: datetime) -> float | None:
-        """Time-weighted average wind speed (m/s) of the last 10 minutes."""
-        return self._speeds.mean(now)
+    def mean_wind_speed(self, now: datetime, window: timedelta) -> float | None:
+        """Time-weighted average wind speed (m/s) of the last `window` (at most 15 minutes)."""
+        return self._speeds.mean(now, window)
 
     @callback
     def _gust_changed(self, event: Event[EventStateChangedData]) -> None:
