@@ -150,6 +150,7 @@ def wu_params(m: Measurement) -> list[tuple[str, str]]:
         p.append(("winddir", str(int(round(m.wind_direction)) % 360)))
     _put(p, "windspeedmph", None if m.wind_speed is None else _mph(m.wind_speed), ".1f")
     _put(p, "windgustmph", None if m.wind_gust is None else _mph(m.wind_gust), ".1f")
+    _put(p, "windgustmph_10m", None if m.wind_gust_10m is None else _mph(m.wind_gust_10m), ".1f")
     _put(p, "rainin", None if m.rain_1h is None else _inch(m.rain_1h), ".3f")
     _put(p, "dailyrainin", None if m.rain_daily is None else _inch(m.rain_daily), ".3f")
     _put(p, "solarradiation", m.solar_radiation, ".1f")
@@ -349,10 +350,12 @@ def cwop_packet(
         tf = round(_f(m.temperature))
         temp = f"-{min(abs(tf), 99):02d}" if tf < 0 else f"{min(tf, 999):03d}"
     position = f"{_lat(latitude)}/{_lon(longitude)}"
+    # APRS gust: the peak of the last 5 minutes
+    gust = m.wind_gust_5m if m.wind_gust_5m is not None else m.wind_gust
     body = (
         f"_{_fixed(m.wind_direction, 3)}"
         f"/{_fixed(None if m.wind_speed is None else _mph(m.wind_speed), 3)}"
-        f"g{_fixed(None if m.wind_gust is None else _mph(m.wind_gust), 3)}"
+        f"g{_fixed(None if gust is None else _mph(gust), 3)}"
         f"t{temp}"
     )
     if m.rain_1h is not None:

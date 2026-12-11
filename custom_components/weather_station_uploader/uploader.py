@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 from collections.abc import Callable
-from datetime import datetime
+from datetime import datetime, timedelta
 import logging
 from typing import Any
 
@@ -178,25 +178,40 @@ class UploadService:
             self._succeeded()
 
     def _use_peak_gust(self, m: Measurement) -> None:
-        """Send the highest gust since the last successful upload, not just the current one."""
+        """Send the highest gust since the last successful upload, not just the current one.
+
+        Also fills in the last 10 and 5 minutes' highest gust, for the protocols
+        that have a field for it (WU windgustmph_10m, the CWOP 5-minute gust).
+        """
         now = dt_util.utcnow()
+        current = m.wind_gust
         since = self.last_success or self._started
         peak, samples = self.station.peak_gust(since, now)
         self.last_gust_window = {
             "since": max(since, now - GUST_WINDOW),
             "samples": samples,
             "peak": peak,
-            "current": m.wind_gust,
+            "current": current,
         }
-        if peak is None or (m.wind_gust is not None and peak <= m.wind_gust):
-            return
+        m.wind_gust = self._highest(m, peak, current)
+        m.wind_gust_10m = self._highest(
+            m, self.station.peak_gust(now - timedelta(minutes=10), now)[0], current
+        )
+        m.wind_gust_5m = self._highest(
+            m, self.station.peak_gust(now - timedelta(minutes=5), now)[0], current
+        )
+
+    def _highest(self, m: Measurement, peak: float | None, current: float | None) -> float | None:
+        """The larger of the recorded peak and the current gust (which passed the checks)."""
+        if peak is None or (current is not None and peak <= current):
+            return current
         if (
             self.station.plausibility_checks
             and m.wind_speed is not None
             and peak + 0.1 < m.wind_speed
         ):
-            return  # same rule as the quality check: a gust can't be below the wind speed
-        m.wind_gust = peak
+            return current  # same rule as the quality check: a gust can't be below the wind speed
+        return peak
 
     async def _send_http(self, request: UploadRequest) -> None:
         session = async_get_clientsession(self.hass)

@@ -125,7 +125,8 @@ Units are read from each sensor and converted. Wind direction can be degrees (0�
 | Indoor temperature | `inhom` (°C) | `indoortempf` (°F) | Weathercloud |
 | Wind direction | `szelirany` (°) | `winddir` (°) | all (Windguru: `wind_direction`) |
 | Wind speed | `szelero` (m/s) | `windspeedmph` (mph) | all (Windguru: `wind_avg`, knots) |
-| Wind gust | `szellokes` (m/s) | `windgustmph` (mph) | all (Windguru: `wind_max`, knots) |
+| Wind gust (highest since the last upload) | `szellokes` (m/s) | `windgustmph` (mph) | all (Windguru: `wind_max`, knots; CWOP: highest of the last 5 minutes) |
+| Wind gust, last 10 minutes | – | `windgustmph_10m` (mph) | – |
 | Rain, last 1 hour | `csap1h` (mm) | `rainin` (in) | Windy, CWOP, OpenWeatherMap |
 | Rain rate | – | – | WOW-BE, Weathercloud |
 | Rain, last 24 hours | `csap` (mm) | – | CWOP, OpenWeatherMap |
@@ -181,6 +182,11 @@ The Windy, WOW-BE, PWSWeather, Weathercloud, OpenWeatherMap and CWOP upload prot
 ---
 
 ## 📋 Changelog
+
+### 0.5.1 (2026-12-11)
+
+* Weather Underground protocol sites (Weather Underground, Metnet, MET-ÉSZ, AWEKAS, PWSWeather, Időkép WU format) also get `windgustmph_10m`, the highest gust of the last 10 minutes.
+* CWOP gets the highest gust of the last 5 minutes, as the APRS weather format defines it, whatever the upload interval.
 
 ### 0.5.0 (2026-12-11)
 

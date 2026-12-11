@@ -62,6 +62,9 @@ async def test_upload_sends_peak_since_last_upload(hass: HomeAssistant, aioclien
     await hass.async_block_till_done()
     assert await _wu_gust(hass, aioclient_mock, service) == "17.9"  # 8 m/s
     assert service.diagnostics()["gust_window"]["samples"] == 1
+    # ...but the 10-minute gust still has the 12 m/s from the previous minute
+    url = str(aioclient_mock.mock_calls[-1][1])
+    assert dict(parse_qsl(urlsplit(url).query))["windgustmph_10m"] == "26.8"
 
 
 async def test_impossible_gust_never_becomes_the_peak(hass: HomeAssistant, aioclient_mock) -> None:
@@ -73,3 +76,17 @@ async def test_impossible_gust_never_becomes_the_peak(hass: HomeAssistant, aiocl
         hass.states.async_set("sensor.wg", value, attrs)
     await hass.async_block_till_done()
     assert await _wu_gust(hass, aioclient_mock, service) == "20.1"  # 9 m/s
+
+
+def test_cwop_sends_5_minute_gust_and_wu_the_10_minute_one() -> None:
+    from custom_components.weather_station_uploader.measurement import Measurement
+    from custom_components.weather_station_uploader.protocols import cwop_packet, wu_params
+
+    m = Measurement(temperature=10.0, wind_speed=2.0, wind_gust=4.0, wind_gust_5m=6.0, wind_gust_10m=9.0)
+    packet = cwop_packet(m, "FW1234", 47.7, 19.5, T0).packet
+    assert "g013" in packet  # 6 m/s = 13.4 mph
+    wu = dict(wu_params(m))
+    assert wu["windgustmph"] == "8.9" and wu["windgustmph_10m"] == "20.1"
+    # without the windowed values the current gust is used
+    assert "g009" in cwop_packet(Measurement(temperature=10.0, wind_gust=4.0), "FW1234", 47.7, 19.5, T0).packet
+    assert "windgustmph_10m" not in dict(wu_params(Measurement(temperature=10.0, wind_gust=4.0)))

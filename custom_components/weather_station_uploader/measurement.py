@@ -78,6 +78,9 @@ class Measurement:
     wind_direction: float | None = None  # degrees
     wind_speed: float | None = None  # m/s
     wind_gust: float | None = None  # m/s
+    # Highest gust of the last 10 / 5 minutes, filled in by the upload service
+    wind_gust_10m: float | None = None  # m/s
+    wind_gust_5m: float | None = None  # m/s
     rain_1h: float | None = None  # mm
     rain_rate: float | None = None  # mm/h
     rain_24h: float | None = None  # mm
