@@ -36,7 +36,7 @@ You pick your station's sensors once, then add each site as an upload service. T
 * Every site gets the data in its own format and units (°C/°F, hPa/inHg, m/s/mph, mm/inch, decimal comma or point).
 * Each service has its own schedule and is uploaded independently. If one site is down, the others still get the data.
 * Unavailable/unknown sensors are left out of the upload, so no fake zeros are sent.
-* **Wind gusts aren't lost between uploads:** each site gets the highest gust since its last upload (at most 10 minutes back), not just the value at the moment of the upload. Időkép gets the highest gust and the average wind speed of the last 10 minutes; MET-ÉSZ the 10-minute, Windguru the upload interval's and CWOP the 1-minute average wind speed.
+* **Wind gusts aren't lost between uploads:** each site gets the highest gust since its last upload (at most 10 minutes back), not just the value at the moment of the upload. Időkép and MET-ÉSZ get the highest gust and the average wind speed of the last 10 minutes; Windguru the upload interval's and CWOP the 1-minute average wind speed.
 * **Data quality checks:** a frozen temperature or pressure sensor, impossible values (e.g. 85 °C, 0 % humidity, gusts below the wind speed) and sudden jumps are dropped instead of being uploaded. A *Data quality* sensor shows what was dropped and why.
 * **Rain from one counter:** give it your station's ever-increasing rain counter and it calculates the last-hour, last-24-hour and today's rain and the rain rate from the recorded history, so you don't need helper sensors for them.
 * Each service is a device with a status, last successful upload, last error and uploads-today sensor, a switch to pause it and an *Upload now* button.
@@ -182,6 +182,10 @@ The Windy, WOW-BE, PWSWeather, Weathercloud, OpenWeatherMap and CWOP upload prot
 ---
 
 ## 📋 Changelog
+
+### 0.5.4 (2026-12-11)
+
+* **MET-ÉSZ** gets the highest gust of the last 10 minutes as `windgustmph` too, like Időkép, so both its wind values follow the 10-minute standard.
 
 ### 0.5.3 (2026-12-11)
 

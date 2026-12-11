@@ -209,11 +209,11 @@ class UploadService:
         """Wind the way some sites define it (the others get the current speed).
 
         * Időkép: the last 10 minutes' highest gust and average speed.
-        * MET-ÉSZ: the last 10 minutes' average speed.
+        * MET-ÉSZ: the last 10 minutes' highest gust and average speed.
         * Windguru: the average speed of the upload interval (wind_avg).
         * CWOP: the 1-minute sustained speed of the APRS weather format.
         """
-        if self.service == SERVICE_IDOKEP and m.wind_gust_10m is not None:
+        if self.service in (SERVICE_IDOKEP, SERVICE_METESZ) and m.wind_gust_10m is not None:
             m.wind_gust = m.wind_gust_10m
         minutes = {
             SERVICE_IDOKEP: 10,

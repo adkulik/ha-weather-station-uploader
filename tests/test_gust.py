@@ -168,7 +168,7 @@ def test_site_wind_rules() -> None:
     station = SimpleNamespace(mean_wind_speed=mean)
     expected = {
         "idokep": (timedelta(minutes=10), 9.0),
-        "metesz": (timedelta(minutes=10), 5.0),
+        "metesz": (timedelta(minutes=10), 9.0),
         "windguru": (timedelta(minutes=15), 5.0),
         "cwop": (timedelta(minutes=1), 5.0),
         "wunderground": (None, 5.0),
@@ -187,4 +187,4 @@ def test_site_wind_rules() -> None:
             assert asked == [] and m.wind_speed == 2.0
         else:
             assert asked == [window] and m.wind_speed == 3.0
-        assert m.wind_gust == gust  # only Időkép switches to the 10-minute gust
+        assert m.wind_gust == gust  # Időkép and MET-ÉSZ switch to the 10-minute gust
