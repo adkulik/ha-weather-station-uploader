@@ -115,6 +115,16 @@
           "data_description": {
             "account_type": "Normál, ha a haladó szintű regisztrációval hoztad létre a fiókod. A Pro csak speciális esetekben kell.",
             "upload_format": "Csak Normál fióknál számít. Pro fióknál mindig Időkép formátum."
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "reconfigure_idokep": {
@@ -130,6 +140,16 @@
           "data_description": {
             "account_type": "Normál, ha a haladó szintű regisztrációval hoztad létre a fiókod. A Pro csak speciális esetekben kell.",
             "upload_format": "Csak Normál fióknál számít. Pro fióknál mindig Időkép formátum."
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "metnet": {
@@ -139,6 +159,16 @@
             "station_id": "Állomásazonosító (Station ID)",
             "key": "Kulcs (Station Key)",
             "interval": "Feltöltés gyakorisága"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "reconfigure_metnet": {
@@ -148,6 +178,16 @@
             "station_id": "Állomásazonosító (Station ID)",
             "key": "Kulcs (Station Key)",
             "interval": "Feltöltés gyakorisága"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "metesz": {
@@ -157,6 +197,16 @@
             "station_id": "PWS azonosító",
             "key": "Fix jelszó",
             "interval": "Feltöltés gyakorisága"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "reconfigure_metesz": {
@@ -166,6 +216,16 @@
             "station_id": "PWS azonosító",
             "key": "Fix jelszó",
             "interval": "Feltöltés gyakorisága"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "wunderground": {
@@ -175,6 +235,16 @@
             "station_id": "Station ID",
             "key": "Station Key",
             "interval": "Feltöltés gyakorisága"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "reconfigure_wunderground": {
@@ -184,6 +254,16 @@
             "station_id": "Station ID",
             "key": "Station Key",
             "interval": "Feltöltés gyakorisága"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "windy": {
@@ -193,6 +273,16 @@
             "interval": "Feltöltés gyakorisága",
             "station_id": "Station ID",
             "key": "Station password"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "reconfigure_windy": {
@@ -202,6 +292,16 @@
             "interval": "Feltöltés gyakorisága",
             "station_id": "Station ID",
             "key": "Station password"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "wowbe": {
@@ -211,6 +311,16 @@
             "interval": "Feltöltés gyakorisága",
             "station_id": "Site ID",
             "key": "Authentication Key"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "reconfigure_wowbe": {
@@ -220,6 +330,16 @@
             "interval": "Feltöltés gyakorisága",
             "station_id": "Site ID",
             "key": "Authentication Key"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "pwsweather": {
@@ -229,6 +349,16 @@
             "interval": "Feltöltés gyakorisága",
             "station_id": "Station ID",
             "key": "API Key / jelszó"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "reconfigure_pwsweather": {
@@ -238,6 +368,16 @@
             "interval": "Feltöltés gyakorisága",
             "station_id": "Station ID",
             "key": "API Key / jelszó"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "weathercloud": {
@@ -247,6 +387,16 @@
             "interval": "Feltöltés gyakorisága",
             "station_id": "Weathercloud ID (WID)",
             "key": "Key"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "reconfigure_weathercloud": {
@@ -256,6 +406,16 @@
             "interval": "Feltöltés gyakorisága",
             "station_id": "Weathercloud ID (WID)",
             "key": "Key"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "openweathermap": {
@@ -265,6 +425,16 @@
             "interval": "Feltöltés gyakorisága",
             "station_name": "Állomás neve (external ID)",
             "key": "API kulcs"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "reconfigure_openweathermap": {
@@ -274,6 +444,16 @@
             "interval": "Feltöltés gyakorisága",
             "key": "API kulcs",
             "station_id": "Belső állomásazonosító"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "cwop": {
@@ -303,6 +483,16 @@
             "interval": "Feltöltés gyakorisága",
             "station_id": "AWEKAS-felhasználónév",
             "key": "AWEKAS-jelszó"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "reconfigure_awekas": {
@@ -312,6 +502,16 @@
             "interval": "Feltöltés gyakorisága",
             "station_id": "AWEKAS-felhasználónév",
             "key": "AWEKAS-jelszó"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "windguru": {
@@ -321,6 +521,16 @@
             "interval": "Feltöltés gyakorisága",
             "station_id": "Állomás-UID",
             "key": "Állomás- / API-jelszó"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         },
         "reconfigure_windguru": {
@@ -330,6 +540,16 @@
             "interval": "Feltöltés gyakorisága",
             "station_id": "Állomás-UID",
             "key": "Állomás- / API-jelszó"
+          },
+          "sections": {
+            "wind": {
+              "name": "Szél",
+              "description": "Hogyan kapja ez az oldal a szelet. Az alapértékek az oldal elvárásait követik.",
+              "data": {
+                "wind_speed_mode": "Szélsebesség",
+                "wind_gust_mode": "Széllökés"
+              }
+            }
           }
         }
       },
@@ -380,6 +600,22 @@
         "5": "5 percenként",
         "10": "10 percenként",
         "15": "15 percenként"
+      }
+    },
+    "wind_speed_mode": {
+      "options": {
+        "current": "Pillanatnyi érték",
+        "avg_1m": "1 perces átlag",
+        "avg_2m": "2 perces átlag",
+        "avg_10m": "10 perces átlag",
+        "avg_interval": "A feltöltési időköz átlaga"
+      }
+    },
+    "wind_gust_mode": {
+      "options": {
+        "since_upload": "Legnagyobb az előző feltöltés óta",
+        "max_5m": "Az elmúlt 5 perc legnagyobb lökése",
+        "max_10m": "Az elmúlt 10 perc legnagyobb lökése"
       }
     }
   },

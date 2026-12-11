@@ -170,3 +170,38 @@ SERVICE_HELP_URLS: Final = {
     "awekas": "https://www.awekas.at/main/en/join/",
     "windguru": "https://stations.windguru.cz",
 }
+
+
+# ---- How each service gets the wind ----------------------------------------
+CONF_WIND: Final = "wind"  # form section
+CONF_WIND_SPEED_MODE: Final = "wind_speed_mode"
+CONF_WIND_GUST_MODE: Final = "wind_gust_mode"
+
+SPEED_CURRENT: Final = "current"
+SPEED_AVG_1M: Final = "avg_1m"
+SPEED_AVG_2M: Final = "avg_2m"
+SPEED_AVG_10M: Final = "avg_10m"
+SPEED_AVG_INTERVAL: Final = "avg_interval"
+SPEED_MODES: Final = (SPEED_CURRENT, SPEED_AVG_1M, SPEED_AVG_2M, SPEED_AVG_10M, SPEED_AVG_INTERVAL)
+
+GUST_SINCE_UPLOAD: Final = "since_upload"
+GUST_MAX_5M: Final = "max_5m"
+GUST_MAX_10M: Final = "max_10m"
+GUST_MODES: Final = (GUST_SINCE_UPLOAD, GUST_MAX_5M, GUST_MAX_10M)
+
+# Defaults follow what each site expects; CWOP is fixed by the APRS format
+DEFAULT_WIND_MODES: Final = {
+    SERVICE_IDOKEP: (SPEED_AVG_10M, GUST_MAX_10M),
+    SERVICE_METESZ: (SPEED_AVG_10M, GUST_MAX_10M),
+    SERVICE_WINDGURU: (SPEED_AVG_INTERVAL, GUST_SINCE_UPLOAD),
+    SERVICE_CWOP: (SPEED_AVG_1M, GUST_MAX_5M),
+}
+FIXED_WIND_SERVICES: Final = (SERVICE_CWOP,)
+
+
+def wind_modes(service: str, data: dict) -> tuple[str, str]:
+    """(speed mode, gust mode) of a service: its setting, or the site's default."""
+    speed, gust = DEFAULT_WIND_MODES.get(service, (SPEED_CURRENT, GUST_SINCE_UPLOAD))
+    if service in FIXED_WIND_SERVICES:
+        return speed, gust
+    return data.get(CONF_WIND_SPEED_MODE) or speed, data.get(CONF_WIND_GUST_MODE) or gust

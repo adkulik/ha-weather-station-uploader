@@ -36,7 +36,7 @@ You pick your station's sensors once, then add each site as an upload service. T
 * Every site gets the data in its own format and units (°C/°F, hPa/inHg, m/s/mph, mm/inch, decimal comma or point).
 * Each service has its own schedule and is uploaded independently. If one site is down, the others still get the data.
 * Unavailable/unknown sensors are left out of the upload, so no fake zeros are sent.
-* **Wind gusts aren't lost between uploads:** each site gets the highest gust since its last upload (at most 10 minutes back), not just the value at the moment of the upload. Időkép and MET-ÉSZ get the highest gust and the average wind speed of the last 10 minutes; Windguru the upload interval's and CWOP the 1-minute average wind speed.
+* **Wind gusts aren't lost between uploads:** the integration records every wind speed and gust change, so each site can get the highest gust and the average wind speed of a time window, not just the value at the moment of the upload. See [Wind](#wind).
 * **Data quality checks:** a frozen temperature or pressure sensor, impossible values (e.g. 85 °C, 0 % humidity, gusts below the wind speed) and sudden jumps are dropped instead of being uploaded. A *Data quality* sensor shows what was dropped and why.
 * **Rain from one counter:** give it your station's ever-increasing rain counter and it calculates the last-hour, last-24-hour and today's rain and the rain rate from the recorded history, so you don't need helper sensors for them.
 * Each service is a device with a status, last successful upload, last error and uploads-today sensor, a switch to pause it and an *Upload now* button.
@@ -137,6 +137,23 @@ Units are read from each sensor and converted. Wind direction can be degrees (0�
 
 Set the *Rain since midnight* sensor, or the rain counter: almost every site uses it as daily rain, including Időkép (`csapdaily`).
 
+### Wind
+
+Each upload service has a collapsed **Wind** section (also under **Reconfigure**) that sets how that site gets the wind. The defaults follow what each site expects:
+
+| Site | Wind speed | Wind gust |
+|---|---|---|
+| Időkép, MET-ÉSZ | 10-minute average | highest of the last 10 minutes |
+| Windguru | average of the upload interval | highest since the last upload |
+| CWOP (fixed) | 1-minute average | highest of the last 5 minutes |
+| all others | current value | highest since the last upload |
+
+* **Wind speed:** current value, 1-, 2- or 10-minute average, or the average of the upload interval. Averages are time-weighted: each value counts for as long as it was the sensor's state.
+* **Wind gust:** highest since the last successful upload, or of the last 5 or 10 minutes. Impossible values are left out, and a gust below the wind speed is never sent.
+* Weather Underground protocol sites also get `windgustmph_10m`, the highest gust of the last 10 minutes.
+* Wind values are kept for 15 minutes in memory, so after a Home Assistant restart the windows fill up again.
+* Wind direction is always the selected sensor's current value (use your station's averaged direction sensor if it has one).
+
 ### Data quality
 
 The station has its own device with a **Data quality** sensor (*OK* / *Dropped values*; the `issues` attribute lists each dropped value with the reason) and, when a rain counter is set, the four calculated rain sensors. The checks, both adjustable under **Configure**:
@@ -182,6 +199,11 @@ The Windy, WOW-BE, PWSWeather, Weathercloud, OpenWeatherMap and CWOP upload prot
 ---
 
 ## 📋 Changelog
+
+### 0.6.0 (2026-12-11)
+
+* **Wind settings per service.** Each upload service has a collapsed *Wind* section where you choose how it gets the wind speed (current value, 1-, 2- or 10-minute average, or the average of the upload interval) and the gust (highest since the last upload, or of the last 5 or 10 minutes). The defaults are the previous behaviour, so nothing changes unless you change them. CWOP is fixed by the APRS format (1-minute average, 5-minute gust).
+* Wind values are kept for 15 minutes, so a 15-minute upload interval is fully covered (Windguru's `wind_max` used to cover only the last 10 minutes).
 
 ### 0.5.4 (2026-12-11)
 

@@ -28,11 +28,15 @@ from .const import (
     DOMAIN,
     FAILURES_BEFORE_ISSUE,
     REQUEST_TIMEOUT,
-    SERVICE_CWOP,
+    GUST_MAX_5M,
+    GUST_MAX_10M,
     SERVICE_IDOKEP,
-    SERVICE_METESZ,
     SERVICE_NAMES,
-    SERVICE_WINDGURU,
+    SPEED_AVG_1M,
+    SPEED_AVG_2M,
+    SPEED_AVG_10M,
+    SPEED_AVG_INTERVAL,
+    wind_modes,
 )
 from .gust import GUST_WINDOW
 from .measurement import Measurement
@@ -158,7 +162,6 @@ class UploadService:
 
         measurement = await self.station.async_read()
         self._use_peak_gust(measurement)
-        self._use_site_wind_rules(measurement)
         self.last_measurement = measurement
         if measurement.temperature is None:
             self.status = STATUS_NO_DATA
@@ -182,7 +185,7 @@ class UploadService:
             self._succeeded()
 
     def _use_peak_gust(self, m: Measurement) -> None:
-        """Send the highest gust since the last successful upload, not just the current one.
+        """Gust and wind speed as this service is set to send them (see wind_modes).
 
         Also fills in the last 10 and 5 minutes' highest gust, for the protocols
         that have a field for it (WU windgustmph_10m, the CWOP 5-minute gust).
@@ -191,43 +194,40 @@ class UploadService:
         current = m.wind_gust
         since = self.last_success or self._started
         peak, samples = self.station.peak_gust(since, now)
-        self.last_gust_window = {
-            "since": max(since, now - GUST_WINDOW),
-            "samples": samples,
-            "peak": peak,
-            "current": current,
-        }
-        m.wind_gust = self._highest(m, peak, current)
+        speed_mode, gust_mode = wind_modes(self.service, self.subentry.data)
         m.wind_gust_10m = self._highest(
             m, self.station.peak_gust(now - timedelta(minutes=10), now)[0], current
         )
         m.wind_gust_5m = self._highest(
             m, self.station.peak_gust(now - timedelta(minutes=5), now)[0], current
         )
-
-    def _use_site_wind_rules(self, m: Measurement) -> None:
-        """Wind the way some sites define it (the others get the current speed).
-
-        * Időkép: the last 10 minutes' highest gust and average speed.
-        * MET-ÉSZ: the last 10 minutes' highest gust and average speed.
-        * Windguru: the average speed of the upload interval (wind_avg).
-        * CWOP: the 1-minute sustained speed of the APRS weather format.
-        """
-        if self.service in (SERVICE_IDOKEP, SERVICE_METESZ) and m.wind_gust_10m is not None:
+        if gust_mode == GUST_MAX_10M:
             m.wind_gust = m.wind_gust_10m
+        elif gust_mode == GUST_MAX_5M:
+            m.wind_gust = m.wind_gust_5m
+        else:
+            m.wind_gust = self._highest(m, peak, current)
+        self.last_gust_window = {
+            "since": max(since, now - GUST_WINDOW),
+            "samples": samples,
+            "peak": peak,
+            "current": current,
+            "speed_mode": speed_mode,
+            "gust_mode": gust_mode,
+        }
+
         minutes = {
-            SERVICE_IDOKEP: 10,
-            SERVICE_METESZ: 10,
-            SERVICE_WINDGURU: int(self.subentry.data.get(CONF_INTERVAL, DEFAULT_INTERVAL)),
-            SERVICE_CWOP: 1,
-        }.get(self.service)
+            SPEED_AVG_1M: 1,
+            SPEED_AVG_2M: 2,
+            SPEED_AVG_10M: 10,
+            SPEED_AVG_INTERVAL: int(self.subentry.data.get(CONF_INTERVAL, DEFAULT_INTERVAL)),
+        }.get(speed_mode)
         if minutes is None or m.wind_speed is None:
             return
-        mean = self.station.mean_wind_speed(dt_util.utcnow(), timedelta(minutes=minutes))
+        mean = self.station.mean_wind_speed(now, timedelta(minutes=minutes))
         if mean is not None:
             m.wind_speed = mean
-        if self.last_gust_window is not None:
-            self.last_gust_window[f"wind_speed_{minutes}m_avg"] = m.wind_speed
+        self.last_gust_window["wind_speed_avg"] = m.wind_speed
 
     def _highest(self, m: Measurement, peak: float | None, current: float | None) -> float | None:
         """The larger of the recorded peak and the current gust (which passed the checks)."""

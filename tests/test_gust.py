@@ -14,6 +14,7 @@ pytestmark = pytest.mark.usefixtures("enable_custom_integrations")
 
 WU = "https://weatherstation.wunderground.com/weatherstation/updateweatherstation.php"
 T0 = datetime(2026, 12, 11, 18, 0, tzinfo=timezone.utc)
+TEN = timedelta(minutes=10)
 
 
 def test_tracker_peak_since_and_window() -> None:
@@ -98,19 +99,19 @@ def test_speed_mean_is_time_weighted() -> None:
     h.add(4.0, T0 + timedelta(minutes=5))
     now = T0 + timedelta(minutes=10)
     # 5 minutes of 2 m/s and 5 minutes of 4 m/s, whatever the number of reports
-    assert h.mean(now, GUST_WINDOW) == pytest.approx(3.0)
+    assert h.mean(now, TEN) == pytest.approx(3.0)
     # a value repeated by the sensor doesn't add weight
     h.add(4.0, T0 + timedelta(minutes=9))
-    assert h.mean(now, GUST_WINDOW) == pytest.approx(3.0)
+    assert h.mean(now, TEN) == pytest.approx(3.0)
 
 
 def test_speed_mean_with_short_history() -> None:
     h = SpeedHistory()
-    assert h.mean(T0, GUST_WINDOW) is None
+    assert h.mean(T0, TEN) is None
     h.add(5.0, T0)
-    assert h.mean(T0, GUST_WINDOW) == 5.0  # just started: the current value
+    assert h.mean(T0, TEN) == 5.0  # just started: the current value
     h.add(1.0, T0 + timedelta(minutes=1))
-    assert h.mean(T0 + timedelta(minutes=2), GUST_WINDOW) == pytest.approx(3.0)
+    assert h.mean(T0 + timedelta(minutes=2), TEN) == pytest.approx(3.0)
     # a shorter window only sees the last minute
     assert h.mean(T0 + timedelta(minutes=2), timedelta(minutes=1)) == pytest.approx(1.0)
 
@@ -152,8 +153,32 @@ async def test_idokep_sends_10_minute_gust_and_average_speed(
     assert wu["windspeedmph"] == "4.5"  # 2 m/s, the current value
 
 
-def test_site_wind_rules() -> None:
-    """Which site gets which average: Időkép and MET-ÉSZ 10 min, Windguru its interval, CWOP 1 min."""
+def test_wind_mode_defaults_and_settings() -> None:
+    from custom_components.weather_station_uploader.const import wind_modes
+
+    assert wind_modes("idokep", {}) == ("avg_10m", "max_10m")
+    assert wind_modes("metesz", {}) == ("avg_10m", "max_10m")
+    assert wind_modes("windguru", {}) == ("avg_interval", "since_upload")
+    assert wind_modes("wunderground", {}) == ("current", "since_upload")
+    # a setting wins...
+    data = {"wind_speed_mode": "avg_2m", "wind_gust_mode": "max_5m"}
+    assert wind_modes("wunderground", data) == ("avg_2m", "max_5m")
+    # ...except on CWOP, fixed by the APRS format
+    assert wind_modes("cwop", data) == ("avg_1m", "max_5m")
+
+
+@pytest.mark.parametrize(
+    ("data", "window", "gust"),
+    [
+        ({}, None, 5.0),
+        ({"wind_speed_mode": "avg_1m"}, timedelta(minutes=1), 5.0),
+        ({"wind_speed_mode": "avg_2m", "wind_gust_mode": "max_5m"}, timedelta(minutes=2), 7.0),
+        ({"wind_speed_mode": "avg_10m", "wind_gust_mode": "max_10m"}, TEN, 9.0),
+        ({"wind_speed_mode": "avg_interval", "interval": "15"}, timedelta(minutes=15), 5.0),
+    ],
+)
+def test_service_applies_its_wind_modes(data, window, gust) -> None:
+    """A Weather Underground service set to each mode."""
     from types import SimpleNamespace
 
     from custom_components.weather_station_uploader.measurement import Measurement
@@ -161,30 +186,51 @@ def test_site_wind_rules() -> None:
 
     asked: list[timedelta] = []
 
-    def mean(now, window):
+    def peak_gust(since, now):
+        minutes = round((now - since).total_seconds() / 60)
+        return {10: 9.0, 5: 7.0}.get(minutes, 5.0), 3
+
+    def mean_wind_speed(now, window):
         asked.append(window)
         return 3.0
 
-    station = SimpleNamespace(mean_wind_speed=mean)
-    expected = {
-        "idokep": (timedelta(minutes=10), 9.0),
-        "metesz": (timedelta(minutes=10), 9.0),
-        "windguru": (timedelta(minutes=15), 5.0),
-        "cwop": (timedelta(minutes=1), 5.0),
-        "wunderground": (None, 5.0),
-    }
-    for service, (window, gust) in expected.items():
-        asked.clear()
-        stub = SimpleNamespace(
-            service=service,
-            station=station,
-            subentry=SimpleNamespace(data={"interval": "15"}),
-            last_gust_window={},
-        )
-        m = Measurement(wind_speed=2.0, wind_gust=5.0, wind_gust_10m=9.0)
-        UploadService._use_site_wind_rules(stub, m)
-        if window is None:
-            assert asked == [] and m.wind_speed == 2.0
-        else:
-            assert asked == [window] and m.wind_speed == 3.0
-        assert m.wind_gust == gust  # Időkép and MET-ÉSZ switch to the 10-minute gust
+    stub = SimpleNamespace(
+        service="wunderground",
+        station=SimpleNamespace(peak_gust=peak_gust, mean_wind_speed=mean_wind_speed, plausibility_checks=True),
+        subentry=SimpleNamespace(data=data),
+        last_success=None,
+        _started=T0,
+        last_gust_window=None,
+    )
+    stub._highest = lambda m, peak, current: UploadService._highest(stub, m, peak, current)
+    m = Measurement(wind_speed=2.0, wind_gust=4.0)
+    UploadService._use_peak_gust(stub, m)
+    assert m.wind_gust == gust
+    if window is None:
+        assert asked == [] and m.wind_speed == 2.0
+    else:
+        assert asked == [window] and m.wind_speed == 3.0
+    assert (m.wind_gust_10m, m.wind_gust_5m) == (9.0, 7.0)
+
+
+async def test_wind_section_is_stored_flat(hass: HomeAssistant, aioclient_mock) -> None:
+    from homeassistant.config_entries import SOURCE_USER
+    from homeassistant.data_entry_flow import FlowResultType
+
+    entry = await _setup(hass, aioclient_mock, [])
+    r = await hass.config_entries.subentries.async_init((entry.entry_id, "service"), context={"source": SOURCE_USER})
+    r = await hass.config_entries.subentries.async_configure(r["flow_id"], {"service": "wunderground"})
+    r = await hass.config_entries.subentries.async_configure(
+        r["flow_id"],
+        {
+            "station_id": "ST9",
+            "key": "k",
+            "interval": "1",
+            "wind": {"wind_speed_mode": "avg_2m", "wind_gust_mode": "max_10m"},
+        },
+    )
+    assert r["type"] is FlowResultType.CREATE_ENTRY
+    sub = next(s for s in entry.subentries.values() if s.data["station_id"] == "ST9")
+    assert sub.data["wind_speed_mode"] == "avg_2m"
+    assert sub.data["wind_gust_mode"] == "max_10m"
+    assert "wind" not in sub.data

@@ -18,10 +18,18 @@ from homeassistant.config_entries import (
 )
 from homeassistant.const import CONF_NAME
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.data_entry_flow import section
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers import selector
 
 from .const import (
+    CONF_WIND,
+    CONF_WIND_GUST_MODE,
+    CONF_WIND_SPEED_MODE,
+    FIXED_WIND_SERVICES,
+    GUST_MODES,
+    SPEED_MODES,
+    wind_modes,
     CONF_MAX_AGE,
     CONF_QUALITY_CHECKS,
     DEFAULT_MAX_AGE,
@@ -251,7 +259,37 @@ def _service_schema(
     fields[vol.Required(CONF_INTERVAL, **opt(CONF_INTERVAL, _default_interval(service)))] = (
         _interval_selector(service)
     )
+    if service not in FIXED_WIND_SERVICES:
+        speed, gust = wind_modes(service, current)
+        fields[vol.Optional(CONF_WIND)] = section(
+            vol.Schema(
+                {
+                    vol.Required(CONF_WIND_SPEED_MODE, default=speed): _mode_selector(
+                        SPEED_MODES, "wind_speed_mode"
+                    ),
+                    vol.Required(CONF_WIND_GUST_MODE, default=gust): _mode_selector(
+                        GUST_MODES, "wind_gust_mode"
+                    ),
+                }
+            ),
+            {"collapsed": True},
+        )
     return vol.Schema(fields)
+
+
+def _mode_selector(options: tuple[str, ...], key: str) -> selector.SelectSelector:
+    return selector.SelectSelector(
+        selector.SelectSelectorConfig(
+            options=list(options), mode=selector.SelectSelectorMode.DROPDOWN, translation_key=key
+        )
+    )
+
+
+def _flatten(user_input: dict[str, Any]) -> dict[str, Any]:
+    """Store the wind section's fields next to the others."""
+    data = dict(user_input)
+    data.update(data.pop(CONF_WIND, None) or {})
+    return data
 
 
 def _make_step(service: str, reconfigure: bool):
@@ -291,7 +329,7 @@ class ServiceSubentryFlow(ConfigSubentryFlow):
     ) -> SubentryFlowResult:
         errors: dict[str, str] = {}
         if user_input is not None:
-            data = {CONF_SERVICE: service, **user_input}
+            data = {CONF_SERVICE: service, **_flatten(user_input)}
             if service == SERVICE_OPENWEATHERMAP:
                 try:
                     data[CONF_STATION_ID] = await owm_station_id(
@@ -328,7 +366,7 @@ class ServiceSubentryFlow(ConfigSubentryFlow):
     ) -> SubentryFlowResult:
         subentry = self._get_reconfigure_subentry()
         if user_input is not None:
-            data = {**subentry.data, CONF_SERVICE: service, **user_input}
+            data = {**subentry.data, CONF_SERVICE: service, **_flatten(user_input)}
             data[CONF_STATION_ID] = str(data[CONF_STATION_ID]).strip()
             unique_id = _unique_id(data)
             for sub in self._get_entry().subentries.values():

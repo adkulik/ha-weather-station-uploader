@@ -115,6 +115,16 @@
           "data_description": {
             "account_type": "Normal if you registered with the advanced registration. Pro is only needed in special cases.",
             "upload_format": "Normal accounts only. Pro accounts always use the Időkép format."
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "reconfigure_idokep": {
@@ -130,6 +140,16 @@
           "data_description": {
             "account_type": "Normal if you registered with the advanced registration. Pro is only needed in special cases.",
             "upload_format": "Normal accounts only. Pro accounts always use the Időkép format."
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "metnet": {
@@ -139,6 +159,16 @@
             "station_id": "Station ID",
             "key": "Station Key",
             "interval": "Upload every"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "reconfigure_metnet": {
@@ -148,6 +178,16 @@
             "station_id": "Station ID",
             "key": "Station Key",
             "interval": "Upload every"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "metesz": {
@@ -157,6 +197,16 @@
             "station_id": "PWS ID",
             "key": "Fixed password",
             "interval": "Upload every"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "reconfigure_metesz": {
@@ -166,6 +216,16 @@
             "station_id": "PWS ID",
             "key": "Fixed password",
             "interval": "Upload every"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "wunderground": {
@@ -175,6 +235,16 @@
             "station_id": "Station ID",
             "key": "Station Key",
             "interval": "Upload every"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "reconfigure_wunderground": {
@@ -184,6 +254,16 @@
             "station_id": "Station ID",
             "key": "Station Key",
             "interval": "Upload every"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "windy": {
@@ -193,6 +273,16 @@
             "interval": "Upload every",
             "station_id": "Station ID",
             "key": "Station password"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "reconfigure_windy": {
@@ -202,6 +292,16 @@
             "interval": "Upload every",
             "station_id": "Station ID",
             "key": "Station password"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "wowbe": {
@@ -211,6 +311,16 @@
             "interval": "Upload every",
             "station_id": "Site ID",
             "key": "Authentication Key"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "reconfigure_wowbe": {
@@ -220,6 +330,16 @@
             "interval": "Upload every",
             "station_id": "Site ID",
             "key": "Authentication Key"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "pwsweather": {
@@ -229,6 +349,16 @@
             "interval": "Upload every",
             "station_id": "Station ID",
             "key": "API Key / password"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "reconfigure_pwsweather": {
@@ -238,6 +368,16 @@
             "interval": "Upload every",
             "station_id": "Station ID",
             "key": "API Key / password"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "weathercloud": {
@@ -247,6 +387,16 @@
             "interval": "Upload every",
             "station_id": "Weathercloud ID (WID)",
             "key": "Key"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "reconfigure_weathercloud": {
@@ -256,6 +406,16 @@
             "interval": "Upload every",
             "station_id": "Weathercloud ID (WID)",
             "key": "Key"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "openweathermap": {
@@ -265,6 +425,16 @@
             "interval": "Upload every",
             "station_name": "Station name (external ID)",
             "key": "API key"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "reconfigure_openweathermap": {
@@ -274,6 +444,16 @@
             "interval": "Upload every",
             "key": "API key",
             "station_id": "Internal station ID"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "cwop": {
@@ -303,6 +483,16 @@
             "interval": "Upload every",
             "station_id": "AWEKAS user name",
             "key": "AWEKAS password"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "reconfigure_awekas": {
@@ -312,6 +502,16 @@
             "interval": "Upload every",
             "station_id": "AWEKAS user name",
             "key": "AWEKAS password"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "windguru": {
@@ -321,6 +521,16 @@
             "interval": "Upload every",
             "station_id": "Station UID",
             "key": "Station / API password"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         },
         "reconfigure_windguru": {
@@ -330,6 +540,16 @@
             "interval": "Upload every",
             "station_id": "Station UID",
             "key": "Station / API password"
+          },
+          "sections": {
+            "wind": {
+              "name": "Wind",
+              "description": "How this site gets the wind. The defaults follow what the site expects.",
+              "data": {
+                "wind_speed_mode": "Wind speed",
+                "wind_gust_mode": "Wind gust"
+              }
+            }
           }
         }
       },
@@ -380,6 +600,22 @@
         "5": "5 minutes",
         "10": "10 minutes",
         "15": "15 minutes"
+      }
+    },
+    "wind_speed_mode": {
+      "options": {
+        "current": "Current value",
+        "avg_1m": "1-minute average",
+        "avg_2m": "2-minute average",
+        "avg_10m": "10-minute average",
+        "avg_interval": "Average of the upload interval"
+      }
+    },
+    "wind_gust_mode": {
+      "options": {
+        "since_upload": "Highest since the last upload",
+        "max_5m": "Highest of the last 5 minutes",
+        "max_10m": "Highest of the last 10 minutes"
       }
     }
   },

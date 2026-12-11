@@ -3,7 +3,8 @@
 A service reads the station once per upload. The gust sensor can change several
 times in between (an Ecowitt gateway pushes every 15-60 s), so the station
 records every gust value and each service sends the highest one since its last
-successful upload, looking back at most GUST_WINDOW.
+successful upload (or another window the service is set to), looking back at
+most GUST_WINDOW.
 """
 
 from __future__ import annotations
@@ -11,9 +12,9 @@ from __future__ import annotations
 from collections import deque
 from datetime import datetime, timedelta
 
-GUST_WINDOW = timedelta(minutes=10)
-# Wind speed is averaged over at most the longest upload interval
-SPEED_HISTORY = timedelta(minutes=15)
+# Values are kept for the longest upload interval (15 minutes)
+GUST_WINDOW = timedelta(minutes=15)
+SPEED_HISTORY = GUST_WINDOW
 
 
 class GustTracker:
