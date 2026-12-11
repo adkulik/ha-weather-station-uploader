@@ -36,6 +36,7 @@ You pick your station's sensors once, then add each site as an upload service. T
 * Every site gets the data in its own format and units (°C/°F, hPa/inHg, m/s/mph, mm/inch, decimal comma or point).
 * Each service has its own schedule and is uploaded independently. If one site is down, the others still get the data.
 * Unavailable/unknown sensors are left out of the upload, so no fake zeros are sent.
+* **Wind gusts aren't lost between uploads:** each site gets the highest gust since its last upload (at most 10 minutes back), not just the value at the moment of the upload.
 * **Data quality checks:** a frozen temperature or pressure sensor, impossible values (e.g. 85 °C, 0 % humidity, gusts below the wind speed) and sudden jumps are dropped instead of being uploaded. A *Data quality* sensor shows what was dropped and why.
 * **Rain from one counter:** give it your station's ever-increasing rain counter and it calculates the last-hour, last-24-hour and today's rain and the rain rate from the recorded history, so you don't need helper sensors for them.
 * Each service is a device with a status, last successful upload, last error and uploads-today sensor, a switch to pause it and an *Upload now* button.
@@ -180,6 +181,11 @@ The Windy, WOW-BE, PWSWeather, Weathercloud, OpenWeatherMap and CWOP upload prot
 ---
 
 ## 📋 Changelog
+
+### 0.5.0 (2026-12-11)
+
+* **Wind gusts are no longer lost between uploads.** The integration records every change of the gust sensor, and each service sends the highest gust since its last successful upload (looking back at most 10 minutes), instead of the value at the moment of the upload. For example an Ecowitt gateway pushes a new gust every 15 seconds, but a 5-minute upload used to send only one of those 20 values. Impossible values are left out, and the peak is never sent if it is below the wind speed.
+* Diagnostics show each service's gust window (since when, how many values, the peak).
 
 ### 0.4.9 (2026-12-02)
 

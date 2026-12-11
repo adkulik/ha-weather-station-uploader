@@ -9,7 +9,8 @@ import logging
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
+from homeassistant.core import CALLBACK_TYPE, Event, EventStateChangedData, HomeAssistant, callback
+from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.util import dt as dt_util
 
 from .const import (
@@ -20,10 +21,12 @@ from .const import (
     CONF_RAIN_DAILY,
     CONF_RAIN_RATE,
     CONF_RAIN_TOTAL,
+    CONF_WIND_GUST,
     DEFAULT_MAX_AGE,
 )
-from .measurement import Measurement, read_measurement
-from .quality import STALE_KEYS, QualityChecker
+from .gust import GustTracker
+from .measurement import Measurement, read_measurement, speed_from_state
+from .quality import RANGES, STALE_KEYS, QualityChecker
 from .rain import RainHistoryError, async_rain_from_counter
 
 _LOGGER = logging.getLogger(__name__)
@@ -48,8 +51,34 @@ class Station:
         self.last_read: datetime | None = None
         self.last_measurement: Measurement | None = None
         self._checker = QualityChecker()
+        self._gusts = GustTracker()
         self._lock = asyncio.Lock()
         self._listeners: list[CALLBACK_TYPE] = []
+
+    @property
+    def plausibility_checks(self) -> bool:
+        return bool(self.config.get(CONF_QUALITY_CHECKS, True))
+
+    @callback
+    def async_start(self) -> CALLBACK_TYPE:
+        """Start recording the gust sensor; returns the function that stops it."""
+        if not (entity_id := self.config.get(CONF_WIND_GUST)):
+            return lambda: None
+        return async_track_state_change_event(self.hass, [entity_id], self._gust_changed)
+
+    @callback
+    def _gust_changed(self, event: Event[EventStateChangedData]) -> None:
+        state = event.data["new_state"]
+        if (value := speed_from_state(state)) is None:
+            return
+        low, high = RANGES["wind_gust"]
+        if self.plausibility_checks and not low <= value <= high:
+            return  # impossible values never become the peak
+        self._gusts.add(value, state.last_updated)
+
+    def peak_gust(self, since: datetime, now: datetime) -> tuple[float | None, int]:
+        """Highest gust (m/s) reported since `since`, at most 10 minutes back."""
+        return self._gusts.peak(since, now)
 
     @property
     def rain_counter(self) -> str | None:
@@ -94,7 +123,7 @@ class Station:
             now,
             ages,
             timedelta(minutes=max_age_min) if max_age_min > 0 else None,
-            bool(self.config.get(CONF_QUALITY_CHECKS, True)),
+            self.plausibility_checks,
         )
         if self.rain_error:
             issues["rain_total"] = self.rain_error

@@ -11,7 +11,7 @@ from homeassistant.const import (
     UnitOfSpeed,
     UnitOfTemperature,
 )
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, State
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.util.unit_conversion import (
     DistanceConverter,
@@ -104,6 +104,11 @@ def _number(hass: HomeAssistant, entity_id: str | None) -> tuple[float, str] | N
     """Return (value, normalized unit) of a numeric entity, or None."""
     if not entity_id or (state := hass.states.get(entity_id)) is None:
         return None
+    return _state_number(state)
+
+
+def _state_number(state: State) -> tuple[float, str] | None:
+    """Return (value, normalized unit) of a numeric state, or None."""
     try:
         value = float(state.state)
     except (TypeError, ValueError):
@@ -120,6 +125,13 @@ def _convert(converter, value: float, unit: str, default_unit: str, target: str)
     except HomeAssistantError:
         # Unknown unit: assume the metric default, like the blueprint did
         return converter.convert(value, default_unit, target)
+
+
+def speed_from_state(state: State | None) -> float | None:
+    """A wind speed state in m/s (km/h when it has no unit), or None."""
+    if state is None or (r := _state_number(state)) is None:
+        return None
+    return _convert(SpeedConverter, r[0], r[1], UnitOfSpeed.KILOMETERS_PER_HOUR, UnitOfSpeed.METERS_PER_SECOND)
 
 
 def read_measurement(hass: HomeAssistant, sensors: dict[str, str]) -> Measurement:

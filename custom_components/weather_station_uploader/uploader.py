@@ -31,6 +31,7 @@ from .const import (
     SERVICE_IDOKEP,
     SERVICE_NAMES,
 )
+from .gust import GUST_WINDOW
 from .measurement import Measurement
 from .protocols import CwopPacket, UploadRequest, build_request
 from .station import Station
@@ -72,6 +73,8 @@ class UploadService:
         self.uploads_today = 0
         self._today = dt_util.now().date()
         self.last_measurement: Measurement | None = None
+        self.last_gust_window: dict[str, Any] | None = None
+        self._started = dt_util.utcnow()
 
         self._listeners: list[CALLBACK_TYPE] = []
         self._unsub_timer: CALLBACK_TYPE | None = None
@@ -151,6 +154,7 @@ class UploadService:
             self.uploads_today = 0
 
         measurement = await self.station.async_read()
+        self._use_peak_gust(measurement)
         self.last_measurement = measurement
         if measurement.temperature is None:
             self.status = STATUS_NO_DATA
@@ -172,6 +176,27 @@ class UploadService:
             self._failed(type(err).__name__ if not str(err) else _strip_query(str(err)))
         else:
             self._succeeded()
+
+    def _use_peak_gust(self, m: Measurement) -> None:
+        """Send the highest gust since the last successful upload, not just the current one."""
+        now = dt_util.utcnow()
+        since = self.last_success or self._started
+        peak, samples = self.station.peak_gust(since, now)
+        self.last_gust_window = {
+            "since": max(since, now - GUST_WINDOW),
+            "samples": samples,
+            "peak": peak,
+            "current": m.wind_gust,
+        }
+        if peak is None or (m.wind_gust is not None and peak <= m.wind_gust):
+            return
+        if (
+            self.station.plausibility_checks
+            and m.wind_speed is not None
+            and peak + 0.1 < m.wind_speed
+        ):
+            return  # same rule as the quality check: a gust can't be below the wind speed
+        m.wind_gust = peak
 
     async def _send_http(self, request: UploadRequest) -> None:
         session = async_get_clientsession(self.hass)
@@ -269,6 +294,7 @@ class UploadService:
             "last_response": self.last_response,
             "consecutive_failures": self.consecutive_failures,
             "last_measurement": self.last_measurement.as_dict() if self.last_measurement else None,
+            "gust_window": self.last_gust_window,
         }
 
 

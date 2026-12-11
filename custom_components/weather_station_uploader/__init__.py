@@ -37,6 +37,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: WeatherUploaderConfigEnt
             if subentry.subentry_type == SUBENTRY_TYPE_SERVICE
         },
     )
+    entry.async_on_unload(station.async_start())
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     for service in entry.runtime_data.services.values():
         service.async_start()
