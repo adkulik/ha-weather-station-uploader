@@ -6,7 +6,7 @@ from urllib.parse import parse_qsl, urlsplit
 import pytest
 from homeassistant.core import HomeAssistant
 
-from custom_components.weather_station_uploader.gust import GUST_WINDOW, GustTracker
+from custom_components.weather_station_uploader.gust import GUST_WINDOW, GustTracker, SpeedHistory
 
 from .test_integration import _setup
 
@@ -90,3 +90,61 @@ def test_cwop_sends_5_minute_gust_and_wu_the_10_minute_one() -> None:
     # without the windowed values the current gust is used
     assert "g009" in cwop_packet(Measurement(temperature=10.0, wind_gust=4.0), "FW1234", 47.7, 19.5, T0).packet
     assert "windgustmph_10m" not in dict(wu_params(Measurement(temperature=10.0, wind_gust=4.0)))
+
+
+def test_speed_mean_is_time_weighted() -> None:
+    h = SpeedHistory()
+    h.add(2.0, T0 - timedelta(minutes=3))  # valid from before the window
+    h.add(4.0, T0 + timedelta(minutes=5))
+    now = T0 + timedelta(minutes=10)
+    # 5 minutes of 2 m/s and 5 minutes of 4 m/s, whatever the number of reports
+    assert h.mean(now) == pytest.approx(3.0)
+    # a value repeated by the sensor doesn't add weight
+    h.add(4.0, T0 + timedelta(minutes=9))
+    assert h.mean(now) == pytest.approx(3.0)
+
+
+def test_speed_mean_with_short_history() -> None:
+    h = SpeedHistory()
+    assert h.mean(T0) is None
+    h.add(5.0, T0)
+    assert h.mean(T0) == 5.0  # just started: the current value
+    h.add(1.0, T0 + timedelta(minutes=1))
+    assert h.mean(T0 + timedelta(minutes=2)) == pytest.approx(3.0)
+
+
+async def test_idokep_sends_10_minute_gust_and_average_speed(
+    hass: HomeAssistant, aioclient_mock
+) -> None:
+    url = "https://automata.idokep.hu/sendws.php"
+    aioclient_mock.get(url, text="Feltoltes sikeres")
+    aioclient_mock.get(WU, text="success")
+    entry = await _setup(
+        hass,
+        aioclient_mock,
+        [("idokep", {"account_type": "normal", "upload_format": "idokep"}), ("wunderground", {})],
+    )
+    services = {s.service: s for s in entry.runtime_data.services.values()}
+    attrs = {"unit_of_measurement": "m/s"}
+    hass.states.async_set("sensor.wg", "12", attrs)
+    hass.states.async_set("sensor.wg", "6", attrs)
+    hass.states.async_set("sensor.ws", "2", attrs)
+    await hass.async_block_till_done()
+    # both upload once; the next minute only a weaker gust comes
+    await services["idokep"].async_upload()
+    await services["wunderground"].async_upload()
+    hass.states.async_set("sensor.wg", "7", attrs)
+    await hass.async_block_till_done()
+    await services["idokep"].async_upload()
+    await services["wunderground"].async_upload()
+
+    calls = [str(c[1]) for c in aioclient_mock.mock_calls]
+    idk = dict(parse_qsl(urlsplit([c for c in calls if c.startswith(url)][-1]).query))
+    wu = dict(parse_qsl(urlsplit([c for c in calls if c.startswith(WU)][-1]).query))
+    assert idk["szellokes"] == "12,00"  # the 10-minute peak
+    assert wu["windgustmph"] == "15.7"  # 7 m/s: other sites keep the since-last-upload peak
+    # speed: a time-weighted average of the last 10 minutes, here between 18 km/h (5 m/s) and 2 m/s
+    # (it keeps moving with the clock, so only its range is checked)
+    sent = float(idk["szelero"].replace(",", "."))
+    assert 2.0 < sent < 5.0
+    assert wu["windspeedmph"] == "4.5"  # 2 m/s, the current value

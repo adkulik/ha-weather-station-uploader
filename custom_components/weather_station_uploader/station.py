@@ -9,7 +9,14 @@ import logging
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import CALLBACK_TYPE, Event, EventStateChangedData, HomeAssistant, callback
+from homeassistant.core import (
+    CALLBACK_TYPE,
+    Event,
+    EventStateChangedData,
+    HomeAssistant,
+    State,
+    callback,
+)
 from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.util import dt as dt_util
 
@@ -22,9 +29,10 @@ from .const import (
     CONF_RAIN_RATE,
     CONF_RAIN_TOTAL,
     CONF_WIND_GUST,
+    CONF_WIND_SPEED,
     DEFAULT_MAX_AGE,
 )
-from .gust import GustTracker
+from .gust import GustTracker, SpeedHistory
 from .measurement import Measurement, read_measurement, speed_from_state
 from .quality import RANGES, STALE_KEYS, QualityChecker
 from .rain import RainHistoryError, async_rain_from_counter
@@ -52,6 +60,7 @@ class Station:
         self.last_measurement: Measurement | None = None
         self._checker = QualityChecker()
         self._gusts = GustTracker()
+        self._speeds = SpeedHistory()
         self._lock = asyncio.Lock()
         self._listeners: list[CALLBACK_TYPE] = []
 
@@ -61,10 +70,41 @@ class Station:
 
     @callback
     def async_start(self) -> CALLBACK_TYPE:
-        """Start recording the gust sensor; returns the function that stops it."""
-        if not (entity_id := self.config.get(CONF_WIND_GUST)):
-            return lambda: None
-        return async_track_state_change_event(self.hass, [entity_id], self._gust_changed)
+        """Start recording the gust and wind speed sensors; returns the function that stops it."""
+        unsubs: list[CALLBACK_TYPE] = []
+        if gust_id := self.config.get(CONF_WIND_GUST):
+            unsubs.append(
+                async_track_state_change_event(self.hass, [gust_id], self._gust_changed)
+            )
+        if speed_id := self.config.get(CONF_WIND_SPEED):
+            # the current value counts from now on, until the next change
+            self._add_speed(self.hass.states.get(speed_id), dt_util.utcnow())
+            unsubs.append(
+                async_track_state_change_event(self.hass, [speed_id], self._speed_changed)
+            )
+
+        def stop() -> None:
+            for unsub in unsubs:
+                unsub()
+
+        return stop
+
+    @callback
+    def _speed_changed(self, event: Event[EventStateChangedData]) -> None:
+        state = event.data["new_state"]
+        self._add_speed(state, state.last_updated if state else dt_util.utcnow())
+
+    def _add_speed(self, state: State | None, at: datetime) -> None:
+        if (value := speed_from_state(state)) is None:
+            return
+        low, high = RANGES["wind_speed"]
+        if self.plausibility_checks and not low <= value <= high:
+            return
+        self._speeds.add(value, at)
+
+    def mean_wind_speed(self, now: datetime) -> float | None:
+        """Time-weighted average wind speed (m/s) of the last 10 minutes."""
+        return self._speeds.mean(now)
 
     @callback
     def _gust_changed(self, event: Event[EventStateChangedData]) -> None:

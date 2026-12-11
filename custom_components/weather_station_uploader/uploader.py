@@ -155,6 +155,8 @@ class UploadService:
 
         measurement = await self.station.async_read()
         self._use_peak_gust(measurement)
+        if self.service == SERVICE_IDOKEP:
+            self._use_10_minute_wind(measurement)
         self.last_measurement = measurement
         if measurement.temperature is None:
             self.status = STATUS_NO_DATA
@@ -200,6 +202,18 @@ class UploadService:
         m.wind_gust_5m = self._highest(
             m, self.station.peak_gust(now - timedelta(minutes=5), now)[0], current
         )
+
+    def _use_10_minute_wind(self, m: Measurement) -> None:
+        """Időkép: the last 10 minutes' highest gust and average wind speed,
+        as weather services report them."""
+        if m.wind_gust_10m is not None:
+            m.wind_gust = m.wind_gust_10m
+        if m.wind_speed is not None and (
+            mean := self.station.mean_wind_speed(dt_util.utcnow())
+        ) is not None:
+            m.wind_speed = mean
+        if self.last_gust_window is not None:
+            self.last_gust_window["wind_speed_10m_avg"] = m.wind_speed
 
     def _highest(self, m: Measurement, peak: float | None, current: float | None) -> float | None:
         """The larger of the recorded peak and the current gust (which passed the checks)."""

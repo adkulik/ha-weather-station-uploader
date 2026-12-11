@@ -31,3 +31,37 @@ class GustTracker:
         start = max(since, now - GUST_WINDOW)
         values = [value for at, value in self._samples if at > start]
         return (max(values) if values else None), len(values)
+
+
+class SpeedHistory:
+    """Recent wind speed values (m/s), for a time-weighted average.
+
+    A sensor only reports when its value changes, so each value counts for as
+    long as it was the sensor's state, not once per report.
+    """
+
+    def __init__(self) -> None:
+        self._samples: deque[tuple[datetime, float]] = deque()
+
+    def add(self, value: float, at: datetime) -> None:
+        self._samples.append((at, value))
+        oldest = at - GUST_WINDOW
+        # keep the last value from before the window: it was valid at its start
+        while len(self._samples) > 1 and self._samples[1][0] <= oldest:
+            self._samples.popleft()
+
+    def mean(self, now: datetime, window: timedelta = GUST_WINDOW) -> float | None:
+        """Time-weighted mean over the last `window` (or the part of it we have seen)."""
+        start = now - window
+        total = 0.0
+        span = 0.0
+        samples = list(self._samples)
+        for i, (at, value) in enumerate(samples):
+            until = samples[i + 1][0] if i + 1 < len(samples) else now
+            seconds = (min(until, now) - max(at, start)).total_seconds()
+            if seconds > 0:
+                total += value * seconds
+                span += seconds
+        if span <= 0:
+            return samples[-1][1] if samples else None
+        return total / span
