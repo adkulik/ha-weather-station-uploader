@@ -203,6 +203,10 @@ The Windy, WOW-BE, PWSWeather, Weathercloud, OpenWeatherMap and CWOP upload prot
 
 ## 📋 Changelog
 
+### 0.6.1 (2026-12-29)
+
+* README: new header and a Support section with Buy Me a Coffee and GitHub Sponsors. Nothing else has changed.
+
 ### 0.6.0 (2026-12-11)
 
 * **Wind settings per service.** Each upload service has a collapsed *Wind* section where you choose how it gets the wind speed (current value, 1-, 2- or 10-minute average, or the average of the upload interval) and the gust (highest since the last upload, or of the last 5 or 10 minutes). The defaults are the previous behaviour, so nothing changes unless you change them. CWOP is fixed by the APRS format (1-minute average, 5-minute gust).
