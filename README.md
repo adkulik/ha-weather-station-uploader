@@ -1,8 +1,12 @@
+<p align="center"><img src="https://raw.githubusercontent.com/adkulik/ha-weather-station-uploader/main/custom_components/weather_station_uploader/brand/icon.png" alt="Weather Station Uploader logo" width="128"></p>
+
 # ⛅ Weather Station Uploader (Home Assistant integration)
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/adkulik)
-[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz)
-[![Validate](https://github.com/adkulik/ha-weather-station-uploader/actions/workflows/validate.yml/badge.svg)](https://github.com/adkulik/ha-weather-station-uploader/actions/workflows/validate.yml)
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=adkulik&repository=ha-weather-station-uploader&category=integration)
+[![GitHub release](https://img.shields.io/github/v/release/adkulik/ha-weather-station-uploader)](https://github.com/adkulik/ha-weather-station-uploader/releases)
+[![License](https://img.shields.io/github/license/adkulik/ha-weather-station-uploader)](LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-adkulik-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/adkulik)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-adkulik-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/adkulik)
 
 This Home Assistant integration sends your weather sensors to several weather networks at once, configured entirely from the UI:
 
@@ -187,8 +191,7 @@ The integration doesn't touch your blueprint automation, so both can run while y
 This integration is free and will stay free. If you find it useful, you can support further development:
 
 <a href="https://buymeacoffee.com/adkulik"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
-
-Recurring support is available through [GitHub Sponsors](https://github.com/sponsors/adkulik).
+<a href="https://github.com/sponsors/adkulik"><img src="https://raw.githubusercontent.com/adkulik/ha-weather-station-uploader/main/images/github-sponsors-button.png" alt="Sponsor on GitHub" height="50"></a>
 
 ---
 
